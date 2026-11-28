@@ -7,6 +7,11 @@ on:
     # were written from, so there are still at most ~4 new bulletins a day.
     - cron: "25 * * * *"
   workflow_dispatch:
+    inputs:
+      force:
+        description: "Write a new bulletin even if no newer forecast is out"
+        type: boolean
+        default: true
   push:
     branches: [main]
 
@@ -25,6 +30,8 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    # A hung network call fails the run (and emails you) instead of blocking later runs for up to 6 hours
+    timeout-minutes: 30
     outputs:
       due: ${{ steps.fresh.outputs.due }}
     steps:
@@ -40,10 +47,10 @@ jobs:
         uses: actions/cache@v4
         with:
           path: pipeline_cache/era5_points
-          key: era5-points-v2-${{ runner.os }}-${{ hashFiles('pipeline/climatology.py') }}
+          # A new key each run saves the updated cache; the newest previous one is restored
+          key: era5-points-v3-${{ runner.os }}-${{ github.run_id }}
           restore-keys: |
-            era5-points-v2-${{ runner.os }}-
-            era5-points-v2-
+            era5-points-v3-${{ runner.os }}-
 
       - name: Restore latest headlines.json from orphan data branch
         run: |
@@ -59,7 +66,9 @@ jobs:
       - name: Check whether a new bulletin is due
         id: fresh
         run: |
-          if [ "${{ github.event_name }}" = "schedule" ]; then
+          # Scheduled runs, and dispatches with force=false (e.g. from an external hourly scheduler),
+          # only write a bulletin when a newer ECMWF forecast is out
+          if [ "${{ github.event_name }}" = "schedule" ] || [ "${{ github.event_name }}" = "workflow_dispatch" -a "${{ inputs.force }}" = "false" ]; then
             uv run --frozen python -m pipeline.check_fresh
           else
             echo "due=true" >> "$GITHUB_OUTPUT"
