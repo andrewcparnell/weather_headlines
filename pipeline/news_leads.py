@@ -1,4 +1,4 @@
-"""Free news leads for each weather hotspot, and the choice of the five stories to write.
+"""Free news leads for each weather hotspot, and the choice of the stories to write.
 
 Sources (no API keys, no cost):
 - Bing News RSS: direct article URLs plus a one-paragraph summary, which gives the writer real human detail.
@@ -388,7 +388,7 @@ def attach_news(candidates: list[dict]) -> list[dict]:
     return candidates
 
 
-def choose_stories(candidates: list[dict], n: int = 5) -> list[dict]:
+def choose_stories(candidates: list[dict], n: int | None = None) -> list[dict]:
     """Pick the bulletin's stories: significant weather, on land where people live, in the news, and varied."""
 
     def base_score(idx: int, c: dict) -> float:
@@ -406,6 +406,9 @@ def choose_stories(candidates: list[dict], n: int = 5) -> list[dict]:
             score -= 4.0
         return score
 
+    from .config import STORIES_PER_BULLETIN
+
+    n = n or STORIES_PER_BULLETIN
     pool = [(base_score(i, c), c) for i, c in enumerate(candidates)]
     chosen: list[dict] = []
     while pool and len(chosen) < n:

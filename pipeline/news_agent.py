@@ -61,7 +61,7 @@ def fmt_pct(val: float) -> int:
     return int(round(val))
 
 
-SYSTEM_PROMPT = """You are the writer and presenter of a short, 6-hourly world weather bulletin: five stories, each read aloud over a 3D globe in about 40 seconds.
+SYSTEM_PROMPT = """You are the writer and presenter of a short, 6-hourly world weather bulletin: a handful of stories (one for each entry in `stories_to_write`), each read aloud over a 3D globe in about 40 seconds.
 
 Your job is to tell viewers what is happening to PEOPLE and PLACES because of the weather, in a way that is warm, vivid, specific and true. Think of a well-loved television weather presenter who has also read the morning's news: curious about the places they visit, quick to explain why something matters, never breathless, never dull.
 
@@ -265,7 +265,7 @@ def build_writer_payload(
     warnings: list[dict],
     prev_summary: list[dict],
     fetch_news: bool = True,
-    max_candidates: int = 5,
+    max_candidates: int = 10,
 ) -> dict:
     """JSON-serialisable brief for the writer: timing, the chosen stories with place names, and their news."""
     candidates = [dict(c) for c in stories[:max_candidates]]
@@ -452,7 +452,7 @@ def generate_headlines_with_claude(
 
     prev_summary = [
         {"headline": s.get("headline")}
-        for s in ((previous_bulletin or {}).get("stories") or [])[:5]
+        for s in ((previous_bulletin or {}).get("stories") or [])[:10]
         if isinstance(s, dict)
     ]
     user_payload = build_writer_payload(weather, stories, warnings, prev_summary)
@@ -537,7 +537,11 @@ def generate_headlines_with_claude(
                     cleaned, errors = validate_and_clean_bulletin(
                         draft, candidates=stories, verify_urls=True, require_links=False
                     )
-                    if not any(e.startswith("Expected 5 stories") for e in errors):
+                    n_wanted = len(user_payload["stories_to_write"])
+                    n_got = len(cleaned.get("stories") or [])
+                    if n_got != n_wanted and not any(e.startswith("Expected") for e in errors):
+                        errors.append(f"Expected exactly {n_wanted} stories (one per entry in stories_to_write), got {n_got}.")
+                    if not any(e.startswith("Expected") for e in errors):
                         errors += check_story_news(cleaned.get("stories") or [], user_payload)
                         errors += check_climate_sentences(cleaned.get("stories") or [], stories)
                     if not errors:

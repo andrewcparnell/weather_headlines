@@ -309,10 +309,12 @@ def test_cheap_mode_brief_is_small_and_news_is_limited_to_leads():
     cands = attach_location_context([_cand(i, k, la, lo) for i, (k, la, lo) in enumerate(
         [("heat", 35.5, -97.5), ("heat", -25.0, 135.0), ("rain", 15.5, 108.5), ("rain", 14.0, 121.0),
          ("cold", 61.0, 95.0), ("rain", 45.0, 10.0), ("cyclone", 62.5, -15.5), ("heat", 11.0, 18.5)])], weather)
-    payload = news_agent.build_writer_payload(weather, cands, [], [], fetch_news=False)
+    from pipeline.config import STORIES_PER_BULLETIN
+
+    payload = news_agent.build_writer_payload(weather, cands[:STORIES_PER_BULLETIN], [], [], fetch_news=False)
     text = json.dumps(payload, separators=(",", ":"))
-    assert len(payload["stories_to_write"]) == 5
-    assert len(text) < 6000  # roughly 2k tokens for 5 stories without news
+    assert len(payload["stories_to_write"]) == STORIES_PER_BULLETIN == 7
+    assert len(text) < 1200 * STORIES_PER_BULLETIN  # roughly 300-400 tokens per story without news
     first = payload["stories_to_write"][0]
     assert first["location"]["headline_prefix"] == "Oklahoma, USA"
     assert "anomaly_c" not in json.dumps(first)  # the one-hour anomaly is never offered for comparisons
@@ -478,7 +480,8 @@ def test_choose_stories_prefers_news_land_and_variety():
         c(7, "heat", 53.5, -94.5, 1, "Canada"),
         c(8, "rain", -30.0, 150.0, 0, ""),  # open ocean
     ]
-    names = [x["location"]["country"] for x in choose_stories(cands)]
+    assert len(choose_stories(cands)) == 7  # the configured bulletin length
+    names = [x["location"]["country"] for x in choose_stories(cands, n=5)]
     assert names[:2] == ["Vietnam", "Iceland"] and "France" in names
     assert not {"Chad", "Ethiopia"} <= set(names)  # no near-identical heat stories side by side
     assert "Mexico" not in names and "" not in names  # rain far out at sea, open ocean
@@ -715,3 +718,20 @@ def test_concurrent_request_429_is_retried_not_treated_as_exhausted(monkeypatch,
     monkeypatch.setattr("urllib.request.urlopen", flaky)
     hist = clim.fetch_era5_seasonal_windows([_cand(1, "heat", 11.0, 18.5)], datetime(2026, 11, 28, 9, tzinfo=timezone.utc))
     assert hist[0] is not None and len(np.unique(hist[0]["years"])) == 86
+
+
+def test_writer_must_return_one_story_per_chosen_story(monkeypatch):
+    import pytest
+
+    from pipeline import news_agent
+
+    weather, cands = _five_cands()
+    six = cands + [_cand(7, "heat", -25.0, 135.0)]
+    from pipeline.places import attach_location_context
+
+    six = attach_location_context(six, weather)
+    stories = news_agent.build_deterministic_bulletin(weather, six[:5], warnings=[], fetch_live_rss=False)["stories"]
+    calls = _fake_claude(monkeypatch, [json.dumps({"stories": stories})] * 3)  # always 5 when 6 were asked for
+    with pytest.raises(news_agent.WriterValidationError, match="Expected exactly 6 stories"):
+        news_agent.generate_headlines_with_claude(weather, six[:6], [], None)
+    assert len(calls) == news_agent.MAX_ATTEMPTS

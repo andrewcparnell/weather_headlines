@@ -696,6 +696,10 @@ _BUILDERS = {"heat": _story_heat, "cold": _story_cold, "rain": _story_rain}
 
 
 def _pick_candidates(candidates: list[dict], news_by_id: dict[str, list[dict]]) -> list[dict]:
+    from .config import STORIES_PER_BULLETIN
+
+    # Never more stories than candidates; at most the configured bulletin length
+    n_stories = min(STORIES_PER_BULLETIN, len(candidates))
     scored = []
     for idx, c in enumerate(candidates):
         loc = c.get("location") or {}
@@ -713,11 +717,11 @@ def _pick_candidates(candidates: list[dict], news_by_id: dict[str, list[dict]]) 
     picked: list[dict] = []
     kinds: dict[str, int] = {}
     for _, _, c in scored:
-        if len(picked) < 5 and kinds.get(c["kind"], 0) < 2:
+        if len(picked) < n_stories and kinds.get(c["kind"], 0) < 2:
             picked.append(c)
             kinds[c["kind"]] = kinds.get(c["kind"], 0) + 1
     for _, _, c in scored:
-        if len(picked) >= 5:
+        if len(picked) >= n_stories:
             break
         if c not in picked:
             picked.append(c)
@@ -807,7 +811,7 @@ def build_fallback_bulletin(
     warnings: list[dict],
     news_lookup=None,
 ) -> dict:
-    """Build a validated 5-story bulletin from candidates without an LLM.
+    """Build a validated bulletin from candidates without an LLM (local testing only).
 
     `news_lookup(cand) -> list[{source,title,url}]` supplies reputable, event-relevant headlines (optional).
     """

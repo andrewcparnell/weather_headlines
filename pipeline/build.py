@@ -14,7 +14,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from .climatology import enrich_all_candidates, load_era5_historical_context
-from .config import DATA_DIR
+from .config import DATA_DIR, STORIES_PER_BULLETIN
 from .news_agent import build_deterministic_bulletin, generate_headlines_with_claude
 from .news_leads import attach_news, choose_stories
 from .opendata import fetch_live_weather
@@ -26,8 +26,7 @@ from .tts import build_bulletin_audio
 from .validator import validate_and_clean_bulletin
 from .warnings_feed import fetch_global_warnings
 
-HOTSPOTS_TO_SCAN = 14  # more than we need, so the story choice can favour places that are in the news
-STORIES_PER_BULLETIN = 5
+HOTSPOTS_TO_SCAN = 20  # well over the number of stories, so the choice can favour places that are in the news
 
 
 class BulletinError(RuntimeError):
@@ -182,7 +181,7 @@ def run_pipeline(
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Build Weather Headlines global layers and 5-story bulletin.")
+    parser = argparse.ArgumentParser(description="Build Weather Headlines global layers and the story bulletin.")
     parser.add_argument("--out", type=Path, default=DATA_DIR, help="Output directory (default: site/data)")
     parser.add_argument(
         "--keep-existing-headlines-if-no-key",

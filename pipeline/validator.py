@@ -11,7 +11,7 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from urllib.parse import urlparse
 
-from .config import LAYERS, SITE_DIR, USER_AGENT
+from .config import LAYERS, MAX_STORIES, MIN_STORIES, SITE_DIR, USER_AGENT
 from .scanner import haversine_km
 
 VALID_LAYERS = set(LAYERS.keys())
@@ -1401,9 +1401,9 @@ def validate_and_clean_bulletin(
         return {}, ["Bulletin root must be a JSON object."]
 
     stories = payload.get("stories")
-    if not isinstance(stories, list) or len(stories) < 5:
+    if not isinstance(stories, list) or len(stories) < MIN_STORIES:
         errors.append(
-            f"Expected 5 stories, got {len(stories) if isinstance(stories, list) else 'non-list'}."
+            f"Expected at least {MIN_STORIES} stories, got {len(stories) if isinstance(stories, list) else 'non-list'}."
         )
         return payload, errors
 
@@ -1414,7 +1414,7 @@ def validate_and_clean_bulletin(
     url_ok_map: dict[str, bool] = {}
     if verify_urls:
         all_urls: list[str] = []
-        for st in stories[:5]:
+        for st in stories[:MAX_STORIES]:
             if isinstance(st, dict):
                 for lk in st.get("news_links") or []:
                     if isinstance(lk, dict) and lk.get("url"):
@@ -1432,7 +1432,7 @@ def validate_and_clean_bulletin(
             url_ok_map = dict(zip(all_urls, statuses))
 
     cleaned_stories: list[dict] = []
-    for idx, st in enumerate(stories[:5], start=1):
+    for idx, st in enumerate(stories[:MAX_STORIES], start=1):
         prefix = f"stories[{idx - 1}]"
         if not isinstance(st, dict):
             errors.append(f"{prefix}: must be an object.")

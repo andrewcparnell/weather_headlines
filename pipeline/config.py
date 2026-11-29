@@ -134,6 +134,11 @@ LAYERS: dict[str, LayerSpec] = {
     ]
 }
 
+# Stories per bulletin. Each extra story adds roughly $0.015 to the Claude cost of a run.
+STORIES_PER_BULLETIN = 7
+MIN_STORIES = 5  # older bulletins (kept on code pushes) may have fewer
+MAX_STORIES = 10
+
 LAYER_ORDER = ["temperature", "anomaly", "wind", "rain", "pressure"]
 
 
