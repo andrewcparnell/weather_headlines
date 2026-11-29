@@ -395,7 +395,8 @@ def generate_headlines_with_claude(
     if not api_key:
         raise RuntimeError("ANTHROPIC_API_KEY is not set.")
 
-    client = anthropic.Anthropic(api_key=api_key)
+    # Bounded waits: a stalled connection fails the run (and emails you) rather than hanging it
+    client = anthropic.Anthropic(api_key=api_key, timeout=300.0, max_retries=2)
     preferred = os.environ.get("ANTHROPIC_MODEL", "").strip()
     models_to_try = [preferred] if preferred else DEFAULT_CLAUDE_MODELS
 

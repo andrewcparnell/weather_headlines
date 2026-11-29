@@ -139,9 +139,14 @@ async def _synthesise_raw_mp3_bytes(
             try:
                 comm = edge_tts.Communicate(text=text, voice=voice, rate=rate, pitch=pitch)
                 audio_bytes = bytearray()
-                async for msg in comm.stream():
-                    if msg.get("type") == "audio":
-                        audio_bytes.extend(msg["data"])
+
+                async def _collect() -> None:
+                    async for msg in comm.stream():
+                        if msg.get("type") == "audio":
+                            audio_bytes.extend(msg["data"])
+
+                # A stalled connection must not hang the build: one sentence takes a few seconds
+                await asyncio.wait_for(_collect(), timeout=60)
                 if len(audio_bytes) < 1_800:
                     raise RuntimeError(f"Cue TTS returned insufficient audio payload ({len(audio_bytes)} bytes)")
                 return bytes(audio_bytes)

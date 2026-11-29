@@ -175,7 +175,7 @@ def test_era5_seasonal_windows_cost_one_call_per_location_per_year(monkeypatch, 
     monkeypatch.setattr(clim, "OPEN_METEO_BUDGET_PER_MIN", 1e9)
     calls: list[str] = []
 
-    def fake_get(url, timeout=45):
+    def fake_get(url, deadline, stop):
         calls.append(url)
         from urllib.parse import parse_qs, urlparse
 
@@ -278,7 +278,7 @@ def test_claude_retry_keeps_same_tools_and_has_room_to_finish(monkeypatch):
             calls.append(kw)
             return FakeStream(kw)
 
-    monkeypatch.setattr(anthropic, "Anthropic", lambda api_key=None: types.SimpleNamespace(messages=FakeMessages()))
+    monkeypatch.setattr(anthropic, "Anthropic", lambda api_key=None, **kw: types.SimpleNamespace(messages=FakeMessages()))
     monkeypatch.setenv("ANTHROPIC_API_KEY", "sk-test")
     monkeypatch.setattr(news_agent, "_safe_news", lambda c: [])
     monkeypatch.setattr("pipeline.validator.check_url_resolves", lambda u, timeout=8: True)
@@ -386,7 +386,7 @@ def _fake_claude(monkeypatch, replies):
             calls.append(kw)
             return FakeStream()
 
-    monkeypatch.setattr(anthropic, "Anthropic", lambda api_key=None: types.SimpleNamespace(messages=FakeMessages()))
+    monkeypatch.setattr(anthropic, "Anthropic", lambda api_key=None, **kw: types.SimpleNamespace(messages=FakeMessages()))
     monkeypatch.setenv("ANTHROPIC_API_KEY", "sk-test")
     monkeypatch.setattr(news_agent, "_safe_news", lambda c: [])
     monkeypatch.setattr("pipeline.validator.check_url_resolves", lambda u, timeout=8: True)
@@ -624,3 +624,27 @@ def test_nearby_cities_for_map_labels():
     b = attach_nearby_cities({"stories": [{"centre": {"lat": 39.3, "lon": 22.9}, "cues": [{"lat": 38.0, "lon": 23.7}]}]})
     assert b["stories"][0]["nearby_cities"][0]["name"] == "Volos"
     assert nearby_cities([(0.0, -140.0)]) == []  # open ocean: nothing to label
+
+
+def test_rate_limited_history_download_gives_up_fast_instead_of_hanging(monkeypatch, tmp_path):
+    """Live incident: Open-Meteo refused GitHub's shared IPs and the retry logic kept the build running
+    for over two hours. Now the first 429 stops every request and the run goes on without ranks."""
+    import time
+    import urllib.error
+
+    import pipeline.climatology as clim
+
+    monkeypatch.setattr(clim, "CACHE_DIR", tmp_path)
+    monkeypatch.setattr(clim, "OPEN_METEO_BUDGET_PER_MIN", 1e9)
+    calls = []
+
+    def refuse(req, timeout=30):
+        calls.append(req.full_url)
+        raise urllib.error.HTTPError(req.full_url, 429, "Too Many Requests", {}, None)
+
+    monkeypatch.setattr("urllib.request.urlopen", refuse)
+    t0 = time.monotonic()
+    hist = clim.fetch_era5_seasonal_windows([_cand(1, "heat", 11.0, 18.5)], datetime(2026, 11, 28, 9, tzinfo=timezone.utc))
+    assert hist == [None]
+    assert time.monotonic() - t0 < 5
+    assert len(calls) <= 8  # the first refusals stop everything else

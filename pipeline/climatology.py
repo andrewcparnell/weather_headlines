@@ -301,29 +301,46 @@ def _season_window(center, year: int):
     return c - timedelta(days=7), c + timedelta(days=6)
 
 
-def _get_json_with_rate_limit(url: str, timeout: int = 45) -> list | dict:
-    """GET JSON from Open-Meteo, waiting out a 429 (rate limit) once before giving up."""
+ERA5_FETCH_BUDGET_SEC = 240.0  # the whole history download must finish within this, or we go without ranks
+
+
+class HistoryUnavailable(RuntimeError):
+    """Open-Meteo refused (rate limit) or the time budget ran out: stop asking, publish without ranks."""
+
+
+def _get_json_with_rate_limit(url: str, deadline: float, stop) -> list | dict:
+    """GET JSON from Open-Meteo within `deadline` (time.monotonic()), never waiting out a rate limit.
+
+    GitHub's runners share IP addresses, so Open-Meteo's per-IP limits are often already used up by
+    other people; waiting and retrying then just hangs the build (it once ran for over two hours).
+    A 429, or running out of time, sets `stop` so every other pending request gives up at once.
+    """
     import time
     import urllib.error
     import urllib.request
 
     from .config import USER_AGENT
 
-    for attempt in range(4):
+    for attempt in range(3):
+        remaining = deadline - time.monotonic()
+        if stop.is_set() or remaining < 3:
+            stop.set()
+            raise HistoryUnavailable("time budget for the history download used up")
         req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
         try:
-            with urllib.request.urlopen(req, timeout=timeout) as resp:
+            with urllib.request.urlopen(req, timeout=min(30.0, remaining)) as resp:
                 return json.loads(resp.read())
         except urllib.error.HTTPError as exc:
-            if exc.code == 429 and attempt < 1:
-                time.sleep(65.0)
-                continue
-            if exc.code >= 500 and attempt < 3:
+            if exc.code == 429:
+                stop.set()
+                detail = exc.read()[:200].decode("utf-8", "replace") if hasattr(exc, "read") else ""
+                raise HistoryUnavailable(f"Open-Meteo rate limit (429): {detail}") from exc
+            if exc.code >= 500 and attempt < 2:
                 time.sleep(2.0 * (attempt + 1))
                 continue
             raise
         except (urllib.error.URLError, TimeoutError, ConnectionError):
-            if attempt < 3:
+            if attempt < 2:
                 time.sleep(2.0 * (attempt + 1))
                 continue
             raise
@@ -361,7 +378,12 @@ def fetch_era5_seasonal_windows(candidates: list[dict], valid_time: datetime, ma
     if not todo or not years:
         return results
 
+    import threading
+    import time
+
     budget = _MinuteBudget(OPEN_METEO_BUDGET_PER_MIN)
+    deadline = time.monotonic() + ERA5_FETCH_BUDGET_SEC
+    stop = threading.Event()
     lat_str = ",".join(f"{la:.2f}" for _, la, _, _ in todo)
     lon_str = ",".join(f"{lo:.2f}" for _, _, lo, _ in todo)
 
@@ -379,9 +401,11 @@ def fetch_era5_seasonal_windows(candidates: list[dict], valid_time: datetime, ma
                 "wind_speed_unit": "ms",
             }
         )
+        if stop.is_set():
+            return year, None, "stopped"
         budget.take(float(len(todo)))
         try:
-            payload = _get_json_with_rate_limit(f"{ERA5_ARCHIVE_URL}?{qs}")
+            payload = _get_json_with_rate_limit(f"{ERA5_ARCHIVE_URL}?{qs}", deadline, stop)
         except Exception as exc:
             return year, None, str(exc)
         if isinstance(payload, dict):
@@ -390,10 +414,12 @@ def fetch_era5_seasonal_windows(candidates: list[dict], valid_time: datetime, ma
 
     with ThreadPoolExecutor(max_workers=6) as pool:
         year_rows = list(pool.map(_fetch_year, years))
-    # Second pass for transient failures (timeouts / 5xx), one at a time
-    for i, (year, payload, _) in enumerate(year_rows):
-        if payload is None or len(payload) != len(todo):
-            year_rows[i] = _fetch_year(year)
+    # Second pass for a few transient failures (timeouts / 5xx), unless we were rate-limited or out of time
+    retry_idx = [i for i, (_, payload, _) in enumerate(year_rows) if payload is None or len(payload) != len(todo)]
+    if retry_idx and len(retry_idx) <= 10 and not stop.is_set():
+        with ThreadPoolExecutor(max_workers=4) as pool:
+            for i, row in zip(retry_idx, pool.map(_fetch_year, [year_rows[i][0] for i in retry_idx])):
+                year_rows[i] = row
 
     failed = [(y, err) for y, p, err in year_rows if p is None or len(p) != len(todo)]
     if len(failed) > 2:
