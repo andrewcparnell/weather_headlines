@@ -332,8 +332,16 @@ def _get_json_with_rate_limit(url: str, deadline: float, stop) -> list | dict:
                 return json.loads(resp.read())
         except urllib.error.HTTPError as exc:
             if exc.code == 429:
+                try:
+                    detail = exc.read()[:200].decode("utf-8", "replace")
+                except Exception:
+                    detail = ""
+                # "Too many concurrent requests" just means slow down: wait a moment and try again.
+                # A used-up minute/hour/day allowance will not recover within this run: stop everything.
+                if "concurrent" in detail.lower() and attempt < 2:
+                    time.sleep(1.5 * (attempt + 1))
+                    continue
                 stop.set()
-                detail = exc.read()[:200].decode("utf-8", "replace") if hasattr(exc, "read") else ""
                 raise HistoryUnavailable(f"Open-Meteo rate limit (429): {detail}") from exc
             if exc.code >= 500 and attempt < 2:
                 time.sleep(2.0 * (attempt + 1))
@@ -412,12 +420,13 @@ def fetch_era5_seasonal_windows(candidates: list[dict], valid_time: datetime, ma
             payload = [payload]
         return year, payload, ""
 
-    with ThreadPoolExecutor(max_workers=6) as pool:
+    # Few requests at a time: Open-Meteo also limits concurrent requests per IP address
+    with ThreadPoolExecutor(max_workers=3) as pool:
         year_rows = list(pool.map(_fetch_year, years))
     # Second pass for a few transient failures (timeouts / 5xx), unless we were rate-limited or out of time
     retry_idx = [i for i, (_, payload, _) in enumerate(year_rows) if payload is None or len(payload) != len(todo)]
     if retry_idx and len(retry_idx) <= 10 and not stop.is_set():
-        with ThreadPoolExecutor(max_workers=4) as pool:
+        with ThreadPoolExecutor(max_workers=2) as pool:
             for i, row in zip(retry_idx, pool.map(_fetch_year, [year_rows[i][0] for i in retry_idx])):
                 year_rows[i] = row
 
@@ -735,6 +744,8 @@ def enrich_all_candidates(
                     year_extremes[int(yv)] = max(vv, year_extremes.get(int(yv), vv))
             ordered = sorted(year_extremes.items(), key=lambda kv: kv[1], reverse=(tail != "low"))
             top_years = [{"year": y, "value": round(v, 1)} for y, v in ordered[:3]]
+            top10_years = [y for y, _ in ordered[:10]]
+            top10_since_2000 = sum(1 for y in top10_years if y >= 2000)
             beaten_by = [y for y, v in year_extremes.items() if (v < live_val if tail == "low" else v > live_val)]
             last_exceeded_year = max(beaten_by) if beaten_by else None
             pct = round(100.0 * (1.0 - (rank - 0.5) / n_samples), 1)
@@ -808,6 +819,8 @@ def enrich_all_candidates(
                 "is_highest_for_time_of_year_since_1940": rank == 1,
                 "clear_record": clear_record,
                 "top_years": top_years,
+                "top10_years": top10_years,
+                "top10_years_since_2000": top10_since_2000,
                 "last_exceeded_year": last_exceeded_year,
                 "years_beating_forecast": len(beaten_by),
                 "previous_record_value": round(prev_rec_val, 1) if prev_rec_val is not None else None,

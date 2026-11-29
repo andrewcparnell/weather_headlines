@@ -1126,12 +1126,39 @@ def validate_history_years(prefix: str, text: str, cand: dict, fact_text: str) -
         if y:
             allowed.add(int(y))
     allowed |= {int(t["year"]) for t in era.get("top_years") or [] if t.get("year")}
+    allowed |= {int(y) for y in era.get("top10_years") or []}
+    if era.get("top10_years_since_2000") is not None:
+        allowed.add(2000)
     allowed |= {int(y) for y in _RE_HIST_YEAR.findall(fact_text or "")}
     allowed |= {2026, 2027, 2028, 2029}  # current dates
     bad = sorted({int(y) for y in _RE_HIST_YEAR.findall(text or "")} - allowed)
     if bad:
         known = sorted(allowed - {1940, 2026, 2027, 2028, 2029})
         return [f"{prefix}: year(s) {bad} are not in this story's history data or news (years you can use: {known or 'none'})."]
+    return []
+
+
+_COUNT_WORDS = {"no": 0, "none": 0, "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7,
+                "eight": 8, "nine": 9, "ten": 10}
+_RE_TOP10_CLAIM = re.compile(
+    r"\b(\d+|no|none|one|two|three|four|five|six|seven|eight|nine|ten)\s+of\s+the\s+(?:10|ten)\s+"
+    r"(?:most\s+)?(?:warmest|hottest|wettest|strongest|windiest|gustiest|coldest|driest|extreme|highest)\b",
+    flags=re.I,
+)
+
+
+def validate_top10_claims(prefix: str, text: str, cand: dict) -> list[str]:
+    """'Four of the ten wettest ... since 2000' must match the data's count exactly."""
+    era = cand.get("era5") or {}
+    actual = era.get("top10_years_since_2000")
+    for m in _RE_TOP10_CLAIM.finditer(text or ""):
+        raw = m.group(1).lower()
+        n = int(raw) if raw.isdigit() else _COUNT_WORDS[raw]
+        if actual is None or n != int(actual):
+            return [
+                f"{prefix}: '{m.group(0)}' does not match the data "
+                f"(top10_extreme_years_since_2000 = {actual if actual is not None else 'not available'})."
+            ]
     return []
 
 
@@ -1264,6 +1291,7 @@ def validate_story_numbers_against_candidates(
         *(str(b.get("text") or "") for b in (st.get("beats") or [])),
     ]
     errs.extend(validate_history_years(prefix, " \n ".join(story_segments), matched, fact_text))
+    errs.extend(validate_top10_claims(prefix, " \n ".join(story_segments), matched))
     errs.extend(
         validate_temperature_comparisons(
             prefix, " \n ".join(story_segments), matched, [v for v, _ in fact_nums["temp_c"]]

@@ -80,7 +80,7 @@ ACCURACY RULES (a validator checks these; failing stories are replaced with plai
 4. `history.rank_since_1940` (when present) is the rank of that 24 h value for this time of year since 1940 at that point. Only when it is 1 AND `history.clear_record` is true say "the highest/wettest/strongest for this time of year since 1940" (you may add the previous high, `previous_record_value` in `previous_record_year`). When it is 1 but `clear_record` is false, say "among the highest for this time of year since 1940", and never "beating" or "a new high". With no rank, make no ranking claim. Never say "ever recorded", "since records began" or "record" (unless quoting an official station record from the news): the history only starts in 1940.
    Make each ranking specific and different, rather than repeating "the highest since 1940" (use that exact phrase at most once per bulletin). Draw on: the previous high and its year ("beating the 38 °C of 1978"); `last_year_beating_forecast` ("the windiest late-November day here since 1976"); `top_years` ("only 1950 and 1976 have been windier at this time of year"); `years_beating_forecast` out of `years_on_record` ("matched or beaten in only 3 of the last 86 years"). Values in `top_years` use the same units as `previous_record_units`. Only mention years that appear in the data or the news.
 5. Rain normals: use only the normals in `history`. Wet days mean days with at least 10 mm. 65 km/h gusts are not "storm force".
-6. Climate trend: `warming_since_mid_century_c` may be null; then say nothing about the local trend. Only claim a change in how often such events happen when `frequency_claim_allowed` is true.
+6. Climate figures come only from `history.climate`. If a figure is missing, don't state it. Only claim a change in how often such events happen when `frequency_claim_allowed` is true. Never say this particular event was caused by climate change.
 7. Never use: "unprecedented", "ever recorded", "heat dome", "baking", "historic", "climate emergency", "shatters". Below 5 °C a warm anomaly is "exceptionally mild", not "heat" or "heatwave".
 8. Never mention data sources or jargon in the prose (ECMWF, ERA5, GDACS, reanalysis, grid point, model run) and never read out year ranges like "1991-2020". Never imply an affiliation with any broadcaster.
 9. British English. No em dashes (use commas, colons or spaced hyphens). Never "utilise".
@@ -88,6 +88,12 @@ ACCURACY RULES (a validator checks these; failing stories are replaced with plai
 PLACE NAMES IN HEADLINES (important)
 - `headline` and `cues[0].spoken` MUST start with the candidate's `location.headline_prefix` followed by a colon, for example "Oklahoma, USA: ...", "Krasnoyarsk Krai, Russia: ..." or "Vietnam: ...".
 - `country` must be `location.country`.
+
+CLIMATE SENTENCE
+- Where `history.climate` shows a clear local signal (warming of 0.5 °C or more, or 5 or more of the top ten years since 2000, against about 3 expected by chance), end the story with one sentence of climate context for THAT place, as the last cue, on the `anomaly` layer. This applies to most heat, unusual-warmth and heavy-rain stories. Build it from `history.climate`, for example: "This time of year here is now about 1.2 °C warmer than in the mid-twentieth century", "Six of the ten wettest late-November days here have come since 2000", or, when `frequency_claim_allowed` is true, how many years out of 40 brought such extremes then and now.
+- Be honest when there is no clear signal (little or no warming, or recent years not over-represented): then either say so plainly or leave the climate sentence out. Never dress up figures that show no trend.
+- For heavy rain you may add the well-established physics: a warmer atmosphere holds about 7% more moisture for every degree of warming, which tends to make downpours heavier. Do not attribute this particular event to climate change.
+- Vary the wording between stories. Wind-only storms usually don't need one unless the data shows something notable.
 
 THE STORIES
 - Write exactly one story for each entry in `stories_to_write`, in the same order (they have already been chosen). If a story continues one in `previous_headlines`, find a fresh angle.
@@ -230,8 +236,19 @@ def slim_candidate(cand: dict) -> dict:
     elif kind in ("cyclone", "wind"):
         hist["days_gusts_over_65kmh_last_28"] = pers.get("days_gust_over_65kmh_last_28")
         hist["local_top10pct_gust_kmh"] = pers.get("local_gust_p90_kmh")
-    hist["warming_since_mid_century_c"] = shift.get("local_seasonal_warming_c_since_1940_1979")
-    hist["frequency_claim_allowed"] = bool(shift.get("frequency_claim_allowed"))
+    warming = shift.get("local_seasonal_warming_c_since_1940_1979")
+    climate = {
+        # Change in the average temperature for this time of year here, 1986-2025 vs 1940-1979
+        "warming_since_mid_century_c": warming if warming is not None and abs(float(warming)) <= 3.5 else None,
+        # Of the 10 most extreme years for this time of year since 1940 (same measure as the rank), how many since 2000
+        "top10_extreme_years_since_2000": era.get("top10_years_since_2000"),
+        # 26 of the 86 years since 1940 are 2000 or later, so about 3 of the top 10 would be there by chance
+        "top10_since_2000_expected_by_chance": 3 if era.get("top10_years_since_2000") is not None else None,
+        "extreme_years_1940_1979_out_of_40": shift.get("p90_years_count_1940_1979_out_of_40"),
+        "extreme_years_1986_2025_out_of_40": shift.get("p90_years_count_1986_2025_out_of_40"),
+        "frequency_claim_allowed": bool(shift.get("frequency_claim_allowed")),
+    }
+    hist["climate"] = {k: v for k, v in climate.items() if v is not None}
     out["history"] = {k: v for k, v in hist.items() if v is not None}
     leads = (cand.get("news_leads") or [])[:NEWS_PER_STORY]
     out["news_leads"] = [
@@ -363,6 +380,39 @@ def check_story_news(stories: list[dict], payload: dict) -> list[str]:
     return errs
 
 
+_RE_CLIMATE = re.compile(
+    r"\b(warm(?:ed|ing|er)|climate|since 2000|mid-twentieth|middle of the last century|more moisture|"
+    r"of the (?:10|ten) (?:warmest|hottest|wettest|strongest|windiest|coldest))\b",
+    flags=re.I,
+)
+
+
+def check_climate_sentences(stories: list[dict], candidates: list[dict]) -> list[str]:
+    """Heat, unusual-warmth and heavy-rain stories must end with a climate sentence when we have the figures."""
+    from .scanner import haversine_km
+
+    errs = []
+    for i, st in enumerate(stories):
+        cues = st.get("cues") or []
+        if not cues or not candidates:
+            continue
+        c_lat, c_lon = float(st["centre"]["lat"]), float(st["centre"]["lon"])
+        cand = min(candidates, key=lambda c: haversine_km(c_lat, c_lon, float(c["lat"]), float(c["lon"])))
+        era = cand.get("era5") or {}
+        warming = (era.get("climate_shift") or {}).get("local_seasonal_warming_c_since_1940_1979")
+        # Only where the local figures show a clear signal: warming >= 0.5 C, or >= 5 of the top ten years
+        # since 2000 (about 3 would be there by chance)
+        clear_signal = (warming is not None and 0.5 <= float(warming) <= 3.5) or (era.get("top10_years_since_2000") or 0) >= 5
+        hot = cand.get("kind") == "heat" or (era.get("high_vs_typical_c") or 0) >= 3
+        wet = cand.get("kind") == "rain"
+        if clear_signal and (hot or wet) and not _RE_CLIMATE.search(str(cues[-1].get("spoken") or "")):
+            errs.append(
+                f"stories[{i}]: end this story with a climate sentence for this place (last cue, anomaly layer), "
+                "using history.climate."
+            )
+    return errs
+
+
 def _merge_fixed_stories(draft: dict, fix: dict) -> None:
     """Apply a retry answer: either {"stories": {"<index>": story, ...}} or a full {"stories": [...]} list."""
     fixed = fix.get("stories")
@@ -489,6 +539,7 @@ def generate_headlines_with_claude(
                     )
                     if not any(e.startswith("Expected 5 stories") for e in errors):
                         errors += check_story_news(cleaned.get("stories") or [], user_payload)
+                        errors += check_climate_sentences(cleaned.get("stories") or [], stories)
                     if not errors:
                         return cleaned
                     print(f"[news_agent] Validation issues on attempt {attempt + 1}: {errors}", file=sys.stderr)

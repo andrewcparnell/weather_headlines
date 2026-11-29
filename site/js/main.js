@@ -1,6 +1,6 @@
-import { WeatherGlobe, sampleLayerColourAtValue } from './globe.js?v=abec8c13';
-import { LocationSearch } from './search.js?v=abec8c13';
-import { BroadcastTour } from './tour.js?v=abec8c13';
+import { WeatherGlobe, sampleLayerColourAtValue } from './globe.js?v=20057205';
+import { LocationSearch } from './search.js?v=20057205';
+import { BroadcastTour } from './tour.js?v=20057205';
 
 const $ = id => document.getElementById(id);
 
@@ -222,8 +222,6 @@ async function init() {
       kicker: $('tourKicker'),
       progressBar: $('tourProgressBar'),
       headline: $('tourHeadline'),
-      tickerViewport: $('tickerViewport'),
-      tickerTrack: $('tickerTrack'),
       linksBar: $('linksBar'),
       linksViewport: $('linksViewport'),
       newsLinks: $('tourNewsLinks'),

@@ -1,10 +1,9 @@
 import * as THREE from 'three';
-import { latLonToVec3, vec3ToLatLon } from './globe.js?v=abec8c13';
+import { latLonToVec3, vec3ToLatLon } from './globe.js?v=20057205';
 
 const STORY_FLIGHT_MS = 1850;
 const FALLBACK_STORY_SEC = 47;
 const SILENT_CLOCK_PACE = 0.82;
-const STORY_TICKER_SPEED = 54; // px/sec smooth summary findings scroll beneath headline
 const LINKS_TICKER_SPEED = 28; // px/sec independent reputable news links scroll (stops on hover)
 const TOUR_TILT_DEG = 14.5;
 
@@ -52,12 +51,6 @@ export function safeHttpUrl(rawUrl) {
     // Reject malformed URLs
   }
   return null;
-}
-
-export function formatTickerClauseHtml(rawClause) {
-  const escaped = escapeHtml(rawClause);
-  const withHighlights = escaped.replace(/\*\*(.+?)\*\*/g, '<mark class="ticker-kw">$1</mark>');
-  return withHighlights + '<span class="ticker-sep" aria-hidden="true">◆</span>';
 }
 
 function formatLinksCopyHtml(links) {
@@ -181,9 +174,6 @@ export class BroadcastTour {
     this.phaseElapsedMs = 0;
     this.storyFinishedAt = null;
 
-    this.cueSpans = [];
-    this.storySingleWidth = 1800;
-    this.displayStoryPx = 0;
     this.linksOffsetPx = 0;
     this.linksSingleWidth = 1100;
     this.scriptWordEls = [];
@@ -559,12 +549,6 @@ export class BroadcastTour {
       layer: cue.layer,
     });
 
-    if (this.dom.tickerTrack) {
-      this.dom.tickerTrack.querySelectorAll('.ticker-cue').forEach(el => {
-        el.classList.toggle('active', Number(el.dataset.cue) === cueIdx);
-      });
-    }
-
     if (this.reducedMotion) {
       this.currentFocusVec.copy(latLonToVec3(cue.lat, cue.lon, 1).normalize());
       this.currentDist = cue.distance;
@@ -682,23 +666,6 @@ export class BroadcastTour {
       this.dom.prevBtn.disabled = this.storyIndex === 0;
     }
 
-    const copyInner = this.cues
-      .map(
-        (c, idx) =>
-          `<span class="ticker-cue${idx === 0 ? ' active' : ''}" data-cue="${idx}">` +
-          formatTickerClauseHtml(c.ticker) +
-          `</span>`
-      )
-      .join('');
-
-    if (this.dom.tickerTrack) {
-      this.dom.tickerTrack.innerHTML =
-        `<div class="ticker-copy">${copyInner}</div>` +
-        `<div class="ticker-copy" aria-hidden="true" inert>${copyInner}</div>` +
-        `<div class="ticker-copy" aria-hidden="true" inert>${copyInner}</div>` +
-        `<div class="ticker-copy" aria-hidden="true" inert>${copyInner}</div>`;
-    }
-
     const linksHtml = formatLinksCopyHtml(story.news_links || []);
     if (this.dom.linksBar && this.dom.newsLinks) {
       if (linksHtml) {
@@ -718,14 +685,7 @@ export class BroadcastTour {
       }
     }
 
-    this.cueSpans = [];
-    this.displayStoryPx = 0;
-
     requestAnimationFrame(() => {
-      const firstStoryCopy = this.dom.tickerTrack?.querySelector('.ticker-copy');
-      if (firstStoryCopy && firstStoryCopy.offsetWidth > 100) {
-        this.storySingleWidth = firstStoryCopy.offsetWidth;
-      }
       const firstLinksCopy = this.dom.newsLinks?.querySelector('.links-copy');
       if (firstLinksCopy && firstLinksCopy.offsetWidth > 80) {
         this.linksSingleWidth = firstLinksCopy.offsetWidth;
@@ -785,13 +745,6 @@ export class BroadcastTour {
     this.dom.newsLinks.style.transform = `translate3d(${-this.linksOffsetPx.toFixed(1)}px, 0, 0)`;
   }
 
-  _updateStoryTicker(dtSec) {
-    if (this.reducedMotion || !this.dom.tickerTrack) return;
-    if (this._isTickerPaused(this.dom.tickerTrack.closest('.chyron-ticker-bar'))) return;
-    this.displayStoryPx = (this.displayStoryPx + STORY_TICKER_SPEED * dtSec) % Math.max(1, this.storySingleWidth);
-    this.dom.tickerTrack.style.transform = `translate3d(${-this.displayStoryPx.toFixed(1)}px, 0, 0)`;
-  }
-
   _tick(now) {
     requestAnimationFrame(this._tick);
     const dtSec = Math.min(0.08, (now - this._lastTick) / 1000);
@@ -800,7 +753,6 @@ export class BroadcastTour {
 
     if (!this.active || !this.stories.length || !this.cues.length) return;
 
-    this._updateStoryTicker(dtSec);
     this._updateLinksTicker(dtSec);
 
     if (this.phase === 'flight' && this.flightState) {

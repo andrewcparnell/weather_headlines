@@ -88,14 +88,13 @@ def test_section5_simplified_tour_ui_legend_accessibility_and_performance():
     tour_js = (SITE_DIR / "js" / "tour.js").read_text()
     globe_js = (SITE_DIR / "js" / "globe.js").read_text()
 
-    # 1. Dual-speed scrolling tickers (STORY + IN THE NEWS, stopping on hover) & inline SVGs (no emoji)
+    # 1. One scrolling bar only (IN THE NEWS, pausing on hover); the busy STORY ticker was removed
     assert "tourTextBtn" not in html and "Text On" not in html
-    assert 'id="tickerViewport"' in html and 'id="tickerTrack"' in html and ">STORY<" in html
+    assert 'id="tickerTrack"' not in html and ">STORY<" not in html and "STORY_TICKER_SPEED" not in tour_js
     assert 'id="linksViewport"' in html and 'id="tourNewsLinks"' in html and ">IN THE NEWS<" in html
-    assert "STORY_TICKER_SPEED" in tour_js and "LINKS_TICKER_SPEED" in tour_js
-    # Both tickers pause on hover only (never stuck after a link click)
+    assert "LINKS_TICKER_SPEED" in tour_js
+    # The news bar pauses on hover only (never stuck after a link click)
     assert "_isTickerPaused(this.dom.linksBar" in tour_js
-    assert "_isTickerPaused(this.dom.tickerTrack.closest" in tour_js
     assert "link.blur()" in tour_js and "linksHovered" not in tour_js
     assert 'aria-hidden="true" inert' in tour_js
     assert 'id="voiceScriptOverlay"' in html

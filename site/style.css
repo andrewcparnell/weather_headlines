@@ -884,40 +884,7 @@ body.tour-active .layer-rail {
   letter-spacing: -0.01em;
 }
 
-/* Row 3: Scrolling STORY Findings Ticker */
-.chyron-ticker-bar {
-  display: flex;
-  align-items: stretch;
-  height: 40px;
-  background: #060f1e;
-  border-top: 1px solid rgba(255, 255, 255, 0.16);
-  overflow: hidden;
-  transition: border-color 0.15s ease, background 0.15s ease;
-}
-
-/* Story ticker pauses while hovered (see Tour._isTickerPaused) */
-@media (hover: hover) {
-  .chyron-ticker-bar:hover {
-    background: #081326;
-    border-top-color: rgba(253, 224, 71, 0.65);
-  }
-}
-
-.ticker-tag {
-  display: flex;
-  align-items: center;
-  padding: 0 14px;
-  background: var(--highlight-gold);
-  color: #07101f;
-  font-size: 13px;
-  font-weight: 900;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  flex-shrink: 0;
-  z-index: 2;
-  box-shadow: 6px 0 14px rgba(0, 0, 0, 0.6);
-}
-
+/* Scrolling news-links bar */
 .ticker-viewport {
   position: relative;
   flex: 1;
@@ -926,7 +893,6 @@ body.tour-active .layer-rail {
   align-items: center;
 }
 
-.ticker-track,
 .links-track {
   display: inline-flex;
   align-items: center;
@@ -934,48 +900,10 @@ body.tour-active .layer-rail {
   will-change: transform;
 }
 
-.ticker-track {
-  font-size: 15px;
-  font-weight: 600;
-  color: #f8fafc;
-}
-
-.ticker-copy,
 .links-copy {
   display: inline-flex;
   align-items: center;
   flex-shrink: 0;
-}
-
-.ticker-cue {
-  display: inline-flex;
-  align-items: center;
-  opacity: 0.85;
-  color: #e2e8f0;
-  transition: opacity 0.2s ease, color 0.2s ease;
-}
-
-.ticker-cue.active {
-  opacity: 1;
-  color: #ffffff;
-}
-
-.ticker-kw {
-  background: rgba(253, 224, 71, 0.22);
-  color: var(--highlight-gold);
-  font-weight: 800;
-  padding: 1px 6px;
-  margin: 0 2px;
-  border-radius: 3px;
-  border-bottom: 1.5px solid #eab308;
-}
-
-.ticker-sep {
-  display: inline-block;
-  margin: 0 18px;
-  color: var(--accent-red-bright);
-  font-weight: 900;
-  font-size: 13px;
 }
 
 /* Row 4: Independent-Speed Scrolling Clickable News Links Bar (Stops on Hover) */

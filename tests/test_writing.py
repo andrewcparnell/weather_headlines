@@ -648,3 +648,70 @@ def test_rate_limited_history_download_gives_up_fast_instead_of_hanging(monkeypa
     assert hist == [None]
     assert time.monotonic() - t0 < 5
     assert len(calls) <= 8  # the first refusals stop everything else
+
+
+def test_climate_sentence_is_required_for_heat_and_rain_and_its_figures_are_checked():
+    from pipeline.news_agent import SYSTEM_PROMPT, check_climate_sentences, slim_candidate
+    from pipeline.validator import validate_top10_claims
+
+    assert "CLIMATE SENTENCE" in SYSTEM_PROMPT
+    rain = _cand(1, "rain", 15.5, 108.5, climate_shift={"local_seasonal_warming_c_since_1940_1979": 1.2},
+                 top10_years_since_2000=4)
+    wind = _cand(2, "cyclone", 62.5, -15.5, climate_shift={"local_seasonal_warming_c_since_1940_1979": 0.6})
+    brief = slim_candidate(rain)["history"]["climate"]
+    assert brief["warming_since_mid_century_c"] == 1.2 and brief["top10_extreme_years_since_2000"] == 4
+
+    def story(lat, lon, last):
+        return {"centre": {"lat": lat, "lon": lon}, "cues": [{"spoken": "Heavy rain is forecast."}, {"spoken": last}]}
+
+    plain = "Rivers may rise quickly overnight."
+    errs = check_climate_sentences([story(15.5, 108.5, plain), story(62.5, -15.5, plain)], [rain, wind])
+    assert len(errs) == 1 and errs[0].startswith("stories[0]")  # rain needs one; a wind storm does not
+    ok = "Four of the ten wettest late-November days here have come since 2000."
+    assert check_climate_sentences([story(15.5, 108.5, ok)], [rain]) == []
+    # No clear local signal (cooling, recent years not over-represented): the sentence is not forced
+    cool = _cand(3, "heat", -25.0, 120.0, climate_shift={"local_seasonal_warming_c_since_1940_1979": -0.77},
+                 top10_years_since_2000=1)
+    assert check_climate_sentences([story(-25.0, 120.0, plain)], [cool]) == []
+
+    assert validate_top10_claims("s", ok, rain) == []
+    assert validate_top10_claims("s", "Seven of the ten wettest days came since 2000.", rain)
+
+
+def test_concurrent_request_429_is_retried_not_treated_as_exhausted(monkeypatch, tmp_path):
+    """A 'Too many concurrent requests' 429 means slow down, not stop: seen when the fail-fast rule
+    abandoned a whole history download in a test run."""
+    import io
+    import json as _json
+    import urllib.error
+
+    import pipeline.climatology as clim
+
+    monkeypatch.setattr(clim, "CACHE_DIR", tmp_path)
+    monkeypatch.setattr(clim, "OPEN_METEO_BUDGET_PER_MIN", 1e9)
+    monkeypatch.setattr("time.sleep", lambda s: None)
+    seen: set[str] = set()
+
+    class Resp(io.BytesIO):
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+
+    def flaky(req, timeout=30):
+        from urllib.parse import parse_qs, urlparse
+
+        if req.full_url not in seen:  # first try of every URL: "too many concurrent requests"
+            seen.add(req.full_url)
+            body = io.BytesIO(b'{"reason":"Too many concurrent requests","error":true}')
+            raise urllib.error.HTTPError(req.full_url, 429, "Too Many Requests", {}, body)
+        q = parse_qs(urlparse(req.full_url).query)
+        start = datetime.fromisoformat(q["start_date"][0])
+        days = [(start + timedelta(days=i)).date().isoformat() for i in range(14)]
+        daily = {"time": days, **{v: [1.0] * 14 for v in clim.ERA5_DAILY_VARS.split(",")}}
+        return Resp(_json.dumps([{"daily": daily}]).encode())
+
+    monkeypatch.setattr("urllib.request.urlopen", flaky)
+    hist = clim.fetch_era5_seasonal_windows([_cand(1, "heat", 11.0, 18.5)], datetime(2026, 11, 28, 9, tzinfo=timezone.utc))
+    assert hist[0] is not None and len(np.unique(hist[0]["years"])) == 86
