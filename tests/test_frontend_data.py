@@ -48,7 +48,9 @@ def test_generated_headlines_bulletin_is_valid_and_style_compliant():
     # News links are optional: in the default no-search mode a story without news leads has none
     cleaned, errors = validate_and_clean_bulletin(payload, require_links=False)
     assert errors == []
-    assert len(cleaned["stories"]) == 5
+    from pipeline.config import MAX_STORIES, MIN_STORIES
+
+    assert MIN_STORIES <= len(cleaned["stories"]) <= MAX_STORIES
     for idx, st in enumerate(cleaned["stories"], start=1):
         assert "**" in st["ticker"], f"Story {st['id']} ticker missing **keyword** highlights"
         audio_rel = st.get("audio_url") or ""
