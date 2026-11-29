@@ -728,11 +728,15 @@ def test_section4_gdacs_iscurrent_filter_workflow_and_stamped_audio():
     # 4.2: Stamped audio filenames
     assert format_audio_stamp("2026-11-27T07:30:12Z") == "20261127T073012Z"
 
-    # 4.3: Workflow never commits site/data to main and never puts github.run_id in cache key
+    # 4.3: Workflow never commits site/data to main, keeps a rolling ERA5 cache (a new key each run, restored
+    # by prefix, so the cache is actually updated), has a job timeout, and checks freshness before building
     wf_txt = (Path(__file__).resolve().parent.parent / ".github" / "workflows" / "refresh.yml").read_text()
     assert "git add site/data" not in wf_txt
     assert "HEAD:main" not in wf_txt
-    assert "github.run_id" not in wf_txt
+    if "github.run_id" in wf_txt:
+        assert "restore-keys" in wf_txt
+    assert "timeout-minutes" in wf_txt
+    assert "pipeline.check_fresh" in wf_txt
 
 
 
