@@ -735,3 +735,42 @@ def test_writer_must_return_one_story_per_chosen_story(monkeypatch):
     with pytest.raises(news_agent.WriterValidationError, match="Expected exactly 6 stories"):
         news_agent.generate_headlines_with_claude(weather, six[:6], [], None)
     assert len(calls) == news_agent.MAX_ATTEMPTS
+
+
+def test_climate_rule_matches_the_brief_and_never_fails_a_run(monkeypatch):
+    """Live failure: a mild-air storm story was required to have a climate sentence (the brief said storms
+    don't need one), a fix dropped its news links, and the run failed over an optional sentence."""
+    from pipeline import news_agent
+    from pipeline.places import attach_location_context
+
+    now = datetime(2026, 11, 28, 3, tzinfo=timezone.utc)
+    weather = _weather(now)
+    warm = {"local_seasonal_warming_c_since_1940_1979": 1.2}
+    cands = attach_location_context(
+        [
+            _cand(1, "heat", 35.5, -97.5, climate_shift=warm),
+            _cand(2, "heat", -25.0, 135.0),
+            _cand(3, "rain", 15.5, 108.5, climate_shift=warm),
+            _cand(4, "rain", 14.0, 121.0),
+            _cand(5, "cyclone", 45.0, -63.0, climate_shift=warm, high_vs_typical_c=5.0),  # mild-air storm
+        ],
+        weather,
+    )
+    # 1. Storms are not required to carry a climate sentence, even when the air is unusually mild
+    storm = {"centre": {"lat": 45.0, "lon": -63.0}, "cues": [{"spoken": "Gusts could reach 110 km/h."}]}
+    assert news_agent.check_climate_sentences([storm], [cands[4]]) == []
+
+    # 2. A corrected story that comes back without its news links keeps the old ones
+    draft = {"stories": [{"id": "a", "headline": "old", "news_links": [{"url": "https://x.example/news/1"}]}]}
+    news_agent._merge_fixed_stories(draft, {"stories": {"0": {"id": "a", "headline": "new"}}})
+    assert draft["stories"][0]["headline"] == "new" and draft["stories"][0]["news_links"][0]["url"].endswith("/1")
+
+    # 3. If the writer never adds a requested climate sentence, the run still succeeds (accuracy is all that blocks)
+    stories = news_agent.build_deterministic_bulletin(weather, cands, warnings=[], fetch_live_rss=False)["stories"]
+    for st in stories:
+        st["id"] = "claude-" + st["id"]
+        st["cues"][-1]["spoken"] = "Local forecasts will have the latest detail."  # no climate sentence anywhere
+    calls = _fake_claude(monkeypatch, [json.dumps({"stories": stories})] * 3)
+    bulletin = news_agent.generate_headlines_with_claude(weather, cands, [], None)
+    assert len(bulletin["stories"]) == 5 and len(calls) == news_agent.MAX_ATTEMPTS
+    assert "climate sentence" in calls[1]["messages"][-1]["content"]  # it was asked for

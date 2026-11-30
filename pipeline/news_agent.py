@@ -403,9 +403,8 @@ def check_climate_sentences(stories: list[dict], candidates: list[dict]) -> list
         # Only where the local figures show a clear signal: warming >= 0.5 C, or >= 5 of the top ten years
         # since 2000 (about 3 would be there by chance)
         clear_signal = (warming is not None and 0.5 <= float(warming) <= 3.5) or (era.get("top10_years_since_2000") or 0) >= 5
-        hot = cand.get("kind") == "heat" or (era.get("high_vs_typical_c") or 0) >= 3
-        wet = cand.get("kind") == "rain"
-        if clear_signal and (hot or wet) and not _RE_CLIMATE.search(str(cues[-1].get("spoken") or "")):
+        # Same rule as the brief: heat and heavy-rain stories (not storms that merely bring mild air)
+        if clear_signal and cand.get("kind") in ("heat", "rain") and not _RE_CLIMATE.search(str(cues[-1].get("spoken") or "")):
             errs.append(
                 f"stories[{i}]: end this story with a climate sentence for this place (last cue, anomaly layer), "
                 "using history.climate."
@@ -413,11 +412,25 @@ def check_climate_sentences(stories: list[dict], candidates: list[dict]) -> list
     return errs
 
 
+_KEEP_IF_MISSING = ("news_links", "news_facts", "centre", "stats", "region", "country", "hazard", "primary_layer", "kicker", "id")
+
+
+def _keep_missing_fields(old: dict, new: dict) -> dict:
+    """A corrected story sometimes comes back without fields it was not asked to change (e.g. news_links):
+    carry those over from the previous version instead of failing on them."""
+    if not isinstance(old, dict):
+        return new
+    for key in _KEEP_IF_MISSING:
+        if key in old and (key not in new or new.get(key) in (None, "", [], {})):
+            new[key] = old[key]
+    return new
+
+
 def _merge_fixed_stories(draft: dict, fix: dict) -> None:
     """Apply a retry answer: either {"stories": {"<index>": story, ...}} or a full {"stories": [...]} list."""
     fixed = fix.get("stories")
     if isinstance(fixed, list) and len(fixed) == len(draft["stories"]):
-        draft["stories"] = fixed
+        draft["stories"] = [_keep_missing_fields(o, n) if isinstance(n, dict) else n for o, n in zip(draft["stories"], fixed)]
     elif isinstance(fixed, dict):
         for key, story in fixed.items():
             try:
@@ -425,7 +438,7 @@ def _merge_fixed_stories(draft: dict, fix: dict) -> None:
             except ValueError:
                 continue
             if 0 <= idx < len(draft["stories"]) and isinstance(story, dict):
-                draft["stories"][idx] = story
+                draft["stories"][idx] = _keep_missing_fields(draft["stories"][idx], story)
 
 
 def generate_headlines_with_claude(
@@ -543,9 +556,16 @@ def generate_headlines_with_claude(
                         errors.append(f"Expected exactly {n_wanted} stories (one per entry in stories_to_write), got {n_got}.")
                     if not any(e.startswith("Expected") for e in errors):
                         errors += check_story_news(cleaned.get("stories") or [], user_payload)
-                        errors += check_climate_sentences(cleaned.get("stories") or [], stories)
-                    if not errors:
+                        advisory = check_climate_sentences(cleaned.get("stories") or [], stories)
+                    else:
+                        advisory = []
+                    # A missing climate sentence is worth asking for, but never worth failing the run:
+                    # on the last attempt only accuracy problems count.
+                    if not errors and (not advisory or attempt + 1 == MAX_ATTEMPTS):
+                        if advisory:
+                            print(f"[news_agent] Note (not blocking): {advisory}", file=sys.stderr)
                         return cleaned
+                    errors = errors + advisory
                     print(f"[news_agent] Validation issues on attempt {attempt + 1}: {errors}", file=sys.stderr)
                     bad = sorted({int(m.group(1)) for e in errors if (m := re.match(r"stories\[(\d+)\]", e))})
                     if bad and all(re.match(r"stories\[\d+\]", e) for e in errors):
@@ -554,7 +574,8 @@ def generate_headlines_with_claude(
                             "Fix every problem below. Return ONLY a JSON object of the corrected stories, keyed by "
                             'their index, for example {"stories": {"2": {...}}}. Include just these stories: '
                             + ", ".join(str(i) for i in bad)
-                            + ".\n"
+                            + ". Return each one complete, with all its fields (including news_links and news_facts), "
+                            "and keep everything that was already correct.\n"
                         )
                     else:
                         request = "Fix every problem below and return ONLY the complete corrected JSON object (all stories).\n"
