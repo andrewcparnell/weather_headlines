@@ -1,8 +1,17 @@
-import { WeatherGlobe, sampleLayerColourAtValue } from './globe.js?v=20057205';
-import { LocationSearch } from './search.js?v=20057205';
-import { BroadcastTour } from './tour.js?v=20057205';
+import { WeatherGlobe, sampleLayerColourAtValue } from './globe.js?v=5f3894e0';
+import { LocationSearch } from './search.js?v=5f3894e0';
+import { BroadcastTour } from './tour.js?v=5f3894e0';
 
 const $ = id => document.getElementById(id);
+
+/** Count an action in GoatCounter (anonymous, no cookies). Does nothing if the script is blocked. */
+function track(name, title = '') {
+  try {
+    window.goatcounter?.count?.({ path: name, title: title || name, event: true });
+  } catch {
+    // analytics must never break the app
+  }
+}
 
 let manifestData = null;
 let reportCreatedIso = null;
@@ -239,6 +248,7 @@ async function init() {
   document.querySelectorAll('.layer-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       const layerId = btn.dataset.layer;
+      track(`layer-${layerId}`);
       globe.setLayer(layerId);
       setActiveLayerButtons(layerId);
       closeMobileLayersMenu();
@@ -252,6 +262,7 @@ async function init() {
 
   const search = new LocationSearch($('searchInput'), $('searchResults'), place => {
     if (tour.active) tour.stop({ completed: false });
+    track('search', place.name);
     globe.setSearchMarker(place.lat, place.lon, place.name);
     globe.flyTo(place.lat, place.lon, place.distance || 1.6, 1750);
     showSpotReadout(globe, {

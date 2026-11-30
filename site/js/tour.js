@@ -1,5 +1,14 @@
 import * as THREE from 'three';
-import { latLonToVec3, vec3ToLatLon } from './globe.js?v=20057205';
+import { latLonToVec3, vec3ToLatLon } from './globe.js?v=5f3894e0';
+
+/** Count an action in GoatCounter (anonymous, no cookies). Does nothing if the script is blocked. */
+function track(name, title = '') {
+  try {
+    window.goatcounter?.count?.({ path: name, title: title || name, event: true });
+  } catch {
+    // analytics must never break the app
+  }
+}
 
 const STORY_FLIGHT_MS = 1850;
 const FALLBACK_STORY_SEC = 47;
@@ -318,6 +327,7 @@ export class BroadcastTour {
       return;
     }
     this._pendingStartIndex = null;
+    track('play-headlines');
     this._hideUnavailableNotice();
 
     if ('speechSynthesis' in window) {
@@ -343,6 +353,9 @@ export class BroadcastTour {
   }
 
   stop({ completed = false } = {}) {
+    if (this.active) {
+      track(completed ? 'tour-finished' : `tour-closed-at-story-${this.storyIndex + 1}`);
+    }
     this.active = false;
     this.phase = 'idle';
     this._pendingStartIndex = null;
@@ -386,6 +399,7 @@ export class BroadcastTour {
 
   toggleMute() {
     this.voiceEnabled = !this.voiceEnabled;
+    if (this.voiceEnabled) track('sound-on');
     this.audio.muted = !this.voiceEnabled;
     this._clearPendingMetaListener();
 
@@ -459,6 +473,7 @@ export class BroadcastTour {
 
     this.storyIndex = Math.max(0, index);
     const story = this.stories[this.storyIndex];
+    track(`story-${this.storyIndex + 1}`, story.headline || '');
     this.cues = normaliseStoryCues(story);
     this.storyDurationSec =
       this.cues[this.cues.length - 1]?.endSec || Number(story.duration_sec) || FALLBACK_STORY_SEC;
@@ -711,7 +726,16 @@ export class BroadcastTour {
     // re-focuses it when the user returns and the bar used to stay frozen for good.
     this.dom.newsLinks?.addEventListener('click', e => {
       const link = e.target.closest?.('a');
-      if (link) setTimeout(() => link.blur(), 0);
+      if (link) {
+        let host = '';
+        try {
+          host = new URL(link.href).hostname.replace(/^www\./, '');
+        } catch {
+          // ignore malformed links
+        }
+        track('news-link', host);
+        setTimeout(() => link.blur(), 0);
+      }
     });
 
     document.addEventListener('keydown', e => {

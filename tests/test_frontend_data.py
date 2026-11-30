@@ -308,3 +308,17 @@ def test_mobile_camera_framing_and_responsive_controls():
             f"{label} ({w}x{h}) globe occupies {screen_width_fraction:.2%} of width (expected 55%-90%)"
         )
 
+
+
+def test_anonymous_analytics_is_wired_in_and_cannot_break_the_app():
+    html = (SITE_DIR / "index.html").read_text()
+    main_js = (SITE_DIR / "js" / "main.js").read_text()
+    tour_js = (SITE_DIR / "js" / "tour.js").read_text()
+    assert 'data-goatcounter="https://andrewparnell.goatcounter.com/count"' in html
+    assert 'src="https://gc.zgo.at/count.js"' in html and " async " in html
+    assert "no cookies" in html  # privacy note in the footer
+    for js in (main_js, tour_js):
+        assert "window.goatcounter?.count?.(" in js and "catch" in js
+    for event in ("play-headlines", "story-${", "tour-finished", "sound-on", "news-link"):
+        assert event in tour_js
+    assert "layer-${layerId}" in main_js and "track('search'" in main_js
