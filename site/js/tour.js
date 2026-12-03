@@ -1,8 +1,11 @@
 import * as THREE from 'three';
-import { latLonToVec3, vec3ToLatLon } from './globe.js?v=b6267d74';
+import { latLonToVec3, vec3ToLatLon } from './globe.js?v=76cfe0ec';
 
-/** Count an action in GoatCounter (anonymous, no cookies). Does nothing if the script is blocked. */
+let tvModeSuppressedAnalytics = false;
+
+/** Count an action in GoatCounter (anonymous, no cookies). Does nothing if the script is blocked or in TV kiosk mode. */
 function track(name, title = '') {
+  if (tvModeSuppressedAnalytics) return;
   try {
     window.goatcounter?.count?.({ path: name, title: title || name, event: true });
   } catch {
@@ -154,11 +157,14 @@ function buildCameraKnots(cues, totalDur) {
 }
 
 export class BroadcastTour {
-  constructor(globe, dom, { onLayerSync, onBulletinApplied } = {}) {
+  constructor(globe, dom, { onLayerSync, onBulletinApplied, onTourComplete, tvMode = null } = {}) {
     this.globe = globe;
     this.dom = dom;
     this.onLayerSync = onLayerSync;
     this.onBulletinApplied = onBulletinApplied;
+    this.onTourComplete = onTourComplete;
+    this.tvMode = tvMode === 1 || tvMode === 2 ? tvMode : null;
+    tvModeSuppressedAnalytics = Boolean(this.tvMode);
 
     this.stories = [];
     this.bulletinStamp = '';
@@ -320,10 +326,20 @@ export class BroadcastTour {
     this.audioAvailable = true;
   }
 
+  requestAutoStart(startIndex = 0) {
+    if (this.stories.length) {
+      this.start(startIndex);
+    } else {
+      this._pendingStartIndex = startIndex;
+    }
+  }
+
   start(startIndex = 0) {
     if (!this.stories.length) {
-      this._pendingStartIndex = null;
-      this._showUnavailableNotice('Headlines unavailable, please try again shortly');
+      this._pendingStartIndex = this.tvMode ? startIndex : null;
+      if (!this.tvMode) {
+        this._showUnavailableNotice('Headlines unavailable, please try again shortly');
+      }
       return;
     }
     this._pendingStartIndex = null;
@@ -349,7 +365,9 @@ export class BroadcastTour {
     this._syncSoundButtonUi();
     this.globe.setTourMode(true);
     this.goToStory(startIndex, { playSting: true });
-    this.dom.nextBtn?.focus();
+    if (!this.tvMode) {
+      this.dom.nextBtn?.focus();
+    }
   }
 
   stop({ completed = false } = {}) {
@@ -383,18 +401,24 @@ export class BroadcastTour {
 
     document.body.classList.remove('tour-active');
     this.dom.tourHud.hidden = true;
-    this.dom.playLauncher.hidden = false;
+    this.dom.playLauncher.hidden = Boolean(this.tvMode);
     this._syncSoundButtonUi();
 
-    if (this._preTourLayer) {
-      this.globe.setLayer(this._preTourLayer);
-      this.onLayerSync?.(this._preTourLayer);
+    const restoreLayer = this.tvMode === 1 ? 'temperature' : this._preTourLayer;
+    if (restoreLayer) {
+      this.globe.setLayer(restoreLayer);
+      this.onLayerSync?.(restoreLayer);
     }
 
     this.globe.setTourMode(false);
     this.globe.setCityLabels([]);
     this.globe.highlightStoryPin(-1);
-    this.dom.playTourBtn?.focus();
+    if (!this.tvMode) {
+      this.dom.playTourBtn?.focus();
+    }
+    if (completed) {
+      this.onTourComplete?.();
+    }
   }
 
   toggleMute() {
@@ -460,8 +484,12 @@ export class BroadcastTour {
     }
 
     if (index >= this.stories.length) {
-      this.stop({ completed: true });
-      return;
+      if (this.tvMode === 2) {
+        index = 0;
+      } else {
+        this.stop({ completed: true });
+        return;
+      }
     }
 
     this._clearPendingMetaListener();
@@ -740,7 +768,7 @@ export class BroadcastTour {
 
     document.addEventListener('keydown', e => {
       if (!this.active || document.activeElement?.tagName === 'INPUT') return;
-      if (e.key === 'Escape') {
+      if (e.key === 'Escape' && !this.tvMode) {
         this.stop({ completed: false });
       } else if (e.key === 'ArrowRight') {
         this.goToStory(this.storyIndex + 1, { playSting: true });
@@ -753,7 +781,7 @@ export class BroadcastTour {
   }
 
   _isTickerPaused(bar) {
-    if (!bar) return false;
+    if (!bar || this.tvMode) return false;
     if (this.canHover && bar.matches(':hover')) return true;
     try {
       return Boolean(bar.querySelector(':focus-visible'));

@@ -339,3 +339,30 @@ def test_standard_mode_auto_cycles_weather_layers_every_20_seconds():
         assert guard in main_js, f"Missing auto-cycle guard {guard} in main.js"
     assert "globe.setLayer(nextLayer)" in main_js
     assert "setActiveLayerButtons(nextLayer)" in main_js
+
+
+def test_tv_kiosk_modes_1_and_2_and_short_routes():
+    main_js = (SITE_DIR / "js" / "main.js").read_text()
+    tour_js = (SITE_DIR / "js" / "tour.js").read_text()
+    css = (SITE_DIR / "style.css").read_text()
+
+    # URL & hostname resolver supports ?tv=1, ?tv=2, and headlines2.aimsir.org
+    assert "export function resolveTvMode" in main_js
+    assert "headlines2.aimsir.org" in main_js
+    assert "tvMode1LayersShown >= available.length" in main_js
+    assert "maybeStartTvMode2" in main_js
+
+    # Mode 2 loops Story N -> Story 1; Mode 1 stops tour after Story N and triggers onTourComplete back to globe
+    assert "if (this.tvMode === 2)" in tour_js
+    assert "index = 0;" in tour_js
+    assert "this.onTourComplete?.()" in tour_js
+    assert "if (!bar || this.tvMode) return false;" in tour_js
+    assert "e.key === 'Escape' && !this.tvMode" in tour_js
+
+    # Distance-readable TV styling & hidden mouse-only controls
+    assert "body.tv-mode .chyron-actions" in css
+    assert "body.tv-mode .voice-script-text" in css
+
+    # Short TV remote-friendly path aliases /tv1/ and /tv2/
+    assert "../?tv=1" in (SITE_DIR / "tv1" / "index.html").read_text()
+    assert "../?tv=2" in (SITE_DIR / "tv2" / "index.html").read_text()

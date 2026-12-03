@@ -1,14 +1,47 @@
-import { WeatherGlobe, sampleLayerColourAtValue } from './globe.js?v=b6267d74';
-import { LocationSearch } from './search.js?v=b6267d74';
-import { BroadcastTour } from './tour.js?v=b6267d74';
+import { WeatherGlobe, sampleLayerColourAtValue } from './globe.js?v=76cfe0ec';
+import { LocationSearch } from './search.js?v=76cfe0ec';
+import { BroadcastTour } from './tour.js?v=76cfe0ec';
 
 const $ = id => document.getElementById(id);
 
 export const AUTO_CYCLE_LAYERS = ['temperature', 'anomaly', 'wind', 'rain', 'pressure'];
 export const AUTO_LAYER_CYCLE_MS = 20_000;
 
-/** Count an action in GoatCounter (anonymous, no cookies). Does nothing if the script is blocked. */
+/**
+ * Resolve passive TV / kiosk display mode from URL or hostname:
+ * - Mode 1 (`?tv=1` or `headlines2.aimsir.org`): 20s per weather variable on rotating globe -> Stories 1..N -> back to globe -> repeat.
+ * - Mode 2 (`?tv=2` or `?tv=stories`): Stories 1..N -> back to Story 1 -> repeat continuously.
+ * - `null`: standard interactive web app.
+ */
+export function resolveTvMode(locationObj = window.location) {
+  const params = new URLSearchParams(locationObj.search || '');
+  const raw = (params.get('tv') || params.get('mode') || '').trim().toLowerCase();
+  if (raw === '0' || raw === 'false' || raw === 'off') return null;
+  if (raw === '2' || raw === 'stories' || raw === 'headlines') return 2;
+  if (raw === '1' || raw === 'true' || raw === 'full' || raw === 'cycle' || raw === 'tv') return 1;
+  const host = (locationObj.hostname || '').toLowerCase();
+  if (host === 'headlines2.aimsir.org') return 1;
+  if (host === 'headlines3.aimsir.org') return 2;
+  return null;
+}
+
+export function resolveCycleDwellMs(locationObj = window.location) {
+  const params = new URLSearchParams(locationObj.search || '');
+  const dwellSec = Number(params.get('dwell'));
+  if (Number.isFinite(dwellSec) && dwellSec >= 2 && dwellSec <= 120) {
+    return Math.round(dwellSec * 1000);
+  }
+  return AUTO_LAYER_CYCLE_MS;
+}
+
+const ACTIVE_TV_MODE = resolveTvMode();
+if (ACTIVE_TV_MODE) {
+  window.goatcounter = Object.assign(window.goatcounter || {}, { no_onload: true });
+}
+
+/** Count an action in GoatCounter (anonymous, no cookies). Skipped in passive TV kiosk mode. */
 function track(name, title = '') {
+  if (ACTIVE_TV_MODE) return;
   try {
     window.goatcounter?.count?.({ path: name, title: title || name, event: true });
   } catch {
@@ -175,7 +208,28 @@ function showSpotReadout(globe, { name, sub, lat, lon }) {
 }
 
 async function init() {
+  const tvMode = ACTIVE_TV_MODE;
+  const cycleDwellMs = resolveCycleDwellMs();
   let tour = null;
+  let tvMode2Started = false;
+  let tvMode1LayersShown = 1;
+  let wakeLockSentinel = null;
+
+  const requestTvWakeLock = async () => {
+    if (!tvMode || !navigator.wakeLock?.request || document.hidden) return;
+    try {
+      wakeLockSentinel = await navigator.wakeLock.request('screen');
+    } catch {
+      // Wake lock is best-effort on TV browsers
+    }
+  };
+
+  if (tvMode) {
+    document.body.classList.add('tv-mode', `tv-mode-${tvMode}`);
+    $('playLauncher').hidden = true;
+    void requestTvWakeLock();
+  }
+
   const layerRail = $('layerRail');
   const mobileLayersToggle = $('mobileLayersToggle');
 
@@ -241,18 +295,33 @@ async function init() {
       scriptText: $('voiceScriptText'),
     },
     {
+      tvMode,
       onLayerSync: layerId => setActiveLayerButtons(layerId),
       onBulletinApplied: bulletin => {
         globe.setStoryPins(bulletin.stories, tour.active ? tour.storyIndex : -1);
       },
+      onTourComplete: () => {
+        if (tvMode === 1) {
+          tvMode1LayersShown = 1;
+          lastAutoCycleReset = performance.now();
+        }
+      },
     }
   );
+
+  const maybeStartTvMode2 = () => {
+    if (tvMode === 2 && !tvMode2Started && manifestData && tour.stories.length) {
+      tvMode2Started = true;
+      tour.start(0);
+    }
+  };
 
   let manualLayerSelected = false;
   let lastAutoCycleReset = performance.now();
 
   document.querySelectorAll('.layer-btn').forEach(btn => {
     btn.addEventListener('click', () => {
+      if (tvMode) return;
       const layerId = btn.dataset.layer;
       manualLayerSelected = true;
       lastAutoCycleReset = performance.now();
@@ -266,6 +335,7 @@ async function init() {
   const canAutoCycleLayers = () =>
     Boolean(
       manifestData &&
+        tvMode !== 2 &&
         !document.hidden &&
         !manualLayerSelected &&
         !tour?.active &&
@@ -281,16 +351,27 @@ async function init() {
       lastAutoCycleReset = now;
       return;
     }
-    if (now - lastAutoCycleReset >= AUTO_LAYER_CYCLE_MS) {
+    if (now - lastAutoCycleReset >= cycleDwellMs) {
       lastAutoCycleReset = now;
       const available = AUTO_CYCLE_LAYERS.filter(id => globe.layerTextures.has(id));
       if (available.length < 2) return;
+
+      // TV Mode 1: after showing all 5 weather variables for 20s each, launch Stories 1..N
+      if (tvMode === 1 && tvMode1LayersShown >= available.length && tour.stories.length > 0) {
+        tvMode1LayersShown = 1;
+        tour.start(0);
+        return;
+      }
+
       const idx = available.indexOf(globe.currentLayer);
       const nextLayer = available[(idx + 1) % available.length];
       globe.setLayer(nextLayer);
       setActiveLayerButtons(nextLayer);
+      if (tvMode === 1) {
+        tvMode1LayersShown += 1;
+      }
     }
-  }, 500);
+  }, 250);
 
   $('spotClose').addEventListener('click', () => {
     $('spotCard').hidden = true;
@@ -334,6 +415,7 @@ async function init() {
         if (bulletin.generated_utc) {
           updateReportScheduleUi(bulletin.generated_utc);
         }
+        maybeStartTvMode2();
         if (isPoll && changed) {
           const manifest = await globe.loadWeatherManifest('data/manifest.json');
           manifestData = manifest;
@@ -365,6 +447,9 @@ async function init() {
   document.addEventListener('visibilitychange', () => {
     if (!document.hidden) {
       updateReportScheduleUi();
+      if (tvMode && (!wakeLockSentinel || wakeLockSentinel.released)) {
+        void requestTvWakeLock();
+      }
       if (isNearScheduledReportWindow()) {
         void fetchLatestBulletin(true);
       }
@@ -375,6 +460,9 @@ async function init() {
     const manifest = await globe.loadWeatherManifest('data/manifest.json');
     manifestData = manifest;
     updateLegend(globe.currentLayer);
+    lastAutoCycleReset = performance.now();
+    tvMode1LayersShown = 1;
+    maybeStartTvMode2();
     if (!reportCreatedIso && manifest.generated_utc) {
       updateReportScheduleUi(manifest.generated_utc);
     }
