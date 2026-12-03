@@ -322,3 +322,20 @@ def test_anonymous_analytics_is_wired_in_and_cannot_break_the_app():
     for event in ("play-headlines", "story-${", "tour-finished", "sound-on", "news-link"):
         assert event in tour_js
     assert "layer-${layerId}" in main_js and "track('search'" in main_js
+
+
+def test_standard_mode_auto_cycles_weather_layers_every_20_seconds():
+    main_js = (SITE_DIR / "js" / "main.js").read_text()
+    assert "AUTO_CYCLE_LAYERS = ['temperature', 'anomaly', 'wind', 'rain', 'pressure']" in main_js
+    assert "AUTO_LAYER_CYCLE_MS = 20_000" in main_js
+    for guard in (
+        "!manualLayerSelected",
+        "!tour?.active",
+        "!globe.tourControlled",
+        "globe.autoSpin",
+        "!globe.reducedMotion",
+        "!document.hidden",
+    ):
+        assert guard in main_js, f"Missing auto-cycle guard {guard} in main.js"
+    assert "globe.setLayer(nextLayer)" in main_js
+    assert "setActiveLayerButtons(nextLayer)" in main_js

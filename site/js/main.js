@@ -1,8 +1,11 @@
-import { WeatherGlobe, sampleLayerColourAtValue } from './globe.js?v=5f3894e0';
-import { LocationSearch } from './search.js?v=5f3894e0';
-import { BroadcastTour } from './tour.js?v=5f3894e0';
+import { WeatherGlobe, sampleLayerColourAtValue } from './globe.js?v=b6267d74';
+import { LocationSearch } from './search.js?v=b6267d74';
+import { BroadcastTour } from './tour.js?v=b6267d74';
 
 const $ = id => document.getElementById(id);
+
+export const AUTO_CYCLE_LAYERS = ['temperature', 'anomaly', 'wind', 'rain', 'pressure'];
+export const AUTO_LAYER_CYCLE_MS = 20_000;
 
 /** Count an action in GoatCounter (anonymous, no cookies). Does nothing if the script is blocked. */
 function track(name, title = '') {
@@ -245,15 +248,49 @@ async function init() {
     }
   );
 
+  let manualLayerSelected = false;
+  let lastAutoCycleReset = performance.now();
+
   document.querySelectorAll('.layer-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       const layerId = btn.dataset.layer;
+      manualLayerSelected = true;
+      lastAutoCycleReset = performance.now();
       track(`layer-${layerId}`);
       globe.setLayer(layerId);
       setActiveLayerButtons(layerId);
       closeMobileLayersMenu();
     });
   });
+
+  const canAutoCycleLayers = () =>
+    Boolean(
+      manifestData &&
+        !document.hidden &&
+        !manualLayerSelected &&
+        !tour?.active &&
+        !globe.tourControlled &&
+        globe.autoSpin &&
+        !globe.reducedMotion &&
+        !layerRail.classList.contains('layers-open')
+    );
+
+  setInterval(() => {
+    const now = performance.now();
+    if (!canAutoCycleLayers()) {
+      lastAutoCycleReset = now;
+      return;
+    }
+    if (now - lastAutoCycleReset >= AUTO_LAYER_CYCLE_MS) {
+      lastAutoCycleReset = now;
+      const available = AUTO_CYCLE_LAYERS.filter(id => globe.layerTextures.has(id));
+      if (available.length < 2) return;
+      const idx = available.indexOf(globe.currentLayer);
+      const nextLayer = available[(idx + 1) % available.length];
+      globe.setLayer(nextLayer);
+      setActiveLayerButtons(nextLayer);
+    }
+  }, 500);
 
   $('spotClose').addEventListener('click', () => {
     $('spotCard').hidden = true;

@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { latLonToVec3, vec3ToLatLon } from './globe.js?v=5f3894e0';
+import { latLonToVec3, vec3ToLatLon } from './globe.js?v=b6267d74';
 
 /** Count an action in GoatCounter (anonymous, no cookies). Does nothing if the script is blocked. */
 function track(name, title = '') {
