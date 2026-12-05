@@ -1,0 +1,1278 @@
+{
+  "version": 1,
+  "generated_utc": "2026-12-05T20:28:51Z",
+  "model_run_utc": "2026-12-05T12:00:00Z",
+  "valid_time_utc": "2026-12-05T21:00:00Z",
+  "edition_title": "World Weather Headlines - 20:28 UTC, 5 December 2026",
+  "generator": "anthropic:claude-sonnet-5-5",
+  "stories": [
+    {
+      "id": "2026-12-new-zealand-canterbury-gales",
+      "rank": 1,
+      "kicker": "GALES · CANTERBURY",
+      "headline": "New Zealand: a gale-force night forecast over the Canterbury high country",
+      "ticker": "Gusts could reach **122 km/h** in North Canterbury hills /// Orange **wind and rain warnings** across the South Island /// High near **12.8 °C**, **2.4 °C** below typical /// Matched or beaten in only **3 of 86** years /// Now about **0.85 °C** warmer than mid-century",
+      "voice_script": "New Zealand: gusts could reach 122 km/h in the hills west of Kaikoura, strong enough to bring down trees and shove high-sided vehicles across the road. RNZ reports orange wind and rain warnings for the South Island, while the NZ Herald says Christchurch is bracing for a hot, windy start to a busy weekend. Here the day is forecast to peak near 12.8 °C, about 2.4 °C below the typical high, so the heat is more of a Christchurch story. Gusts this strong have been matched or beaten in only 3 of the last 86 years at this time of year, most recently in 1997. This time of year here is now about 0.85 °C warmer than in the mid-twentieth century, though the data shows no clear change in windstorms themselves.",
+      "region": "Canterbury",
+      "country": "New Zealand",
+      "hazard": "wind",
+      "primary_layer": "wind",
+      "centre": {
+        "lat": -42.5,
+        "lon": 172.5
+      },
+      "stats": {
+        "headline_metric": "122 km/h",
+        "metric_label": "forecast gust",
+        "era5_rank": "Among the top 5 since 1940",
+        "persistence": "17 of 28 days with gusts over 65 km/h"
+      },
+      "camera_waypoints": [
+        {
+          "lat": -42.85,
+          "lon": 171.89,
+          "distance": 1.82
+        },
+        {
+          "lat": -42.62,
+          "lon": 172.32,
+          "distance": 1.68
+        },
+        {
+          "lat": -42.35,
+          "lon": 172.71,
+          "distance": 1.64
+        },
+        {
+          "lat": -42.15,
+          "lon": 173.11,
+          "distance": 1.76
+        }
+      ],
+      "cues": [
+        {
+          "layer": "wind",
+          "lat": -42.5,
+          "lon": 172.5,
+          "distance": 1.82,
+          "bearing": -10.0,
+          "label": "NORTH CANTERBURY",
+          "metric": "122 km/h",
+          "spoken": "New Zealand: gusts could reach 122 km/h in the hills west of Kaikoura, strong enough to bring down trees and shove high-sided vehicles across the road.",
+          "ticker": "Gusts could reach **122 km/h** in North Canterbury hills",
+          "start_sec": 0.0,
+          "end_sec": 10.66
+        },
+        {
+          "layer": "wind",
+          "lat": -43.53,
+          "lon": 172.64,
+          "distance": 1.71,
+          "bearing": -5.0,
+          "label": "CHRISTCHURCH",
+          "metric": "Wind warnings",
+          "spoken": "RNZ reports orange wind and rain warnings for the South Island, while the NZ Herald says Christchurch is bracing for a hot, windy start to a busy weekend.",
+          "ticker": "Orange **wind and rain warnings** across the South Island",
+          "start_sec": 10.66,
+          "end_sec": 20.54
+        },
+        {
+          "layer": "temperature",
+          "lat": -42.5,
+          "lon": 172.5,
+          "distance": 1.66,
+          "bearing": 0.0,
+          "label": "TEMPERATURES",
+          "metric": "12.8 °C",
+          "spoken": "Here the day is forecast to peak near 12.8 °C, about 2.4 °C below the typical high, so the heat is more of a Christchurch story.",
+          "ticker": "High near **12.8 °C**, **2.4 °C** below typical",
+          "start_sec": 20.54,
+          "end_sec": 30.62
+        },
+        {
+          "layer": "wind",
+          "lat": -42.5,
+          "lon": 172.5,
+          "distance": 1.67,
+          "bearing": 5.0,
+          "label": "HOW RARE",
+          "metric": "3 of 86 years",
+          "spoken": "Gusts this strong have been matched or beaten in only 3 of the last 86 years at this time of year, most recently in 1997.",
+          "ticker": "Matched or beaten in only **3 of 86** years",
+          "start_sec": 30.62,
+          "end_sec": 39.0
+        },
+        {
+          "layer": "anomaly",
+          "lat": -42.5,
+          "lon": 172.5,
+          "distance": 1.76,
+          "bearing": 10.0,
+          "label": "LONG-TERM WARMING",
+          "metric": "+0.85 °C",
+          "spoken": "This time of year here is now about 0.85 °C warmer than in the mid-twentieth century, though the data shows no clear change in windstorms themselves.",
+          "ticker": "Now about **0.85 °C** warmer than mid-century",
+          "start_sec": 39.0,
+          "end_sec": 49.15
+        }
+      ],
+      "beats": [
+        {
+          "tag": "THE FORECAST",
+          "title": "The forecast",
+          "layer": "wind",
+          "text": "New Zealand: gusts could reach 122 km/h in the hills west of Kaikoura, strong enough to bring down trees and shove high-sided vehicles across the road."
+        },
+        {
+          "tag": "WHAT IT MEANS",
+          "title": "What it means",
+          "layer": "wind",
+          "text": "RNZ reports orange wind and rain warnings for the South Island, while the NZ Herald says Christchurch is bracing for a hot, windy start to a busy weekend."
+        },
+        {
+          "tag": "THE BACKGROUND",
+          "title": "The background",
+          "layer": "temperature",
+          "text": "Here the day is forecast to peak near 12.8 °C, about 2.4 °C below the typical high, so the heat is more of a Christchurch story. Gusts this strong have been matched or beaten in only 3 of the last 86 years at this time of year, most recently in 1997."
+        },
+        {
+          "tag": "IN CONTEXT",
+          "title": "In context",
+          "layer": "anomaly",
+          "text": "This time of year here is now about 0.85 °C warmer than in the mid-twentieth century, though the data shows no clear change in windstorms themselves."
+        }
+      ],
+      "news_links": [
+        {
+          "source": "Otago Daily Times",
+          "title": "Strong wind warning for Otago and Canterbury highways",
+          "url": "https://www.odt.co.nz/otago/strong-wind-warning-for-otago-and-canterbury-highways-aq350861"
+        },
+        {
+          "source": "RNZ",
+          "title": "Weather: Orange wind and rain warnings for South Island, heat alerts for Christchurch and Napier",
+          "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPanQweTI2d0dzWnVRSGtwbzZoT3Q1X0tpbURYLVpuRVlCaUktT19DbS0zUHJRblo4cW1CUGMzRlExNVA4Vl9DdVhPc2p6Wl9QamN6bzBvRkFTWGFBTG95bi1TMWJ4N2F0Rk00c19VaVZUMklidWxqME5pVkpSNVlNLWl3cmxWMF9GZFdRVXBGUHNhcDNDcmlveFN3aTFvU2U5T093cWxMZXA5Vkdha2d6dFFJWWtsNWE3Q2RkNFlJcnkwcWg2b3VTSnZZekRJcUdYZlJF?oc=5"
+        },
+        {
+          "source": "NZ Herald",
+          "title": "Christchurch braces for 30C scorcher as strong wind watch issued ahead of busy weekend",
+          "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNYjh2bjJfZGZxRjQ0UV9OM0l0TDlKWktfOVhDR09SQlp2NnBxRGZlRTF3c0hfR3dmN1RUanlaUmVrZ0gtT2tYalRscFMwd3FFbW1ZeGlkamZRM194UVpfTk9jM2IwR3NJS2YtVUpPWWdWMmJxdzRPdFRuaGFIaV9rSGJkUW0xTXpqbGVPV2RvdW1KTEVNelI5OTNpelQ5VU9SbHZmWWh5MHFiN3hrVWQ3SF9PRXRoZFNRaUtzaGJPZHZrN0FDUVJza3hQRmhIUWFMTHFBcUJPVQ?oc=5"
+        }
+      ],
+      "news_facts": [
+        {
+          "claim": "RNZ reports orange wind and rain warnings for the South Island, with heat alerts for Christchurch and Napier",
+          "source_url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPanQweTI2d0dzWnVRSGtwbzZoT3Q1X0tpbURYLVpuRVlCaUktT19DbS0zUHJRblo4cW1CUGMzRlExNVA4Vl9DdVhPc2p6Wl9QamN6bzBvRkFTWGFBTG95bi1TMWJ4N2F0Rk00c19VaVZUMklidWxqME5pVkpSNVlNLWl3cmxWMF9GZFdRVXBGUHNhcDNDcmlveFN3aTFvU2U5T093cWxMZXA5Vkdha2d6dFFJWWtsNWE3Q2RkNFlJcnkwcWg2b3VTSnZZekRJcUdYZlJF?oc=5"
+        }
+      ],
+      "nearby_cities": [
+        {
+          "name": "Christchurch",
+          "lat": -43.535,
+          "lon": 172.63,
+          "population": 363200
+        },
+        {
+          "name": "Wellington",
+          "lat": -41.3,
+          "lon": 174.783,
+          "population": 393400
+        },
+        {
+          "name": "Hamilton",
+          "lat": -37.778,
+          "lon": 175.29,
+          "population": 148200
+        },
+        {
+          "name": "Dunedin",
+          "lat": -45.885,
+          "lon": 170.491,
+          "population": 117700
+        }
+      ],
+      "audio_url": "data/audio/story-1-20261205T202851Z.mp3",
+      "duration_sec": 49.15
+    },
+    {
+      "id": "2026-12-south-korea-mild-gwangju",
+      "rank": 2,
+      "kicker": "WARMTH · SOUTH KOREA",
+      "headline": "South Korea: a spring-like December day around Gwangju, with rain to follow",
+      "ticker": "High of **16.3 °C** forecast, **9.4 °C** above typical /// Low of **12.0 °C**, **14.7 °C** above typical /// About **41 mm** of rain forecast in 24 hours /// Matched in only **7 of 86** years, last in 2025 /// About **0.81 °C** warmer than mid-century; **6 of 10** since 2000",
+      "voice_script": "South Korea: a high of 16.3 °C is forecast around Gwangju, a mild spring-like afternoon in a region where December days typically top out below 7 °C. Nights are just as unusual: a low of 12.0 °C is forecast, some 14.7 °C above the typical low for early December. The warmth comes with a soaking, as around 41 mm of rain is forecast over 24 hours, after a month that has already been wetter than normal. Such warmth has been matched or beaten in only 7 of the last 86 years, most recently in 2025, with 2011's 19.7 °C the highest. This time of year here is now about 0.81 °C warmer than in the mid-twentieth century, and six of the ten warmest such days have come since 2000.",
+      "region": "Jeolla",
+      "country": "South Korea",
+      "hazard": "heat",
+      "primary_layer": "temperature",
+      "centre": {
+        "lat": 35.5,
+        "lon": 127.0
+      },
+      "stats": {
+        "headline_metric": "16.3 °C",
+        "metric_label": "forecast high",
+        "era5_rank": "11th highest since 1940",
+        "persistence": "6 of last 14 days unusually warm"
+      },
+      "camera_waypoints": [
+        {
+          "lat": 35.15,
+          "lon": 126.45,
+          "distance": 1.82
+        },
+        {
+          "lat": 35.38,
+          "lon": 126.83,
+          "distance": 1.68
+        },
+        {
+          "lat": 35.65,
+          "lon": 127.19,
+          "distance": 1.64
+        },
+        {
+          "lat": 35.85,
+          "lon": 127.55,
+          "distance": 1.76
+        }
+      ],
+      "cues": [
+        {
+          "layer": "temperature",
+          "lat": 35.5,
+          "lon": 127.0,
+          "distance": 1.82,
+          "bearing": -10.0,
+          "label": "GWANGJU",
+          "metric": "16.3 °C",
+          "spoken": "South Korea: a high of 16.3 °C is forecast around Gwangju, a mild spring-like afternoon in a region where December days typically top out below 7 °C.",
+          "ticker": "High of **16.3 °C** forecast, **9.4 °C** above typical",
+          "start_sec": 0.0,
+          "end_sec": 11.54
+        },
+        {
+          "layer": "temperature",
+          "lat": 35.5,
+          "lon": 127.0,
+          "distance": 1.71,
+          "bearing": -5.0,
+          "label": "MILD NIGHTS",
+          "metric": "12.0 °C",
+          "spoken": "Nights are just as unusual: a low of 12.0 °C is forecast, some 14.7 °C above the typical low for early December.",
+          "ticker": "Low of **12.0 °C**, **14.7 °C** above typical",
+          "start_sec": 11.54,
+          "end_sec": 21.46
+        },
+        {
+          "layer": "rain",
+          "lat": 35.5,
+          "lon": 127.0,
+          "distance": 1.66,
+          "bearing": 0.0,
+          "label": "RAIN",
+          "metric": "41 mm",
+          "spoken": "The warmth comes with a soaking, as around 41 mm of rain is forecast over 24 hours, after a month that has already been wetter than normal.",
+          "ticker": "About **41 mm** of rain forecast in 24 hours",
+          "start_sec": 21.46,
+          "end_sec": 30.67
+        },
+        {
+          "layer": "temperature",
+          "lat": 35.5,
+          "lon": 127.0,
+          "distance": 1.67,
+          "bearing": 5.0,
+          "label": "HOW RARE",
+          "metric": "7 of 86 years",
+          "spoken": "Such warmth has been matched or beaten in only 7 of the last 86 years, most recently in 2025, with 2011's 19.7 °C the highest.",
+          "ticker": "Matched in only **7 of 86** years, last in 2025",
+          "start_sec": 30.67,
+          "end_sec": 41.66
+        },
+        {
+          "layer": "anomaly",
+          "lat": 35.5,
+          "lon": 127.0,
+          "distance": 1.76,
+          "bearing": 10.0,
+          "label": "LONG-TERM WARMING",
+          "metric": "+0.81 °C",
+          "spoken": "This time of year here is now about 0.81 °C warmer than in the mid-twentieth century, and six of the ten warmest such days have come since 2000.",
+          "ticker": "About **0.81 °C** warmer than mid-century; **6 of 10** since 2000",
+          "start_sec": 41.66,
+          "end_sec": 52.01
+        }
+      ],
+      "beats": [
+        {
+          "tag": "THE FORECAST",
+          "title": "The forecast",
+          "layer": "temperature",
+          "text": "South Korea: a high of 16.3 °C is forecast around Gwangju, a mild spring-like afternoon in a region where December days typically top out below 7 °C."
+        },
+        {
+          "tag": "WHAT IT MEANS",
+          "title": "What it means",
+          "layer": "temperature",
+          "text": "Nights are just as unusual: a low of 12.0 °C is forecast, some 14.7 °C above the typical low for early December."
+        },
+        {
+          "tag": "THE BACKGROUND",
+          "title": "The background",
+          "layer": "rain",
+          "text": "The warmth comes with a soaking, as around 41 mm of rain is forecast over 24 hours, after a month that has already been wetter than normal. Such warmth has been matched or beaten in only 7 of the last 86 years, most recently in 2025, with 2011's 19.7 °C the highest."
+        },
+        {
+          "tag": "IN CONTEXT",
+          "title": "In context",
+          "layer": "anomaly",
+          "text": "This time of year here is now about 0.81 °C warmer than in the mid-twentieth century, and six of the ten warmest such days have come since 2000."
+        }
+      ],
+      "news_links": [
+        {
+          "source": "매일경제",
+          "title": "South Korea's Early December May Be Warmest in 58 Years, Prompting Festival Changes",
+          "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1kSkYtUmFZQ2lEVzBxMkl1emNRUDNVZFBVeGthX2VZOHJFRkZIUmxVZU82aTdXdzRHOWhlVXYxWGxlQjFWXy1jNjNVMVZMcVRhTnc?oc=5"
+        }
+      ],
+      "news_facts": [],
+      "nearby_cities": [
+        {
+          "name": "Gwangju",
+          "lat": 35.173,
+          "lon": 126.908,
+          "population": 1440000
+        },
+        {
+          "name": "Seoul",
+          "lat": 37.568,
+          "lon": 126.998,
+          "population": 9796000
+        },
+        {
+          "name": "Busan",
+          "lat": 35.097,
+          "lon": 129.008,
+          "population": 3480000
+        },
+        {
+          "name": "Pyongyang",
+          "lat": 39.021,
+          "lon": 125.753,
+          "population": 3300000
+        },
+        {
+          "name": "Fukuoka",
+          "lat": 33.597,
+          "lon": 130.408,
+          "population": 2792000
+        },
+        {
+          "name": "Daegu",
+          "lat": 35.869,
+          "lon": 128.605,
+          "population": 2460000
+        }
+      ],
+      "audio_url": "data/audio/story-2-20261205T202851Z.mp3",
+      "duration_sec": 52.01
+    },
+    {
+      "id": "2026-12-amazonas-itacoatiara-rain",
+      "rank": 3,
+      "kicker": "RAIN · AMAZONAS",
+      "headline": "Amazonas, Brazil: a heavy tropical downpour forecast near Itacoatiara",
+      "ticker": "Up to **66 mm** of rain forecast in 24 hours /// Last 28 days only **59%** of normal rain /// At least **30%** of Brazilian municipalities lack disaster plans /// Matched or beaten in only **5 of 86** years /// About **1.2 °C** warmer; **7%** more moisture per degree",
+      "voice_script": "Amazonas, Brazil: up to 66 mm of rain is forecast around Itacoatiara on the Amazon's banks, roughly eleven times what falls here on an average day. It follows a drier spell: the past 28 days brought only 59% of the usual rain, so this downpour will be welcome and also a test. Phys.org reports a new assessment finding at least 30% of Brazil's municipalities have no contingency plan for floods, droughts or storms. Rain this heavy has been matched or beaten in only 5 of the last 86 years, most recently in 2020. This time of year here is now about 1.2 °C warmer than in the mid-twentieth century, and a warmer atmosphere holds about 7% more moisture per degree.",
+      "region": "Amazonas",
+      "country": "Brazil",
+      "hazard": "rain",
+      "primary_layer": "rain",
+      "centre": {
+        "lat": -3.0,
+        "lon": -58.5
+      },
+      "stats": {
+        "headline_metric": "66 mm",
+        "metric_label": "forecast 24 h rain",
+        "era5_rank": "6th wettest since 1940",
+        "persistence": "28-day rain 59% of normal"
+      },
+      "camera_waypoints": [
+        {
+          "lat": -3.35,
+          "lon": -58.95,
+          "distance": 1.82
+        },
+        {
+          "lat": -3.12,
+          "lon": -58.64,
+          "distance": 1.68
+        },
+        {
+          "lat": -2.85,
+          "lon": -58.34,
+          "distance": 1.64
+        },
+        {
+          "lat": -2.65,
+          "lon": -58.05,
+          "distance": 1.76
+        }
+      ],
+      "cues": [
+        {
+          "layer": "rain",
+          "lat": -3.0,
+          "lon": -58.5,
+          "distance": 1.82,
+          "bearing": -10.0,
+          "label": "ITACOATIARA",
+          "metric": "66 mm",
+          "spoken": "Amazonas, Brazil: up to 66 mm of rain is forecast around Itacoatiara on the Amazon's banks, roughly eleven times what falls here on an average day.",
+          "ticker": "Up to **66 mm** of rain forecast in 24 hours",
+          "start_sec": 0.0,
+          "end_sec": 10.78
+        },
+        {
+          "layer": "rain",
+          "lat": -3.0,
+          "lon": -58.5,
+          "distance": 1.71,
+          "bearing": -5.0,
+          "label": "RECENT WEEKS",
+          "metric": "59%",
+          "spoken": "It follows a drier spell: the past 28 days brought only 59% of the usual rain, so this downpour will be welcome and also a test.",
+          "ticker": "Last 28 days only **59%** of normal rain",
+          "start_sec": 10.78,
+          "end_sec": 19.82
+        },
+        {
+          "layer": "rain",
+          "lat": -3.0,
+          "lon": -58.5,
+          "distance": 1.66,
+          "bearing": 0.0,
+          "label": "DISASTER PLANNING",
+          "metric": "30%",
+          "spoken": "Phys.org reports a new assessment finding at least 30% of Brazil's municipalities have no contingency plan for floods, droughts or storms.",
+          "ticker": "At least **30%** of Brazilian municipalities lack disaster plans",
+          "start_sec": 19.82,
+          "end_sec": 29.09
+        },
+        {
+          "layer": "rain",
+          "lat": -3.0,
+          "lon": -58.5,
+          "distance": 1.67,
+          "bearing": 5.0,
+          "label": "HOW RARE",
+          "metric": "5 of 86 years",
+          "spoken": "Rain this heavy has been matched or beaten in only 5 of the last 86 years, most recently in 2020.",
+          "ticker": "Matched or beaten in only **5 of 86** years",
+          "start_sec": 29.09,
+          "end_sec": 36.22
+        },
+        {
+          "layer": "anomaly",
+          "lat": -3.0,
+          "lon": -58.5,
+          "distance": 1.76,
+          "bearing": 10.0,
+          "label": "CLIMATE CONTEXT",
+          "metric": "+1.18 °C",
+          "spoken": "This time of year here is now about 1.2 °C warmer than in the mid-twentieth century, and a warmer atmosphere holds about 7% more moisture per degree.",
+          "ticker": "About **1.2 °C** warmer; **7%** more moisture per degree",
+          "start_sec": 36.22,
+          "end_sec": 46.44
+        }
+      ],
+      "beats": [
+        {
+          "tag": "THE FORECAST",
+          "title": "The forecast",
+          "layer": "rain",
+          "text": "Amazonas, Brazil: up to 66 mm of rain is forecast around Itacoatiara on the Amazon's banks, roughly eleven times what falls here on an average day."
+        },
+        {
+          "tag": "WHAT IT MEANS",
+          "title": "What it means",
+          "layer": "rain",
+          "text": "It follows a drier spell: the past 28 days brought only 59% of the usual rain, so this downpour will be welcome and also a test."
+        },
+        {
+          "tag": "THE BACKGROUND",
+          "title": "The background",
+          "layer": "rain",
+          "text": "Phys.org reports a new assessment finding at least 30% of Brazil's municipalities have no contingency plan for floods, droughts or storms. Rain this heavy has been matched or beaten in only 5 of the last 86 years, most recently in 2020."
+        },
+        {
+          "tag": "IN CONTEXT",
+          "title": "In context",
+          "layer": "anomaly",
+          "text": "This time of year here is now about 1.2 °C warmer than in the mid-twentieth century, and a warmer atmosphere holds about 7% more moisture per degree."
+        }
+      ],
+      "news_links": [
+        {
+          "source": "Phys.org",
+          "title": "New assessment reveals gaps in Brazil's local disaster planning and warning systems",
+          "url": "https://phys.org/news/2026-12-reveals-gaps-brazil-local-disaster.html"
+        },
+        {
+          "source": "Bloomberg.com",
+          "title": "Heavy Rains Hurt Arabica Prospects in Brazil’s Coffee Heartland",
+          "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPdGhtTjBJc3c0bGRvYm5tcFRUbEQtOGNhYWc2UEdWRVk2ak05TUhYdUVWUnRhbUowT0dsTTVVQnB2ZFk2VHhRblNYajJEOGNzWUx2Tk5QNXNFaFNJQzNkclB3QUFGWm5tWklNR0VpR0pvTGpJRzB0dFNOdndXa1lwa3oxU1R6WDFvYzl6NWlJblZ0dmRwam5IenF4WjZIYVVYWkdZYlpVX0d5TEd0UXdUam9STTM?oc=5"
+        },
+        {
+          "source": "CPG Click Oil and Gas",
+          "title": "Brazil has storm drainage in 97.4% of municipalities, but only 34 cities have flood-protection systems with levees and pumps",
+          "url": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxPUUFIRmQxOHNfUFJGcVFpc2hySW9hQzBTdzZ0U1M4ajFtOTI0dmxyZzVhLTRlUzJqdzZfcmtzUkNySFNsdXRUUmFndW9QQldEVjZrV092X2lMUzRoNlI0ZFliQW5QUHJUbW9pOXl4TFBvWE9EVHA4YnhwenhYQXR6MGJTTUlRMm8tX2ljRTh4M0s1bWplMHZ6RENsallOZUJwQm9UaVZ4dlBRZjZKSnMyZkxDQ1JDQmRfWDRYYlZORzVYTDlfQVhXSHg2aTl6eGYxRF9SaU5NZ2hoLTdwX2psTnhwdzdnRHkyYWVCaE42SHNfbGRlM1BV?oc=5"
+        }
+      ],
+      "news_facts": [
+        {
+          "claim": "At least 30% of Brazil's municipalities have no contingency plan for floods, severe droughts or storms",
+          "source_url": "https://phys.org/news/2026-12-reveals-gaps-brazil-local-disaster.html"
+        }
+      ],
+      "nearby_cities": [
+        {
+          "name": "Itacoatiara",
+          "lat": -3.14,
+          "lon": -58.44,
+          "population": 51509
+        },
+        {
+          "name": "Manaus",
+          "lat": -3.098,
+          "lon": -60.002,
+          "population": 1753000
+        },
+        {
+          "name": "Natal",
+          "lat": -6.984,
+          "lon": -60.27,
+          "population": 980588
+        },
+        {
+          "name": "Santarém",
+          "lat": -2.433,
+          "lon": -54.7,
+          "population": 230428
+        }
+      ],
+      "audio_url": "data/audio/story-3-20261205T202851Z.mp3",
+      "duration_sec": 46.44
+    },
+    {
+      "id": "2026-12-nova-scotia-offshore-storm",
+      "rank": 4,
+      "kicker": "STORM · NOVA SCOTIA",
+      "headline": "Nova Scotia, Canada: storm-force gusts forecast far out over the Atlantic",
+      "ticker": "Gusts could reach **132 km/h** over the open Atlantic /// Thousands lost power in **Nova Scotia** and New Brunswick /// High of **16.3 °C**, **4.7 °C** above typical /// Matched or beaten in only **3 of 86** years /// About **14 mm** of rain forecast over 24 hours",
+      "voice_script": "Nova Scotia, Canada: gusts could reach 132 km/h over open water around 400 km off the coast, well out of reach of most people. Closer to shore, Global News reported thousands without power in New Brunswick and Nova Scotia amid wind warnings at the start of the week. The air feeding the system is mild, with a high of 16.3 °C forecast, about 4.7 °C above the typical high. Gusts like these have been matched or beaten in only 3 of the last 86 years, most recently in 2006. About 14 mm of rain is also forecast over the day, so mariners crossing these waters can expect a rough, wet passage.",
+      "region": "Nova Scotia",
+      "country": "Canada",
+      "hazard": "wind",
+      "primary_layer": "wind",
+      "centre": {
+        "lat": 42.5,
+        "lon": -59.5
+      },
+      "stats": {
+        "headline_metric": "132 km/h",
+        "metric_label": "forecast gust",
+        "era5_rank": "4th strongest since 1940",
+        "persistence": "11 of 28 days with gusts over 65 km/h"
+      },
+      "camera_waypoints": [
+        {
+          "lat": 42.15,
+          "lon": -60.11,
+          "distance": 1.82
+        },
+        {
+          "lat": 42.38,
+          "lon": -59.68,
+          "distance": 1.68
+        },
+        {
+          "lat": 42.65,
+          "lon": -59.29,
+          "distance": 1.64
+        },
+        {
+          "lat": 42.85,
+          "lon": -58.89,
+          "distance": 1.76
+        }
+      ],
+      "cues": [
+        {
+          "layer": "wind",
+          "lat": 42.5,
+          "lon": -59.5,
+          "distance": 1.82,
+          "bearing": -10.0,
+          "label": "OPEN ATLANTIC",
+          "metric": "132 km/h",
+          "spoken": "Nova Scotia, Canada: gusts could reach 132 km/h over open water around 400 km off the coast, well out of reach of most people.",
+          "ticker": "Gusts could reach **132 km/h** over the open Atlantic",
+          "start_sec": 0.0,
+          "end_sec": 10.75
+        },
+        {
+          "layer": "wind",
+          "lat": 44.65,
+          "lon": -63.57,
+          "distance": 1.71,
+          "bearing": -5.0,
+          "label": "MARITIMES",
+          "metric": "Power cuts",
+          "spoken": "Closer to shore, Global News reported thousands without power in New Brunswick and Nova Scotia amid wind warnings at the start of the week.",
+          "ticker": "Thousands lost power in **Nova Scotia** and New Brunswick",
+          "start_sec": 10.75,
+          "end_sec": 19.25
+        },
+        {
+          "layer": "temperature",
+          "lat": 42.5,
+          "lon": -59.5,
+          "distance": 1.66,
+          "bearing": 0.0,
+          "label": "MILD AIR",
+          "metric": "16.3 °C",
+          "spoken": "The air feeding the system is mild, with a high of 16.3 °C forecast, about 4.7 °C above the typical high.",
+          "ticker": "High of **16.3 °C**, **4.7 °C** above typical",
+          "start_sec": 19.25,
+          "end_sec": 28.56
+        },
+        {
+          "layer": "wind",
+          "lat": 42.5,
+          "lon": -59.5,
+          "distance": 1.67,
+          "bearing": 5.0,
+          "label": "HOW RARE",
+          "metric": "3 of 86 years",
+          "spoken": "Gusts like these have been matched or beaten in only 3 of the last 86 years, most recently in 2006.",
+          "ticker": "Matched or beaten in only **3 of 86** years",
+          "start_sec": 28.56,
+          "end_sec": 36.1
+        },
+        {
+          "layer": "rain",
+          "lat": 42.5,
+          "lon": -59.5,
+          "distance": 1.76,
+          "bearing": 10.0,
+          "label": "RAIN",
+          "metric": "14 mm",
+          "spoken": "About 14 mm of rain is also forecast over the day, so mariners crossing these waters can expect a rough, wet passage.",
+          "ticker": "About **14 mm** of rain forecast over 24 hours",
+          "start_sec": 36.1,
+          "end_sec": 44.45
+        }
+      ],
+      "beats": [
+        {
+          "tag": "THE FORECAST",
+          "title": "The forecast",
+          "layer": "wind",
+          "text": "Nova Scotia, Canada: gusts could reach 132 km/h over open water around 400 km off the coast, well out of reach of most people."
+        },
+        {
+          "tag": "WHAT IT MEANS",
+          "title": "What it means",
+          "layer": "wind",
+          "text": "Closer to shore, Global News reported thousands without power in New Brunswick and Nova Scotia amid wind warnings at the start of the week."
+        },
+        {
+          "tag": "THE BACKGROUND",
+          "title": "The background",
+          "layer": "temperature",
+          "text": "The air feeding the system is mild, with a high of 16.3 °C forecast, about 4.7 °C above the typical high. Gusts like these have been matched or beaten in only 3 of the last 86 years, most recently in 2006."
+        },
+        {
+          "tag": "IN CONTEXT",
+          "title": "In context",
+          "layer": "rain",
+          "text": "About 14 mm of rain is also forecast over the day, so mariners crossing these waters can expect a rough, wet passage."
+        }
+      ],
+      "news_links": [
+        {
+          "source": "CBC",
+          "title": "Supersized heat storms are making Canada the epicentre of apocalyptic fires",
+          "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBoZzRVVUI2NFUzVEktWnFLN3lYajk4YkgyaUgwVHNrbFFGN25TMkNPNFcxa3BoMkNMd0xCRHE3MG5EZGZvR3pGLXBVSll0S2MweHZPVGdmbEVtdmVtb3lrNUYybHpFYVJ0RDRj?oc=5"
+        },
+        {
+          "source": "CBC",
+          "title": "Lee Valley Tools production still stalled by Canada Day flooding",
+          "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPbHgxOXZsWEVKajdXT051S1FIamNIU0NfTWFCRFc4M0FWOUp2Z3NCVXFjUS1RZ3NPUlllWVplR0h1RlZqUkd4b21tazBFaS1MMnNTSHNyenZUQlZpNGQyLXQxYjBrVkJEcm4yaWFUbzZ5SUFKOVpoTzhTcDBRNG9uMktNRHZITFJfMmhoRmVCSlY3QlA2?oc=5"
+        },
+        {
+          "source": "Global News",
+          "title": "Thousands without power in New Brunswick and Nova Scotia amid wind warnings",
+          "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOVXEzeWxuaDlpRUpxcnR2QVhWRG1kZFExSzZ1Sk16eFNaMlBmdVlJOV8zdHhHYkF6b0hQQXptajg3NGs5WHRkbGhRS2ZnZTdoVUItUUQ3WnFQclBhN2ktWl96MTVvTnJuU3FTTkZ3YUdidVVENmdYMllUOGRsbk1CbzBn?oc=5"
+        }
+      ],
+      "news_facts": [
+        {
+          "claim": "Global News reported thousands without power in New Brunswick and Nova Scotia amid wind warnings",
+          "source_url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOVXEzeWxuaDlpRUpxcnR2QVhWRG1kZFExSzZ1Sk16eFNaMlBmdVlJOV8zdHhHYkF6b0hQQXptajg3NGs5WHRkbGhRS2ZnZTdoVUItUUQ3WnFQclBhN2ktWl96MTVvTnJuU3FTTkZ3YUdidVVENmdYMllUOGRsbk1CbzBn?oc=5"
+        }
+      ],
+      "nearby_cities": [
+        {
+          "name": "Halifax",
+          "lat": 44.65,
+          "lon": -63.6,
+          "population": 359111
+        },
+        {
+          "name": "Portland",
+          "lat": 43.672,
+          "lon": -70.246,
+          "population": 135866
+        }
+      ],
+      "audio_url": "data/audio/story-4-20261205T202851Z.mp3",
+      "duration_sec": 44.45
+    },
+    {
+      "id": "2026-12-tibet-high-plateau-winds",
+      "rank": 5,
+      "kicker": "WIND · TIBET",
+      "headline": "Tibet, China: a fierce wind forecast across the frozen high plateau",
+      "ticker": "Gusts could reach **113 km/h** on the Tibetan plateau /// Strongest since 1940, beating **28.5 m/s** of 1984 /// Between **-5.8 °C** and **-15.4 °C** /// Lows **6.5 °C** above typical, highs **1.7 °C** above /// Now about **2.6 °C** warmer than mid-century",
+      "voice_script": "Tibet, China: gusts could reach 113 km/h across a remote, treeless stretch of the plateau, roughly 270 km from the city of Xigaze. That would be the strongest for this time of year since 1940, beating the 28.5 m/s of 1984, with no earlier year matching it. Temperatures are forecast to range from -5.8 °C by day to -15.4 °C at night, which is bitter but milder than usual. Nights are forecast to be about 6.5 °C warmer than typical for early December, and days around 1.7 °C warmer. This time of year on this plateau is now about 2.6 °C warmer than in the mid-twentieth century, one of the stronger signals in this bulletin.",
+      "region": "Tibet",
+      "country": "China",
+      "hazard": "wind",
+      "primary_layer": "wind",
+      "centre": {
+        "lat": 30.5,
+        "lon": 86.5
+      },
+      "stats": {
+        "headline_metric": "113 km/h",
+        "metric_label": "forecast gust",
+        "era5_rank": "Highest for this time of year since 1940",
+        "persistence": "4 of 28 days with gusts over 65 km/h"
+      },
+      "camera_waypoints": [
+        {
+          "lat": 30.15,
+          "lon": 85.98,
+          "distance": 1.82
+        },
+        {
+          "lat": 30.38,
+          "lon": 86.34,
+          "distance": 1.68
+        },
+        {
+          "lat": 30.65,
+          "lon": 86.68,
+          "distance": 1.64
+        },
+        {
+          "lat": 30.85,
+          "lon": 87.02,
+          "distance": 1.76
+        }
+      ],
+      "cues": [
+        {
+          "layer": "wind",
+          "lat": 30.5,
+          "lon": 86.5,
+          "distance": 1.82,
+          "bearing": -10.0,
+          "label": "TIBETAN PLATEAU",
+          "metric": "113 km/h",
+          "spoken": "Tibet, China: gusts could reach 113 km/h across a remote, treeless stretch of the plateau, roughly 270 km from the city of Xigaze.",
+          "ticker": "Gusts could reach **113 km/h** on the Tibetan plateau",
+          "start_sec": 0.0,
+          "end_sec": 11.14
+        },
+        {
+          "layer": "wind",
+          "lat": 30.5,
+          "lon": 86.5,
+          "distance": 1.71,
+          "bearing": -5.0,
+          "label": "HOW RARE",
+          "metric": "Top since 1940",
+          "spoken": "That would be the strongest for this time of year since 1940, beating the 28.5 m/s of 1984, with no earlier year matching it.",
+          "ticker": "Strongest since 1940, beating **28.5 m/s** of 1984",
+          "start_sec": 11.14,
+          "end_sec": 21.07
+        },
+        {
+          "layer": "temperature",
+          "lat": 30.5,
+          "lon": 86.5,
+          "distance": 1.66,
+          "bearing": 0.0,
+          "label": "COLD",
+          "metric": "-15.4 °C",
+          "spoken": "Temperatures are forecast to range from -5.8 °C by day to -15.4 °C at night, which is bitter but milder than usual.",
+          "ticker": "Between **-5.8 °C** and **-15.4 °C**",
+          "start_sec": 21.07,
+          "end_sec": 31.2
+        },
+        {
+          "layer": "anomaly",
+          "lat": 30.5,
+          "lon": 86.5,
+          "distance": 1.67,
+          "bearing": 5.0,
+          "label": "MILD NIGHTS",
+          "metric": "+6.5 °C",
+          "spoken": "Nights are forecast to be about 6.5 °C warmer than typical for early December, and days around 1.7 °C warmer.",
+          "ticker": "Lows **6.5 °C** above typical, highs **1.7 °C** above",
+          "start_sec": 31.2,
+          "end_sec": 40.44
+        },
+        {
+          "layer": "anomaly",
+          "lat": 30.5,
+          "lon": 86.5,
+          "distance": 1.76,
+          "bearing": 10.0,
+          "label": "LONG-TERM WARMING",
+          "metric": "+2.61 °C",
+          "spoken": "This time of year on this plateau is now about 2.6 °C warmer than in the mid-twentieth century, one of the stronger signals in this bulletin.",
+          "ticker": "Now about **2.6 °C** warmer than mid-century",
+          "start_sec": 40.44,
+          "end_sec": 49.66
+        }
+      ],
+      "beats": [
+        {
+          "tag": "THE FORECAST",
+          "title": "The forecast",
+          "layer": "wind",
+          "text": "Tibet, China: gusts could reach 113 km/h across a remote, treeless stretch of the plateau, roughly 270 km from the city of Xigaze."
+        },
+        {
+          "tag": "WHAT IT MEANS",
+          "title": "What it means",
+          "layer": "wind",
+          "text": "That would be the strongest for this time of year since 1940, beating the 28.5 m/s of 1984, with no earlier year matching it."
+        },
+        {
+          "tag": "THE BACKGROUND",
+          "title": "The background",
+          "layer": "temperature",
+          "text": "Temperatures are forecast to range from -5.8 °C by day to -15.4 °C at night, which is bitter but milder than usual. Nights are forecast to be about 6.5 °C warmer than typical for early December, and days around 1.7 °C warmer."
+        },
+        {
+          "tag": "IN CONTEXT",
+          "title": "In context",
+          "layer": "anomaly",
+          "text": "This time of year on this plateau is now about 2.6 °C warmer than in the mid-twentieth century, one of the stronger signals in this bulletin."
+        }
+      ],
+      "news_links": [
+        {
+          "source": "Financial Times",
+          "title": "China’s green energy trading revolution",
+          "url": "https://www.ft.com/content/7b8a9115-6d0a-4678-ac78-7fda5b8b7217?syn-25a6b1a6=1"
+        },
+        {
+          "source": "Le Monde",
+          "title": "In northwestern China, a small wildcat stands up to a giant wind farm project",
+          "url": "https://www.lemonde.fr/en/environment/article/2026/11/29/in-northwestern-china-a-small-wildcat-stands-up-to-a-giant-wind-farm-project_6790984_114.html"
+        }
+      ],
+      "news_facts": [],
+      "nearby_cities": [
+        {
+          "name": "Patna",
+          "lat": 25.627,
+          "lon": 85.128,
+          "population": 2158000
+        },
+        {
+          "name": "Kathmandu",
+          "lat": 27.719,
+          "lon": 85.315,
+          "population": 895000
+        },
+        {
+          "name": "Gorakhpur",
+          "lat": 26.75,
+          "lon": 83.38,
+          "population": 674246
+        },
+        {
+          "name": "Siliguri",
+          "lat": 26.72,
+          "lon": 88.455,
+          "population": 515574
+        },
+        {
+          "name": "Bhagalpur",
+          "lat": 25.23,
+          "lon": 86.98,
+          "population": 361548
+        },
+        {
+          "name": "Muzaffarpur",
+          "lat": 26.12,
+          "lon": 85.38,
+          "population": 333200
+        }
+      ],
+      "audio_url": "data/audio/story-5-20261205T202851Z.mp3",
+      "duration_sec": 49.66
+    },
+    {
+      "id": "2026-12-tomsk-siberian-frost",
+      "rank": 6,
+      "kicker": "COLD · TOMSK",
+      "headline": "Tomsk, Russia: a deep Siberian freeze north-east of Kolpashevo",
+      "ticker": "Low of **-40.9 °C** forecast north-east of Kolpashevo /// High of **-27.9 °C**, **13.9 °C** below typical /// Lows about **19 °C** below typical /// High pressure of **1030 hPa** brings clear, calm skies /// Matched or beaten in **19 of 86** years, last in 2018",
+      "voice_script": "Tomsk, Russia: a low of -40.9 °C is forecast in the taiga north-east of Kolpashevo, cold enough to freeze exposed skin within minutes. Even the afternoon offers little relief, with a high of only -27.9 °C, about 13.9 °C colder than the typical high. Nights are forecast to run some 19 °C colder than typical, though the cold is not extreme by local standards. The cause is a strong area of high pressure, 1030 hPa, bringing clear skies, light winds and a deep chill settling into the valleys. Nights this cold have been matched or beaten in 19 of the last 86 years, most recently in 2018, so this is ordinary winter severity.",
+      "region": "Tomsk",
+      "country": "Russia",
+      "hazard": "cold",
+      "primary_layer": "temperature",
+      "centre": {
+        "lat": 59.0,
+        "lon": 84.0
+      },
+      "stats": {
+        "headline_metric": "-40.9 °C",
+        "metric_label": "forecast low",
+        "era5_rank": "",
+        "persistence": ""
+      },
+      "camera_waypoints": [
+        {
+          "lat": 58.65,
+          "lon": 83.13,
+          "distance": 1.82
+        },
+        {
+          "lat": 58.88,
+          "lon": 83.74,
+          "distance": 1.68
+        },
+        {
+          "lat": 59.15,
+          "lon": 84.31,
+          "distance": 1.64
+        },
+        {
+          "lat": 59.35,
+          "lon": 84.87,
+          "distance": 1.76
+        }
+      ],
+      "cues": [
+        {
+          "layer": "temperature",
+          "lat": 59.0,
+          "lon": 84.0,
+          "distance": 1.82,
+          "bearing": -10.0,
+          "label": "TOMSK REGION",
+          "metric": "-40.9 °C",
+          "spoken": "Tomsk, Russia: a low of -40.9 °C is forecast in the taiga north-east of Kolpashevo, cold enough to freeze exposed skin within minutes.",
+          "ticker": "Low of **-40.9 °C** forecast north-east of Kolpashevo",
+          "start_sec": 0.0,
+          "end_sec": 10.37
+        },
+        {
+          "layer": "temperature",
+          "lat": 59.0,
+          "lon": 84.0,
+          "distance": 1.71,
+          "bearing": -5.0,
+          "label": "DAYTIME",
+          "metric": "-27.9 °C",
+          "spoken": "Even the afternoon offers little relief, with a high of only -27.9 °C, about 13.9 °C colder than the typical high.",
+          "ticker": "High of **-27.9 °C**, **13.9 °C** below typical",
+          "start_sec": 10.37,
+          "end_sec": 20.76
+        },
+        {
+          "layer": "temperature",
+          "lat": 59.0,
+          "lon": 84.0,
+          "distance": 1.66,
+          "bearing": 0.0,
+          "label": "NIGHTS",
+          "metric": "19 °C colder",
+          "spoken": "Nights are forecast to run some 19 °C colder than typical, though the cold is not extreme by local standards.",
+          "ticker": "Lows about **19 °C** below typical",
+          "start_sec": 20.76,
+          "end_sec": 28.39
+        },
+        {
+          "layer": "pressure",
+          "lat": 59.0,
+          "lon": 84.0,
+          "distance": 1.67,
+          "bearing": 5.0,
+          "label": "HIGH PRESSURE",
+          "metric": "1030 hPa",
+          "spoken": "The cause is a strong area of high pressure, 1030 hPa, bringing clear skies, light winds and a deep chill settling into the valleys.",
+          "ticker": "High pressure of **1030 hPa** brings clear, calm skies",
+          "start_sec": 28.39,
+          "end_sec": 37.73
+        },
+        {
+          "layer": "temperature",
+          "lat": 59.0,
+          "lon": 84.0,
+          "distance": 1.76,
+          "bearing": 10.0,
+          "label": "HOW RARE",
+          "metric": "19 of 86 years",
+          "spoken": "Nights this cold have been matched or beaten in 19 of the last 86 years, most recently in 2018, so this is ordinary winter severity.",
+          "ticker": "Matched or beaten in **19 of 86** years, last in 2018",
+          "start_sec": 37.73,
+          "end_sec": 46.75
+        }
+      ],
+      "beats": [
+        {
+          "tag": "THE FORECAST",
+          "title": "The forecast",
+          "layer": "temperature",
+          "text": "Tomsk, Russia: a low of -40.9 °C is forecast in the taiga north-east of Kolpashevo, cold enough to freeze exposed skin within minutes."
+        },
+        {
+          "tag": "WHAT IT MEANS",
+          "title": "What it means",
+          "layer": "temperature",
+          "text": "Even the afternoon offers little relief, with a high of only -27.9 °C, about 13.9 °C colder than the typical high."
+        },
+        {
+          "tag": "THE BACKGROUND",
+          "title": "The background",
+          "layer": "temperature",
+          "text": "Nights are forecast to run some 19 °C colder than typical, though the cold is not extreme by local standards. The cause is a strong area of high pressure, 1030 hPa, bringing clear skies, light winds and a deep chill settling into the valleys."
+        },
+        {
+          "tag": "IN CONTEXT",
+          "title": "In context",
+          "layer": "temperature",
+          "text": "Nights this cold have been matched or beaten in 19 of the last 86 years, most recently in 2018, so this is ordinary winter severity."
+        }
+      ],
+      "news_links": [],
+      "news_facts": [],
+      "nearby_cities": [
+        {
+          "name": "Novosibirsk",
+          "lat": 55.032,
+          "lon": 82.958,
+          "population": 1389000
+        },
+        {
+          "name": "Tomsk",
+          "lat": 56.495,
+          "lon": 84.975,
+          "population": 535479
+        },
+        {
+          "name": "Kemerovo",
+          "lat": 55.34,
+          "lon": 86.09,
+          "population": 477090
+        },
+        {
+          "name": "Prokopyevsk",
+          "lat": 53.9,
+          "lon": 86.71,
+          "population": 275615
+        },
+        {
+          "name": "Nizhenvartovsk",
+          "lat": 60.935,
+          "lon": 76.58,
+          "population": 244937
+        },
+        {
+          "name": "Achinsk",
+          "lat": 56.27,
+          "lon": 90.5,
+          "population": 117634
+        }
+      ],
+      "audio_url": "data/audio/story-6-20261205T202851Z.mp3",
+      "duration_sec": 46.75
+    },
+    {
+      "id": "2026-12-iceland-hofn-gales",
+      "rank": 7,
+      "kicker": "STORM · ICELAND",
+      "headline": "Iceland: another gale and a mild thaw north-west of Höfn, after a deadly week",
+      "ticker": "Gusts could reach **112 km/h** north-west of Höfn /// **Three** died as a fishing boat sank off Iceland last week /// Gusts over 65 km/h on **19 of 28** days /// High of **-1.5 °C**, **5.0 °C** above typical /// Now about **3.0 °C** warmer; only 1980 and 2019 windier",
+      "voice_script": "Iceland: gusts could reach 112 km/h north-west of Höfn, in a country where the sea has been unforgiving this past week. A report in the US press says three people died when a fishing boat sank in churning North Atlantic waves, Iceland's deadliest maritime disaster in nearly 15 years. Gusts above 65 km/h have struck on 19 of the last 28 days here, so this is part of a long run of rough weather. The air is exceptionally mild for the season: the high of -1.5 °C is forecast to be 5.0 °C above typical. This time of year here is now about 3.0 °C warmer than in the mid-twentieth century, and only 1980 and 2019 have had stronger gusts.",
+      "region": "Iceland",
+      "country": "Iceland",
+      "hazard": "wind",
+      "primary_layer": "wind",
+      "centre": {
+        "lat": 64.5,
+        "lon": -16.0
+      },
+      "stats": {
+        "headline_metric": "112 km/h",
+        "metric_label": "forecast gust",
+        "era5_rank": "3rd strongest since 1940",
+        "persistence": "19 of 28 days with gusts over 65 km/h"
+      },
+      "camera_waypoints": [
+        {
+          "lat": 64.15,
+          "lon": -17.05,
+          "distance": 1.82
+        },
+        {
+          "lat": 64.38,
+          "lon": -16.31,
+          "distance": 1.68
+        },
+        {
+          "lat": 64.65,
+          "lon": -15.63,
+          "distance": 1.64
+        },
+        {
+          "lat": 64.85,
+          "lon": -14.95,
+          "distance": 1.76
+        }
+      ],
+      "cues": [
+        {
+          "layer": "wind",
+          "lat": 64.5,
+          "lon": -16.0,
+          "distance": 1.82,
+          "bearing": -10.0,
+          "label": "NEAR HÖFN",
+          "metric": "112 km/h",
+          "spoken": "Iceland: gusts could reach 112 km/h north-west of Höfn, in a country where the sea has been unforgiving this past week.",
+          "ticker": "Gusts could reach **112 km/h** north-west of Höfn",
+          "start_sec": 0.0,
+          "end_sec": 8.74
+        },
+        {
+          "layer": "wind",
+          "lat": 64.5,
+          "lon": -16.0,
+          "distance": 1.71,
+          "bearing": -5.0,
+          "label": "RESCUE",
+          "metric": "3 deaths",
+          "spoken": "A report in the US press says three people died when a fishing boat sank in churning North Atlantic waves, Iceland's deadliest maritime disaster in nearly 15 years.",
+          "ticker": "**Three** died as a fishing boat sank off Iceland last week",
+          "start_sec": 8.74,
+          "end_sec": 18.82
+        },
+        {
+          "layer": "wind",
+          "lat": 64.5,
+          "lon": -16.0,
+          "distance": 1.66,
+          "bearing": 0.0,
+          "label": "STORMY MONTH",
+          "metric": "19 of 28 days",
+          "spoken": "Gusts above 65 km/h have struck on 19 of the last 28 days here, so this is part of a long run of rough weather.",
+          "ticker": "Gusts over 65 km/h on **19 of 28** days",
+          "start_sec": 18.82,
+          "end_sec": 27.05
+        },
+        {
+          "layer": "temperature",
+          "lat": 64.5,
+          "lon": -16.0,
+          "distance": 1.67,
+          "bearing": 5.0,
+          "label": "THAW",
+          "metric": "+5.0 °C",
+          "spoken": "The air is exceptionally mild for the season: the high of -1.5 °C is forecast to be 5.0 °C above typical.",
+          "ticker": "High of **-1.5 °C**, **5.0 °C** above typical",
+          "start_sec": 27.05,
+          "end_sec": 36.5
+        },
+        {
+          "layer": "anomaly",
+          "lat": 64.5,
+          "lon": -16.0,
+          "distance": 1.76,
+          "bearing": 10.0,
+          "label": "LONG-TERM WARMING",
+          "metric": "+2.97 °C",
+          "spoken": "This time of year here is now about 3.0 °C warmer than in the mid-twentieth century, and only 1980 and 2019 have had stronger gusts.",
+          "ticker": "Now about **3.0 °C** warmer; only 1980 and 2019 windier",
+          "start_sec": 36.5,
+          "end_sec": 46.63
+        }
+      ],
+      "beats": [
+        {
+          "tag": "THE FORECAST",
+          "title": "The forecast",
+          "layer": "wind",
+          "text": "Iceland: gusts could reach 112 km/h north-west of Höfn, in a country where the sea has been unforgiving this past week."
+        },
+        {
+          "tag": "WHAT IT MEANS",
+          "title": "What it means",
+          "layer": "wind",
+          "text": "A report in the US press says three people died when a fishing boat sank in churning North Atlantic waves, Iceland's deadliest maritime disaster in nearly 15 years."
+        },
+        {
+          "tag": "THE BACKGROUND",
+          "title": "The background",
+          "layer": "wind",
+          "text": "Gusts above 65 km/h have struck on 19 of the last 28 days here, so this is part of a long run of rough weather. The air is exceptionally mild for the season: the high of -1.5 °C is forecast to be 5.0 °C above typical."
+        },
+        {
+          "tag": "IN CONTEXT",
+          "title": "In context",
+          "layer": "anomaly",
+          "text": "This time of year here is now about 3.0 °C warmer than in the mid-twentieth century, and only 1980 and 2019 have had stronger gusts."
+        }
+      ],
+      "news_links": [
+        {
+          "source": "The New York Times",
+          "title": "How Iceland Raced to Save Sailors From a Disaster in Icy Waters",
+          "url": "https://www.nytimes.com/2026/12/02/world/europe/iceland-ship-sinking-rescue.html"
+        }
+      ],
+      "news_facts": [
+        {
+          "claim": "Three died when a fishing boat sank in North Atlantic waves, the country's deadliest maritime disaster in nearly 15 years",
+          "source_url": "https://www.nytimes.com/2026/12/02/world/europe/iceland-ship-sinking-rescue.html"
+        }
+      ],
+      "nearby_cities": [
+        {
+          "name": "Reykjavík",
+          "lat": 64.15,
+          "lon": -21.95,
+          "population": 166212
+        }
+      ],
+      "audio_url": "data/audio/story-7-20261205T202851Z.mp3",
+      "duration_sec": 46.63
+    }
+  ],
+  "stories_model_run_utc": "2026-12-05T12:00:00Z",
+  "voice": "en-GB-SoniaNeural"
+}
