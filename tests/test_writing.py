@@ -774,3 +774,95 @@ def test_climate_rule_matches_the_brief_and_never_fails_a_run(monkeypatch):
     bulletin = news_agent.generate_headlines_with_claude(weather, cands, [], None)
     assert len(bulletin["stories"]) == 5 and len(calls) == news_agent.MAX_ATTEMPTS
     assert "climate sentence" in calls[1]["messages"][-1]["content"]  # it was asked for
+
+
+def test_google_news_lead_typos_repaired_trusted_and_shortfall_never_crashes_run(monkeypatch):
+    """Live failure (Run #248): a ~235-char base64 Google News lead URL either suffered a 1-char slip
+    or was throttled on the second HTTP check, leaving 2 working links instead of 3 and failing the run."""
+    from pipeline import news_agent
+    from pipeline.validator import validate_and_clean_bulletin
+
+    gnews_url = (
+        "https://news.google.com/rss/articles/"
+        "CBMingFBVV95cUxOaVdLOTZzdktLUV9DUVQ3Rm1kNGVzRmkyZHNfaExaVDJZakhQenRaeGVGQ2ZLX0xpZVRHNkNJ"
+        "bm4ya1ZBVW54VnFiYkd6dWFTaldMcXNsSk9MOTVBdmhZNUF5WGFoREVPaFBvZXJZQ0ZyblBCa200MU5uTVFMX0hH"
+        "UjZaMjVObG9USjBxRk51Y3F3bG9HZm0wb19IRWNvQQ?oc=5"
+    )
+    gnews_typo = gnews_url.replace("aVdLOTZz", "aVdMOTZz")
+    cbc_url = "https://www.cbc.ca/news/canada/nova-scotia/storm-warning-atlantic-coast-1.7394821"
+    cbc_typo = "https://www.cbc.ca/news/canada/nova-scotia/storm-warning-atlantic-coast-1.7394829"
+    cbc_title = "Storm warning issued along Nova Scotia Atlantic coast"
+
+    # 1. _repair_lead_urls snaps a 1-char base64 typo and a title-matched lead path back to exact lead URLs
+    payload = {
+        "stories_to_write": [
+            {
+                "news_leads": [
+                    {"source": "Google News", "title": "Heavy rain and flooding alert", "url": gnews_url},
+                    {"source": "CBC", "title": cbc_title, "url": cbc_url},
+                ]
+            }
+        ]
+    }
+    draft = {
+        "stories": [
+            {
+                "news_links": [
+                    {"source": "Google News", "title": "Flooding alert", "url": gnews_typo},
+                    {"source": "CBC", "title": cbc_title, "url": cbc_typo},
+                ],
+                "news_facts": [
+                    {"claim": "Officials issued a storm warning.", "source_url": gnews_typo},
+                    {"claim": "Coastal roads face flooding.", "source_url": cbc_typo},
+                ],
+            }
+        ]
+    }
+    news_agent._repair_lead_urls(draft, payload)
+    news_agent._restrict_news_to_leads(draft, {gnews_url, cbc_url})
+    assert [lk["url"] for lk in draft["stories"][0]["news_links"]] == [gnews_url, cbc_url]
+    assert [nf["source_url"] for nf in draft["stories"][0]["news_facts"]] == [gnews_url, cbc_url]
+
+    # 2. Pre-verified trusted_urls are kept without re-hammering HTTP, while untrusted dead URLs are still dropped
+    weather, cands = _five_cands()
+    cands = cands[:5]
+    det = news_agent.build_deterministic_bulletin(weather, cands, warnings=[], fetch_live_rss=False)
+    for i, st in enumerate(det["stories"]):
+        st["id"] = f"claude-{i}"
+    dead_untrusted = "https://example.org/news/2026/12/06/dead-article-404"
+    det["stories"][0]["news_links"] = [
+        {"source": "Google News", "title": "Pre-checked lead", "url": gnews_url},
+        {"source": "Example", "title": "Dead link", "url": dead_untrusted},
+    ]
+    checked: list[str] = []
+
+    def fail_all_http(u, timeout=8):
+        checked.append(u)
+        return False
+
+    monkeypatch.setattr("pipeline.validator.check_url_resolves", fail_all_http)
+    cleaned, errs = validate_and_clean_bulletin(
+        det, candidates=cands, verify_urls=True, require_links=False, trusted_urls={gnews_url}
+    )
+    assert errs == []
+    assert gnews_url not in checked and dead_untrusted in checked
+    assert [lk["url"] for lk in cleaned["stories"][0]["news_links"]] == [gnews_url]
+
+    # 3. Missing a 3rd news link triggers a retry, but never fails the whole bulletin on the final attempt
+    three_leads = [
+        {"source": "BBC", "title": "First verified report on weather system", "url": "https://www.bbc.com/news/articles/c1111111111a"},
+        {"source": "CBC", "title": cbc_title, "url": cbc_url},
+        {"source": "Google News", "title": "Third verified report via Google News", "url": gnews_url},
+    ]
+    stories = news_agent.build_deterministic_bulletin(weather, cands, warnings=[], fetch_live_rss=False)["stories"]
+    for i, st in enumerate(stories):
+        st["id"] = f"claude-{i}"
+        st["news_links"] = three_leads[:2]  # only 2 of the 3 leads cited across all attempts
+    calls = _fake_claude(monkeypatch, [json.dumps({"stories": stories})] * 3)
+    monkeypatch.setattr(news_agent, "_safe_news", lambda c: three_leads)
+    monkeypatch.setattr("pipeline.validator.check_url_resolves", fail_all_http)  # trusted_urls keeps the 2 leads alive
+    bulletin = news_agent.generate_headlines_with_claude(weather, cands, [], None)
+    assert len(bulletin["stories"]) == 5 and len(calls) == news_agent.MAX_ATTEMPTS
+    assert "cite at least 3 news articles" in calls[1]["messages"][-1]["content"]
+    assert len(bulletin["stories"][0]["news_links"]) == 2
+

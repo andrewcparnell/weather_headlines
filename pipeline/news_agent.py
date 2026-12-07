@@ -1,6 +1,7 @@
 """Claude writer for the 6-hourly world weather headlines (plus news-lead lookup and template fallback)."""
 from __future__ import annotations
 
+import difflib
 import json
 import math
 import os
@@ -8,6 +9,7 @@ import re
 import sys
 import time
 from datetime import datetime, timezone
+from urllib.parse import urlparse
 
 from .fallback_writer import fmt_2sf  # noqa: F401  (re-exported for callers and tests)
 from .opendata import LiveWeatherFields
@@ -313,6 +315,63 @@ def complete_story_fields(draft: dict) -> None:
             st["ticker"] = "  ///  ".join(str(c.get("ticker") or "") for c in cues if c.get("ticker"))
 
 
+def _norm_lead_title(title: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "", (title or "").lower())[:60]
+
+
+def _repair_lead_urls(draft: dict, payload: dict) -> None:
+    """Snap cited news URLs back to their exact pre-checked lead URL when the model makes a tiny
+    transcription slip in a ~240-character base64 Google News URL or mangles a lead path while keeping
+    its headline title."""
+    briefs = payload.get("stories_to_write") or []
+    for st, brief in zip(draft.get("stories") or [], briefs):
+        if not isinstance(st, dict) or not isinstance(brief, dict):
+            continue
+        leads = [n for n in (brief.get("news_leads") or []) if isinstance(n, dict) and n.get("url")]
+        if not leads:
+            continue
+        exact = {str(l["url"]).strip() for l in leads}
+        repaired_map: dict[str, str] = {}
+
+        def _snap_url(raw_url: str, raw_title: str = "") -> str:
+            u = str(raw_url or "").strip()
+            if u in exact:
+                return u
+            if u and u in repaired_map:
+                return repaired_map[u]
+            if "news.google.com/rss/articles/" in u:
+                best_ratio, best_url = 0.0, ""
+                for l in leads:
+                    lu = str(l["url"]).strip()
+                    if "news.google.com/rss/articles/" in lu:
+                        ratio = difflib.SequenceMatcher(None, u, lu).ratio()
+                        if ratio > best_ratio:
+                            best_ratio, best_url = ratio, lu
+                if best_ratio >= 0.90 and best_url:
+                    repaired_map[u] = best_url
+                    return best_url
+            nt = _norm_lead_title(raw_title)
+            if len(nt) >= 20:
+                u_host = urlparse(u).netloc.removeprefix("www.") if u else ""
+                for l in leads:
+                    lu = str(l["url"]).strip()
+                    l_host = urlparse(lu).netloc.removeprefix("www.")
+                    if _norm_lead_title(str(l.get("title") or "")) == nt and (not u_host or u_host == l_host):
+                        if u:
+                            repaired_map[u] = lu
+                        return lu
+            return u
+
+        for lk in st.get("news_links") or []:
+            if isinstance(lk, dict) and (lk.get("url") or lk.get("title")):
+                snapped = _snap_url(str(lk.get("url") or ""), str(lk.get("title") or ""))
+                if snapped:
+                    lk["url"] = snapped
+        for nf in st.get("news_facts") or []:
+            if isinstance(nf, dict) and nf.get("source_url"):
+                nf["source_url"] = _snap_url(str(nf.get("source_url") or ""))
+
+
 def _restrict_news_to_leads(draft: dict, lead_urls: set[str]) -> None:
     """Without web search, the writer may only cite the headlines we gave it: drop anything else."""
     for st in draft.get("stories") or []:
@@ -535,6 +594,7 @@ def generate_headlines_with_claude(
                     else:
                         _merge_fixed_stories(draft, answer)
                     complete_story_fields(draft)
+                    _repair_lead_urls(draft, user_payload)
                     if not searches:
                         _restrict_news_to_leads(draft, lead_urls)
                     edition_dt = datetime.now(timezone.utc)
@@ -548,19 +608,25 @@ def generate_headlines_with_claude(
                         }
                     )
                     cleaned, errors = validate_and_clean_bulletin(
-                        draft, candidates=stories, verify_urls=True, require_links=False
+                        draft,
+                        candidates=stories,
+                        verify_urls=True,
+                        require_links=False,
+                        trusted_urls=lead_urls,
                     )
                     n_wanted = len(user_payload["stories_to_write"])
                     n_got = len(cleaned.get("stories") or [])
                     if n_got != n_wanted and not any(e.startswith("Expected") for e in errors):
                         errors.append(f"Expected exactly {n_wanted} stories (one per entry in stories_to_write), got {n_got}.")
                     if not any(e.startswith("Expected") for e in errors):
-                        errors += check_story_news(cleaned.get("stories") or [], user_payload)
-                        advisory = check_climate_sentences(cleaned.get("stories") or [], stories)
+                        advisory = (
+                            check_story_news(cleaned.get("stories") or [], user_payload)
+                            + check_climate_sentences(cleaned.get("stories") or [], stories)
+                        )
                     else:
                         advisory = []
-                    # A missing climate sentence is worth asking for, but never worth failing the run:
-                    # on the last attempt only accuracy problems count.
+                    # Missing a third news link or a climate sentence is worth asking for on retry,
+                    # but never worth failing the whole run on the last attempt when all facts pass.
                     if not errors and (not advisory or attempt + 1 == MAX_ATTEMPTS):
                         if advisory:
                             print(f"[news_agent] Note (not blocking): {advisory}", file=sys.stderr)

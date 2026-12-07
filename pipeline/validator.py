@@ -1394,6 +1394,7 @@ def validate_and_clean_bulletin(
     candidates: list[dict] | None = None,
     verify_urls: bool = False,
     require_links: bool = True,
+    trusted_urls: set[str] | None = None,
 ) -> tuple[dict, list[str]]:
     """Validate and sanitise a bulletin dict. Returns (cleaned_payload, errors)."""
     errors: list[str] = []
@@ -1410,26 +1411,34 @@ def validate_and_clean_bulletin(
     generator_tag = str(payload.get("generator") or "claude")
     allow_empty_links = generator_tag == "era5-deterministic" or not require_links
 
-    # Pre-verify candidate news URLs in parallel when live URL checking is enabled
+    # Pre-verify candidate news URLs in parallel when live URL checking is enabled.
+    # Lead URLs already verified minutes earlier in gather_news are trusted without a second HTTP burst.
     url_ok_map: dict[str, bool] = {}
     if verify_urls:
+        trusted = {str(u).strip() for u in (trusted_urls or ()) if u}
         all_urls: list[str] = []
         for st in stories[:MAX_STORIES]:
             if isinstance(st, dict):
                 for lk in st.get("news_links") or []:
                     if isinstance(lk, dict) and lk.get("url"):
                         u = str(lk["url"]).strip()
-                        if is_specific_event_url(u) and u not in all_urls:
-                            all_urls.append(u)
+                        if is_specific_event_url(u):
+                            if u in trusted:
+                                url_ok_map[u] = True
+                            elif u not in all_urls:
+                                all_urls.append(u)
                 for nf in st.get("news_facts") or []:
                     if isinstance(nf, dict) and nf.get("source_url"):
                         u = str(nf["source_url"]).strip()
-                        if is_specific_event_url(u) and u not in all_urls:
-                            all_urls.append(u)
+                        if is_specific_event_url(u):
+                            if u in trusted:
+                                url_ok_map[u] = True
+                            elif u not in all_urls:
+                                all_urls.append(u)
         if all_urls:
             with ThreadPoolExecutor(max_workers=6) as pool:
                 statuses = list(pool.map(check_url_resolves, all_urls))
-            url_ok_map = dict(zip(all_urls, statuses))
+            url_ok_map.update(dict(zip(all_urls, statuses)))
 
     cleaned_stories: list[dict] = []
     for idx, st in enumerate(stories[:MAX_STORIES], start=1):
