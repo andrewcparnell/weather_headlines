@@ -1,0 +1,1316 @@
+{
+  "version": 1,
+  "generated_utc": "2026-12-12T13:29:40Z",
+  "model_run_utc": "2026-12-12T06:00:00Z",
+  "valid_time_utc": "2026-12-12T12:00:00Z",
+  "edition_title": "World Weather Headlines - 13:29 UTC, 12 December 2026",
+  "generator": "anthropic:claude-sonnet-5-5",
+  "stories": [
+    {
+      "id": "2026-12-manitoba-mild-spell",
+      "rank": 1,
+      "kicker": "MILD SPELL · MANITOBA",
+      "headline": "Manitoba, Canada: a winter day that feels more like early spring",
+      "ticker": "High near **0.6 °C** north-west of Deer Lake /// About **12.2 °C** above the typical December high /// **8 of 14** recent days in the warmest tenth /// Strong El Nino may bring a **milder, drier** winter /// Now about **1.4 °C** warmer than mid-century",
+      "voice_script": "Manitoba, Canada: in the northern forest 76 kilometres north-west of Deer Lake, the afternoon high is forecast to reach about 0.6 degrees Celsius. That is about 12 degrees above the typical high for the date, a day when ground here would normally be locked hard in frost. It is no one-off: eight of the last fourteen days have ranked among the warmest ten per cent for this time of year. Global News reports Environment and Climate Change Canada expects a strong El Nino to bring above average temperatures and below average precipitation across much of the winter. This time of year here is now about 1.4 degrees warmer than in the mid-twentieth century, and eight of the last forty years brought comparable warmth.",
+      "region": "Manitoba",
+      "country": "Canada",
+      "hazard": "heat",
+      "primary_layer": "anomaly",
+      "centre": {
+        "lat": 53.0,
+        "lon": -95.0
+      },
+      "stats": {
+        "headline_metric": "+12.2 °C",
+        "metric_label": "high vs typical",
+        "era5_rank": "27th mildest since 1940",
+        "persistence": "8 of last 14 days in top 10%"
+      },
+      "camera_waypoints": [
+        {
+          "lat": 52.65,
+          "lon": -95.75,
+          "distance": 1.82
+        },
+        {
+          "lat": 52.88,
+          "lon": -95.22,
+          "distance": 1.68
+        },
+        {
+          "lat": 53.15,
+          "lon": -94.74,
+          "distance": 1.64
+        },
+        {
+          "lat": 53.35,
+          "lon": -94.25,
+          "distance": 1.76
+        }
+      ],
+      "cues": [
+        {
+          "layer": "temperature",
+          "lat": 53.0,
+          "lon": -95.0,
+          "distance": 1.82,
+          "bearing": -10.0,
+          "label": "NORTH OF DEER LAKE",
+          "metric": "0.6 °C",
+          "spoken": "Manitoba, Canada: in the northern forest 76 kilometres north-west of Deer Lake, the afternoon high is forecast to reach about 0.6 degrees Celsius.",
+          "ticker": "High near **0.6 °C** north-west of Deer Lake",
+          "start_sec": 0.0,
+          "end_sec": 10.46
+        },
+        {
+          "layer": "anomaly",
+          "lat": 53.0,
+          "lon": -95.0,
+          "distance": 1.71,
+          "bearing": -5.0,
+          "label": "AGAINST NORMAL",
+          "metric": "+12.2 °C",
+          "spoken": "That is about 12 degrees above the typical high for the date, a day when ground here would normally be locked hard in frost.",
+          "ticker": "About **12.2 °C** above the typical December high",
+          "start_sec": 10.46,
+          "end_sec": 17.69
+        },
+        {
+          "layer": "temperature",
+          "lat": 53.5,
+          "lon": -96.0,
+          "distance": 1.66,
+          "bearing": 0.0,
+          "label": "LASTING MILDNESS",
+          "metric": "8 of 14 days",
+          "spoken": "It is no one-off: eight of the last fourteen days have ranked among the warmest ten per cent for this time of year.",
+          "ticker": "**8 of 14** recent days in the warmest tenth",
+          "start_sec": 17.69,
+          "end_sec": 24.19
+        },
+        {
+          "layer": "anomaly",
+          "lat": 52.5,
+          "lon": -95.5,
+          "distance": 1.67,
+          "bearing": 5.0,
+          "label": "WINTER OUTLOOK",
+          "metric": "",
+          "spoken": "Global News reports Environment and Climate Change Canada expects a strong El Nino to bring above average temperatures and below average precipitation across much of the winter.",
+          "ticker": "Strong El Nino may bring a **milder, drier** winter",
+          "start_sec": 24.19,
+          "end_sec": 34.34
+        },
+        {
+          "layer": "anomaly",
+          "lat": 53.0,
+          "lon": -95.0,
+          "distance": 1.76,
+          "bearing": 10.0,
+          "label": "CLIMATE CONTEXT",
+          "metric": "+1.4 °C",
+          "spoken": "This time of year here is now about 1.4 degrees warmer than in the mid-twentieth century, and eight of the last forty years brought comparable warmth.",
+          "ticker": "Now about **1.4 °C** warmer than mid-century",
+          "start_sec": 34.34,
+          "end_sec": 43.32
+        }
+      ],
+      "beats": [
+        {
+          "tag": "THE FORECAST",
+          "title": "The forecast",
+          "layer": "temperature",
+          "text": "Manitoba, Canada: in the northern forest 76 kilometres north-west of Deer Lake, the afternoon high is forecast to reach about 0.6 degrees Celsius."
+        },
+        {
+          "tag": "WHAT IT MEANS",
+          "title": "What it means",
+          "layer": "anomaly",
+          "text": "That is about 12 degrees above the typical high for the date, a day when ground here would normally be locked hard in frost."
+        },
+        {
+          "tag": "THE BACKGROUND",
+          "title": "The background",
+          "layer": "temperature",
+          "text": "It is no one-off: eight of the last fourteen days have ranked among the warmest ten per cent for this time of year. Global News reports Environment and Climate Change Canada expects a strong El Nino to bring above average temperatures and below average precipitation across much of the winter."
+        },
+        {
+          "tag": "IN CONTEXT",
+          "title": "In context",
+          "layer": "anomaly",
+          "text": "This time of year here is now about 1.4 degrees warmer than in the mid-twentieth century, and eight of the last forty years brought comparable warmth."
+        }
+      ],
+      "news_links": [
+        {
+          "source": "Global News",
+          "title": "El Nino expected to have impact on winter",
+          "url": "https://globalnews.ca/video/12184996/el-nino-expected-to-have-impact-on-winter/"
+        },
+        {
+          "source": "CBC",
+          "title": "Environment Canada forecasts a warmer-than-average winter across the country",
+          "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9SLXRhTlVvYnljS2Q1SkRoWjRkVHR4LWdjTTg1XzdKUUg1YXpWUXluLVMtRjRoVUNoX19ydmVmTWRHbHByMXFlYmFCS0dHN2Q4UURIS2p6b3FuZkFJMnFFMUpZME4xdWVKNDlRcFZqTmdiRXM0d2c?oc=5"
+        },
+        {
+          "source": "CTV News",
+          "title": "These areas of Canada will see the 'world's strongest warm-temperature anomaly' this week: report",
+          "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxQQmpoNVYxSExRVkliNVZnRVhiNlBiT09UTzVRbzI3ZGJIaTZ2cGd0Vkhia3MyMXpKMkl6VTNoOXM5WFlZYzJjUjJGUGF3aVQ5VUhoa2VYRGotdFBKWW02aXk3WlhqeU5JQ2JPVlRSVkpnbkpmZl9YQU9RMnR0UDFEeGgxOV90VGdnUURMdGlfTXZKWHFQUU1zM2JtQndxQ19WVnM3SkVUVTItZTM0UmJ4UDAyay1Sa0hpYTB1Z0dJVERoNkVCUEo3di1hYVBwZTJpQl9MMUhIVkp4MVVSSDlEYjVOcw?oc=5"
+        }
+      ],
+      "news_facts": [
+        {
+          "claim": "Environment and Climate Change Canada says the strong El Nino could mean above average temperatures and below average precipitation for much of the winter.",
+          "source_url": "https://globalnews.ca/video/12184996/el-nino-expected-to-have-impact-on-winter/"
+        }
+      ],
+      "nearby_cities": [
+        {
+          "name": "Winnipeg",
+          "lat": 49.883,
+          "lon": -97.166,
+          "population": 632063
+        }
+      ],
+      "audio_url": "data/audio/story-1-20261212T132940Z.mp3",
+      "duration_sec": 43.32
+    },
+    {
+      "id": "2026-12-tibet-plateau-gusts",
+      "rank": 2,
+      "kicker": "WIND · SOUTHERN TIBET",
+      "headline": "Tibet, China: the plateau winds blow on, stronger than yesterday's",
+      "ticker": "Gusts up to **122 km/h** south-west of Xigaze /// Strongest since 1940, ahead of 2024's **30.6 m/s** /// Gusts over **65 km/h** on **14 of 28** days /// Lows near **-16 °C** add severe wind chill /// Now about **2.4 °C** warmer than mid-century",
+      "voice_script": "Tibet, China: for a second bulletin the high plateau south-west of Xigaze is in the grip of wind, with gusts forecast to reach 122 kilometres per hour. That would be the strongest gust for this time of year since 1940, ahead of the 2024 peak, which was about 110 kilometres per hour. Windy days are routine here: gusts have topped 65 kilometres per hour on fourteen of the last twenty-eight days, so this is a sharp peak in a blustery month. With overnight lows forecast near minus 16 degrees Celsius, the wind chill on this frozen upland will be severe for herders and travellers. This time of year here is now about 2.4 degrees warmer than in the mid-twentieth century, though gust extremes show no clear shift in frequency.",
+      "region": "Tibet",
+      "country": "China",
+      "hazard": "wind",
+      "primary_layer": "wind",
+      "centre": {
+        "lat": 28.0,
+        "lon": 88.0
+      },
+      "stats": {
+        "headline_metric": "122 km/h",
+        "metric_label": "peak gust",
+        "era5_rank": "Highest for this time of year since 1940",
+        "persistence": "14 of last 28 days over 65 km/h"
+      },
+      "camera_waypoints": [
+        {
+          "lat": 27.65,
+          "lon": 87.49,
+          "distance": 1.82
+        },
+        {
+          "lat": 27.88,
+          "lon": 87.85,
+          "distance": 1.68
+        },
+        {
+          "lat": 28.15,
+          "lon": 88.18,
+          "distance": 1.64
+        },
+        {
+          "lat": 28.35,
+          "lon": 88.51,
+          "distance": 1.76
+        }
+      ],
+      "cues": [
+        {
+          "layer": "wind",
+          "lat": 28.0,
+          "lon": 88.0,
+          "distance": 1.82,
+          "bearing": -10.0,
+          "label": "SOUTH-WEST OF XIGAZE",
+          "metric": "122 km/h",
+          "spoken": "Tibet, China: for a second bulletin the high plateau south-west of Xigaze is in the grip of wind, with gusts forecast to reach 122 kilometres per hour.",
+          "ticker": "Gusts up to **122 km/h** south-west of Xigaze",
+          "start_sec": 0.0,
+          "end_sec": 10.32
+        },
+        {
+          "layer": "wind",
+          "lat": 28.0,
+          "lon": 88.0,
+          "distance": 1.71,
+          "bearing": -5.0,
+          "label": "A RARE GUST",
+          "metric": "#1",
+          "spoken": "That would be the strongest gust for this time of year since 1940, ahead of the 2024 peak, which was about 110 kilometres per hour.",
+          "ticker": "Strongest since 1940, ahead of 2024's **30.6 m/s**",
+          "start_sec": 10.32,
+          "end_sec": 19.8
+        },
+        {
+          "layer": "wind",
+          "lat": 28.2,
+          "lon": 87.5,
+          "distance": 1.66,
+          "bearing": 0.0,
+          "label": "PERSISTENT WIND",
+          "metric": "14 of 28 days",
+          "spoken": "Windy days are routine here: gusts have topped 65 kilometres per hour on fourteen of the last twenty-eight days, so this is a sharp peak in a blustery month.",
+          "ticker": "Gusts over **65 km/h** on **14 of 28** days",
+          "start_sec": 19.8,
+          "end_sec": 29.42
+        },
+        {
+          "layer": "temperature",
+          "lat": 28.0,
+          "lon": 88.2,
+          "distance": 1.67,
+          "bearing": 5.0,
+          "label": "BITTER COLD",
+          "metric": "-16.2 °C",
+          "spoken": "With overnight lows forecast near minus 16 degrees Celsius, the wind chill on this frozen upland will be severe for herders and travellers.",
+          "ticker": "Lows near **-16 °C** add severe wind chill",
+          "start_sec": 29.42,
+          "end_sec": 38.02
+        },
+        {
+          "layer": "wind",
+          "lat": 28.0,
+          "lon": 88.0,
+          "distance": 1.76,
+          "bearing": 10.0,
+          "label": "CLIMATE CONTEXT",
+          "metric": "+2.4 °C",
+          "spoken": "This time of year here is now about 2.4 degrees warmer than in the mid-twentieth century, though gust extremes show no clear shift in frequency.",
+          "ticker": "Now about **2.4 °C** warmer than mid-century",
+          "start_sec": 38.02,
+          "end_sec": 46.82
+        }
+      ],
+      "beats": [
+        {
+          "tag": "THE FORECAST",
+          "title": "The forecast",
+          "layer": "wind",
+          "text": "Tibet, China: for a second bulletin the high plateau south-west of Xigaze is in the grip of wind, with gusts forecast to reach 122 kilometres per hour."
+        },
+        {
+          "tag": "WHAT IT MEANS",
+          "title": "What it means",
+          "layer": "wind",
+          "text": "That would be the strongest gust for this time of year since 1940, ahead of the 2024 peak, which was about 110 kilometres per hour."
+        },
+        {
+          "tag": "THE BACKGROUND",
+          "title": "The background",
+          "layer": "wind",
+          "text": "Windy days are routine here: gusts have topped 65 kilometres per hour on fourteen of the last twenty-eight days, so this is a sharp peak in a blustery month. With overnight lows forecast near minus 16 degrees Celsius, the wind chill on this frozen upland will be severe for herders and travellers."
+        },
+        {
+          "tag": "IN CONTEXT",
+          "title": "In context",
+          "layer": "wind",
+          "text": "This time of year here is now about 2.4 degrees warmer than in the mid-twentieth century, though gust extremes show no clear shift in frequency."
+        }
+      ],
+      "news_links": [
+        {
+          "source": "Global Times",
+          "title": "China's farthest offshore wind farm connects to grid, set to power 700,000 households",
+          "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5HM3JuVVlNTjc1SWY4MjVtRGRrUE4xUVRaNDVENWE2ZUlqa0E1Uzg1RjRJamJ0bTBPdTQ3Tlptd2RmVlR2SmdTeEZkR2Z1MUl3XzR1SHNxWE5tbXgyblYyUnJ3?oc=5"
+        },
+        {
+          "source": "Global Times",
+          "title": "World's first semi-submersible offshore wind power hydrogen production platform completes mooring operations in China's Hainan",
+          "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5rWXBVLW50UjNSWW5NSzZTTTBhRElpb0xlZjBCalVFMzdnUHI5TWtCeHhWcHNSTmpvMVFhNldrN2I0UFd1R2NUMUw4NDM3VEZlMVpvNUstWWx3dzl4YnJOT09n?oc=5"
+        },
+        {
+          "source": "Bloomberg",
+          "title": "China Expands Offshore Wind Power Capacity Beyond 50 Gigawatts",
+          "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQNmpzajRudUJjWTNnMkZIdEEtRTZFczdMU1Fmd2tqUFNndE9xUk1ORFdKM1NBSERXUkxKSVY5U0k3M0dQcnBXUWtmaVZlZGtnZC1RTncydDJieEVQdEMtbWJIZTVUMnhjZzFlcDZfMDFpNVl1WFlIdTV0eVRvODdZUV9iWGNYbXlRemtsVnhPcEhzYUR0UkMtWnI5bHpOdjlERTQtRmVNb3JNU1JldGhMdGJGNA?oc=5"
+        }
+      ],
+      "news_facts": [],
+      "nearby_cities": [
+        {
+          "name": "Gangtok",
+          "lat": 27.333,
+          "lon": 88.617,
+          "population": 77900
+        },
+        {
+          "name": "Dhaka",
+          "lat": 23.725,
+          "lon": 90.407,
+          "population": 12797394
+        },
+        {
+          "name": "Patna",
+          "lat": 25.627,
+          "lon": 85.128,
+          "population": 2158000
+        },
+        {
+          "name": "Khulna",
+          "lat": 22.842,
+          "lon": 89.558,
+          "population": 1553000
+        },
+        {
+          "name": "Varanasi",
+          "lat": 25.332,
+          "lon": 82.998,
+          "population": 1352000
+        },
+        {
+          "name": "Asansol",
+          "lat": 23.685,
+          "lon": 86.981,
+          "population": 1328000
+        }
+      ],
+      "audio_url": "data/audio/story-2-20261212T132940Z.mp3",
+      "duration_sec": 46.82
+    },
+    {
+      "id": "2026-12-south-australia-heatwave",
+      "rank": 3,
+      "kicker": "HEAT · SOUTH AUSTRALIA",
+      "headline": "South Australia, Australia: heat builds again in the mid-north farming country",
+      "ticker": "High near **42.6 °C** south-east of Peterborough /// About **13.1 °C** above typical, low near **22 °C** /// Beaten in only **3 of 86** years, last in 2019 /// Heatwave warnings in **every** part of Australia /// **5** of ten hottest days since 2000",
+      "voice_script": "South Australia, Australia: the afternoon high 86 kilometres south-east of Peterborough is forecast to reach about 42.6 degrees Celsius, hotter again than the last bulletin's outback reading. That is roughly 13 degrees above the typical December high here, and the night is forecast to stay warm too, with a low near 22 degrees. Only 2019, 1940 and 1951 have been hotter at this time of year, so it is matched or beaten in just three of the last 86 years. The Guardian reports heatwave warnings now cover every part of Australia, with cooler weather unlikely until mid next week. Five of the ten hottest such days here have come since 2000, though overall warming for this season at this spot is small, about 0.1 degrees.",
+      "region": "South Australia",
+      "country": "Australia",
+      "hazard": "heat",
+      "primary_layer": "temperature",
+      "centre": {
+        "lat": -33.5,
+        "lon": 139.5
+      },
+      "stats": {
+        "headline_metric": "42.6 °C",
+        "metric_label": "forecast high",
+        "era5_rank": "4th hottest for the date since 1940",
+        "persistence": "3 of last 14 days in top 10%"
+      },
+      "camera_waypoints": [
+        {
+          "lat": -33.85,
+          "lon": 138.96,
+          "distance": 1.82
+        },
+        {
+          "lat": -33.62,
+          "lon": 139.34,
+          "distance": 1.68
+        },
+        {
+          "lat": -33.35,
+          "lon": 139.69,
+          "distance": 1.64
+        },
+        {
+          "lat": -33.15,
+          "lon": 140.04,
+          "distance": 1.76
+        }
+      ],
+      "cues": [
+        {
+          "layer": "temperature",
+          "lat": -33.5,
+          "lon": 139.5,
+          "distance": 1.82,
+          "bearing": -10.0,
+          "label": "SOUTH-EAST OF PETERBOROUGH",
+          "metric": "42.6 °C",
+          "spoken": "South Australia, Australia: the afternoon high 86 kilometres south-east of Peterborough is forecast to reach about 42.6 degrees Celsius, hotter again than the last bulletin's outback reading.",
+          "ticker": "High near **42.6 °C** south-east of Peterborough",
+          "start_sec": 0.0,
+          "end_sec": 12.12
+        },
+        {
+          "layer": "anomaly",
+          "lat": -33.5,
+          "lon": 139.5,
+          "distance": 1.71,
+          "bearing": -5.0,
+          "label": "AGAINST NORMAL",
+          "metric": "+13.1 °C",
+          "spoken": "That is roughly 13 degrees above the typical December high here, and the night is forecast to stay warm too, with a low near 22 degrees.",
+          "ticker": "About **13.1 °C** above typical, low near **22 °C**",
+          "start_sec": 12.12,
+          "end_sec": 20.71
+        },
+        {
+          "layer": "temperature",
+          "lat": -34.0,
+          "lon": 139.0,
+          "distance": 1.66,
+          "bearing": 0.0,
+          "label": "RANKING",
+          "metric": "4th",
+          "spoken": "Only 2019, 1940 and 1951 have been hotter at this time of year, so it is matched or beaten in just three of the last 86 years.",
+          "ticker": "Beaten in only **3 of 86** years, last in 2019",
+          "start_sec": 20.71,
+          "end_sec": 30.29
+        },
+        {
+          "layer": "temperature",
+          "lat": -34.9,
+          "lon": 138.6,
+          "distance": 1.67,
+          "bearing": 5.0,
+          "label": "NATIONWIDE WARNINGS",
+          "metric": "",
+          "spoken": "The Guardian reports heatwave warnings now cover every part of Australia, with cooler weather unlikely until mid next week.",
+          "ticker": "Heatwave warnings in **every** part of Australia",
+          "start_sec": 30.29,
+          "end_sec": 37.94
+        },
+        {
+          "layer": "anomaly",
+          "lat": -33.5,
+          "lon": 139.5,
+          "distance": 1.76,
+          "bearing": 10.0,
+          "label": "CLIMATE CONTEXT",
+          "metric": "5 of top 10",
+          "spoken": "Five of the ten hottest such days here have come since 2000, though overall warming for this season at this spot is small, about 0.1 degrees.",
+          "ticker": "**5** of ten hottest days since 2000",
+          "start_sec": 37.94,
+          "end_sec": 47.18
+        }
+      ],
+      "beats": [
+        {
+          "tag": "THE FORECAST",
+          "title": "The forecast",
+          "layer": "temperature",
+          "text": "South Australia, Australia: the afternoon high 86 kilometres south-east of Peterborough is forecast to reach about 42.6 degrees Celsius, hotter again than the last bulletin's outback reading."
+        },
+        {
+          "tag": "WHAT IT MEANS",
+          "title": "What it means",
+          "layer": "anomaly",
+          "text": "That is roughly 13 degrees above the typical December high here, and the night is forecast to stay warm too, with a low near 22 degrees."
+        },
+        {
+          "tag": "THE BACKGROUND",
+          "title": "The background",
+          "layer": "temperature",
+          "text": "Only 2019, 1940 and 1951 have been hotter at this time of year, so it is matched or beaten in just three of the last 86 years. The Guardian reports heatwave warnings now cover every part of Australia, with cooler weather unlikely until mid next week."
+        },
+        {
+          "tag": "IN CONTEXT",
+          "title": "In context",
+          "layer": "anomaly",
+          "text": "Five of the ten hottest such days here have come since 2000, though overall warming for this season at this spot is small, about 0.1 degrees."
+        }
+      ],
+      "news_links": [
+        {
+          "source": "The Guardian",
+          "title": "Heatwave warnings issued across every part of Australia as hot weather intensifies",
+          "url": "https://www.theguardian.com/australia-news/2026/dec/12/heatwave-warnings-australia-hot-weather-nsw-victoria-wa-nt"
+        },
+        {
+          "source": "SBS",
+          "title": "Australia is battling a heatwave. Here's what to expect across the states and territories",
+          "url": "https://www.sbs.com.au/news/article/temperatures-in-sydney-melbourne-brisbane-adelaide-as-heatwave-grows/iqz7b4khw"
+        },
+        {
+          "source": "SBS",
+          "title": "Temperatures to soar above 40C as Australia braces for another heatwave",
+          "url": "https://www.sbs.com.au/news/article/temperatures-to-soar-above-40c-as-australia-braces-for-another-heatwave/jy6eebe6q"
+        }
+      ],
+      "news_facts": [
+        {
+          "claim": "The Guardian reports heatwave warnings have been issued across every part of Australia, with cooler weather unlikely until mid next week.",
+          "source_url": "https://www.theguardian.com/australia-news/2026/dec/12/heatwave-warnings-australia-hot-weather-nsw-victoria-wa-nt"
+        }
+      ],
+      "nearby_cities": [
+        {
+          "name": "Adelaide",
+          "lat": -34.933,
+          "lon": 138.598,
+          "population": 1145000
+        }
+      ],
+      "audio_url": "data/audio/story-3-20261212T132940Z.mp3",
+      "duration_sec": 47.18
+    },
+    {
+      "id": "2026-12-taiwan-north-coast-rain",
+      "rank": 4,
+      "kicker": "RAIN · NORTH TAIWAN",
+      "headline": "Taiwan: a soaking for the north coast after days of persistent rain",
+      "ticker": "Up to **103 mm** forecast off Keelung /// Heavy rain advisory for Taiwan's **north coast** /// About **28 times** the usual daily rainfall /// Beaten in only **3 of 86** years, last 2015 /// Warmer air holds about **7%** more moisture per degree",
+      "voice_script": "Taiwan: out at sea about 123 kilometres from Keelung, up to 103 millimetres of rain is forecast over the next 24 hours. Focus Taiwan reports a heavy rain advisory for the island's north coast, while Radio Taiwan International describes persistent rainfall causing flooding and infrastructure shutdowns. The normal here is under 4 millimetres a day, so this forecast is roughly twenty-eight times a typical day's rain. Only 2015, 2000 and 1977 have brought more at this time of year, so it is matched or beaten in just three of 86 years. This area is about 0.7 degrees warmer than in the mid-twentieth century, and a warmer atmosphere holds roughly 7 per cent more moisture per degree, which tends to make downpours heavier.",
+      "region": "Taiwan",
+      "country": "Taiwan",
+      "hazard": "rain",
+      "primary_layer": "rain",
+      "centre": {
+        "lat": 26.0,
+        "lon": 122.5
+      },
+      "stats": {
+        "headline_metric": "103 mm",
+        "metric_label": "24 h rain forecast",
+        "era5_rank": "4th wettest for the date since 1940",
+        "persistence": "2 wet days in last 28"
+      },
+      "camera_waypoints": [
+        {
+          "lat": 25.65,
+          "lon": 122.0,
+          "distance": 1.82
+        },
+        {
+          "lat": 25.88,
+          "lon": 122.35,
+          "distance": 1.68
+        },
+        {
+          "lat": 26.15,
+          "lon": 122.68,
+          "distance": 1.64
+        },
+        {
+          "lat": 26.35,
+          "lon": 123.0,
+          "distance": 1.76
+        }
+      ],
+      "cues": [
+        {
+          "layer": "rain",
+          "lat": 26.0,
+          "lon": 122.5,
+          "distance": 1.82,
+          "bearing": -10.0,
+          "label": "OFF KEELUNG",
+          "metric": "103 mm",
+          "spoken": "Taiwan: out at sea about 123 kilometres from Keelung, up to 103 millimetres of rain is forecast over the next 24 hours.",
+          "ticker": "Up to **103 mm** forecast off Keelung",
+          "start_sec": 0.0,
+          "end_sec": 9.86
+        },
+        {
+          "layer": "rain",
+          "lat": 25.2,
+          "lon": 121.8,
+          "distance": 1.71,
+          "bearing": -5.0,
+          "label": "NORTH COAST",
+          "metric": "",
+          "spoken": "Focus Taiwan reports a heavy rain advisory for the island's north coast, while Radio Taiwan International describes persistent rainfall causing flooding and infrastructure shutdowns.",
+          "ticker": "Heavy rain advisory for Taiwan's **north coast**",
+          "start_sec": 9.86,
+          "end_sec": 20.66
+        },
+        {
+          "layer": "rain",
+          "lat": 26.0,
+          "lon": 122.5,
+          "distance": 1.66,
+          "bearing": 0.0,
+          "label": "EVERYDAY TERMS",
+          "metric": "28x normal",
+          "spoken": "The normal here is under 4 millimetres a day, so this forecast is roughly twenty-eight times a typical day's rain.",
+          "ticker": "About **28 times** the usual daily rainfall",
+          "start_sec": 20.66,
+          "end_sec": 27.72
+        },
+        {
+          "layer": "rain",
+          "lat": 26.0,
+          "lon": 122.5,
+          "distance": 1.67,
+          "bearing": 5.0,
+          "label": "RANKING",
+          "metric": "4th",
+          "spoken": "Only 2015, 2000 and 1977 have brought more at this time of year, so it is matched or beaten in just three of 86 years.",
+          "ticker": "Beaten in only **3 of 86** years, last 2015",
+          "start_sec": 27.72,
+          "end_sec": 37.15
+        },
+        {
+          "layer": "anomaly",
+          "lat": 26.0,
+          "lon": 122.5,
+          "distance": 1.76,
+          "bearing": 10.0,
+          "label": "CLIMATE CONTEXT",
+          "metric": "+0.7 °C",
+          "spoken": "This area is about 0.7 degrees warmer than in the mid-twentieth century, and a warmer atmosphere holds roughly 7 per cent more moisture per degree, which tends to make downpours heavier.",
+          "ticker": "Warmer air holds about **7%** more moisture per degree",
+          "start_sec": 37.15,
+          "end_sec": 48.34
+        }
+      ],
+      "beats": [
+        {
+          "tag": "THE FORECAST",
+          "title": "The forecast",
+          "layer": "rain",
+          "text": "Taiwan: out at sea about 123 kilometres from Keelung, up to 103 millimetres of rain is forecast over the next 24 hours."
+        },
+        {
+          "tag": "WHAT IT MEANS",
+          "title": "What it means",
+          "layer": "rain",
+          "text": "Focus Taiwan reports a heavy rain advisory for the island's north coast, while Radio Taiwan International describes persistent rainfall causing flooding and infrastructure shutdowns."
+        },
+        {
+          "tag": "THE BACKGROUND",
+          "title": "The background",
+          "layer": "rain",
+          "text": "The normal here is under 4 millimetres a day, so this forecast is roughly twenty-eight times a typical day's rain. Only 2015, 2000 and 1977 have brought more at this time of year, so it is matched or beaten in just three of 86 years."
+        },
+        {
+          "tag": "IN CONTEXT",
+          "title": "In context",
+          "layer": "anomaly",
+          "text": "This area is about 0.7 degrees warmer than in the mid-twentieth century, and a warmer atmosphere holds roughly 7 per cent more moisture per degree, which tends to make downpours heavier."
+        }
+      ],
+      "news_links": [
+        {
+          "source": "Focus Taiwan",
+          "title": "Heavy rain advisory issued for Taiwan's north coast",
+          "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9KM19zWjAxWF9IblB3VkxlMm5Kc2QxaTFaVUw5RnMxWE41UVk4ZDdaeUpuSzNUT0ZiYXJEWlRwNG9kOTA5SThhX194S3JGSUI3QjZ0WUhB?oc=5"
+        },
+        {
+          "source": "Rti 中央廣播電臺",
+          "title": "Persistent rainfall causes flooding and infrastructure shutdowns across Taiwan-News-Radio Taiwan International",
+          "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9jTEhVM0VfcVVGcWxCTzlBM3dja2hVSU1PdDNwb1JzTU14SnE3anhRMWhmRXMteGw3WkZFdTAtRXczZGtjQUJhOWp4cTEtQlBWZklUYnk1amJsUDg?oc=5"
+        },
+        {
+          "source": "Focus Taiwan",
+          "title": "Rainy weather forecast across Taiwan on Thursday",
+          "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE96allaWGMtMHpORTEtTDlZcnBPeWx4Qmd2YnR3NW52QWNhX25YZmpPLTZyUU9DZWFqaUhOdnRhaHh0MWEzbGoxY05EbDJaWU1NOFcyazlR?oc=5"
+        }
+      ],
+      "news_facts": [
+        {
+          "claim": "Focus Taiwan reports a heavy rain advisory has been issued for Taiwan's north coast.",
+          "source_url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9KM19zWjAxWF9IblB3VkxlMm5Kc2QxaTFaVUw5RnMxWE41UVk4ZDdaeUpuSzNUT0ZiYXJEWlRwNG9kOTA5SThhX194S3JGSUI3QjZ0WUhB?oc=5"
+        },
+        {
+          "claim": "Radio Taiwan International reports persistent rainfall causing flooding and infrastructure shutdowns across Taiwan.",
+          "source_url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9jTEhVM0VfcVVGcWxCTzlBM3dja2hVSU1PdDNwb1JzTU14SnE3anhRMWhmRXMteGw3WkZFdTAtRXczZGtjQUJhOWp4cTEtQlBWZklUYnk1amJsUDg?oc=5"
+        }
+      ],
+      "nearby_cities": [
+        {
+          "name": "Keelung",
+          "lat": 25.133,
+          "lon": 121.733,
+          "population": 500000
+        },
+        {
+          "name": "Shanghai",
+          "lat": 31.218,
+          "lon": 121.435,
+          "population": 14987000
+        },
+        {
+          "name": "Zhangzhou",
+          "lat": 24.52,
+          "lon": 117.67,
+          "population": 3531147
+        },
+        {
+          "name": "Hangzhou",
+          "lat": 30.252,
+          "lon": 120.168,
+          "population": 3007000
+        },
+        {
+          "name": "Kaohsiung",
+          "lat": 22.633,
+          "lon": 120.267,
+          "population": 2769072
+        },
+        {
+          "name": "Taichung",
+          "lat": 24.152,
+          "lon": 120.682,
+          "population": 2629323
+        }
+      ],
+      "audio_url": "data/audio/story-4-20261212T132940Z.mp3",
+      "duration_sec": 48.34
+    },
+    {
+      "id": "2026-12-primorsky-frost",
+      "rank": 5,
+      "kicker": "COLD · PRIMORSKY KRAI",
+      "headline": "Primorsky Krai, Russia: an ordinary deep-winter freeze in the forested hills",
+      "ticker": "Low near **-24.8 °C** north of Dalnegorsk /// Only **0.3 °C** below the typical low /// High near **-15.9 °C**, **2.6 °C** below typical /// Students adapt to Russian winter, from first snow /// About **0.6 °C** warmer than mid-century",
+      "voice_script": "Primorsky Krai, Russia: the frost continues in the hills 107 kilometres north of Dalnegorsk, with the overnight low forecast near minus 25 degrees Celsius. Striking as that sounds, it is almost exactly what December brings here: the night is only about 0.3 degrees below the typical low. The daytime high is forecast to reach only about minus 16 degrees, roughly 2.6 degrees colder than usual, with light winds under 40 kilometres per hour. A university feature on international students describes how newcomers adapt to Russian winter, from the first snowfall to the New Year celebrations. This time of year here is about 0.6 degrees warmer than in the mid-twentieth century, but severe cold spells are not clearly more or less frequent.",
+      "region": "Primorsky Krai",
+      "country": "Russia",
+      "hazard": "cold",
+      "primary_layer": "temperature",
+      "centre": {
+        "lat": 45.5,
+        "lon": 135.5
+      },
+      "stats": {
+        "headline_metric": "-24.8 °C",
+        "metric_label": "forecast low",
+        "era5_rank": "",
+        "persistence": "0 cold nights in last 14"
+      },
+      "camera_waypoints": [
+        {
+          "lat": 45.15,
+          "lon": 134.86,
+          "distance": 1.82
+        },
+        {
+          "lat": 45.38,
+          "lon": 135.31,
+          "distance": 1.68
+        },
+        {
+          "lat": 45.65,
+          "lon": 135.72,
+          "distance": 1.64
+        },
+        {
+          "lat": 45.85,
+          "lon": 136.14,
+          "distance": 1.76
+        }
+      ],
+      "cues": [
+        {
+          "layer": "temperature",
+          "lat": 45.5,
+          "lon": 135.5,
+          "distance": 1.82,
+          "bearing": -10.0,
+          "label": "NORTH OF DALNEGORSK",
+          "metric": "-24.8 °C",
+          "spoken": "Primorsky Krai, Russia: the frost continues in the hills 107 kilometres north of Dalnegorsk, with the overnight low forecast near minus 25 degrees Celsius.",
+          "ticker": "Low near **-24.8 °C** north of Dalnegorsk",
+          "start_sec": 0.0,
+          "end_sec": 10.92
+        },
+        {
+          "layer": "anomaly",
+          "lat": 45.5,
+          "lon": 135.5,
+          "distance": 1.71,
+          "bearing": -5.0,
+          "label": "AGAINST NORMAL",
+          "metric": "-0.3 °C",
+          "spoken": "Striking as that sounds, it is almost exactly what December brings here: the night is only about 0.3 degrees below the typical low.",
+          "ticker": "Only **0.3 °C** below the typical low",
+          "start_sec": 10.92,
+          "end_sec": 19.44
+        },
+        {
+          "layer": "temperature",
+          "lat": 45.5,
+          "lon": 135.5,
+          "distance": 1.66,
+          "bearing": 0.0,
+          "label": "DAYS STAY COLD",
+          "metric": "-15.9 °C",
+          "spoken": "The daytime high is forecast to reach only about minus 16 degrees, roughly 2.6 degrees colder than usual, with light winds under 40 kilometres per hour.",
+          "ticker": "High near **-15.9 °C**, **2.6 °C** below typical",
+          "start_sec": 19.44,
+          "end_sec": 29.59
+        },
+        {
+          "layer": "temperature",
+          "lat": 45.8,
+          "lon": 134.8,
+          "distance": 1.67,
+          "bearing": 5.0,
+          "label": "WINTER LIVING",
+          "metric": "",
+          "spoken": "A university feature on international students describes how newcomers adapt to Russian winter, from the first snowfall to the New Year celebrations.",
+          "ticker": "**Students adapt to Russian** winter, from first snow",
+          "start_sec": 29.59,
+          "end_sec": 38.54
+        },
+        {
+          "layer": "anomaly",
+          "lat": 45.5,
+          "lon": 135.5,
+          "distance": 1.76,
+          "bearing": 10.0,
+          "label": "CLIMATE CONTEXT",
+          "metric": "+0.6 °C",
+          "spoken": "This time of year here is about 0.6 degrees warmer than in the mid-twentieth century, but severe cold spells are not clearly more or less frequent.",
+          "ticker": "About **0.6 °C** warmer than mid-century",
+          "start_sec": 38.54,
+          "end_sec": 47.81
+        }
+      ],
+      "beats": [
+        {
+          "tag": "THE FORECAST",
+          "title": "The forecast",
+          "layer": "temperature",
+          "text": "Primorsky Krai, Russia: the frost continues in the hills 107 kilometres north of Dalnegorsk, with the overnight low forecast near minus 25 degrees Celsius."
+        },
+        {
+          "tag": "WHAT IT MEANS",
+          "title": "What it means",
+          "layer": "anomaly",
+          "text": "Striking as that sounds, it is almost exactly what December brings here: the night is only about 0.3 degrees below the typical low."
+        },
+        {
+          "tag": "THE BACKGROUND",
+          "title": "The background",
+          "layer": "temperature",
+          "text": "The daytime high is forecast to reach only about minus 16 degrees, roughly 2.6 degrees colder than usual, with light winds under 40 kilometres per hour. A university feature on international students describes how newcomers adapt to Russian winter, from the first snowfall to the New Year celebrations."
+        },
+        {
+          "tag": "IN CONTEXT",
+          "title": "In context",
+          "layer": "anomaly",
+          "text": "This time of year here is about 0.6 degrees warmer than in the mid-twentieth century, but severe cold spells are not clearly more or less frequent."
+        }
+      ],
+      "news_links": [
+        {
+          "source": "The Guardian",
+          "title": "Ukraine war briefing: Zelenskyy frets about public morale as Russia steps up winter strikes",
+          "url": "https://www.theguardian.com/world/2026/dec/09/ukraine-war-briefing-public-morale-russia-winter-strikes"
+        },
+        {
+          "source": "Izvestia",
+          "title": "Folk signs for December 9th: what can and cannot be done",
+          "url": "https://iz.ru/en/node/2215413"
+        },
+        {
+          "source": "Высшая школа экономики",
+          "title": "From First Snowfall to New Year Celebrations: How International Students Experience Russian Winter",
+          "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE4xUlpvaDJLYkpNVmRiWkdQLWREZDRlcTRHUmQyNUsxU241WjVjanVCaUFaNlJ3TFBuazhGX2xBbG1sUGdUdllzNXhFbGp2VktEY0pqelYzVndvNzA4aFNyUlFn?oc=5"
+        }
+      ],
+      "news_facts": [
+        {
+          "claim": "A Higher School of Economics feature describes how international students experience Russian winter, from first snowfall to New Year celebrations.",
+          "source_url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE4xUlpvaDJLYkpNVmRiWkdQLWREZDRlcTRHUmQyNUsxU241WjVjanVCaUFaNlJ3TFBuazhGX2xBbG1sUGdUdllzNXhFbGp2VktEY0pqelYzVndvNzA4aFNyUlFn?oc=5"
+        }
+      ],
+      "nearby_cities": [
+        {
+          "name": "Sapporo",
+          "lat": 43.077,
+          "lon": 141.338,
+          "population": 2544000
+        },
+        {
+          "name": "Mudangiang",
+          "lat": 44.577,
+          "lon": 129.588,
+          "population": 1244000
+        },
+        {
+          "name": "Jiamusi",
+          "lat": 46.832,
+          "lon": 130.348,
+          "population": 1020000
+        },
+        {
+          "name": "Jixi",
+          "lat": 45.302,
+          "lon": 130.968,
+          "population": 965000
+        },
+        {
+          "name": "Yichun",
+          "lat": 47.702,
+          "lon": 128.898,
+          "population": 777000
+        },
+        {
+          "name": "Hegang",
+          "lat": 47.4,
+          "lon": 130.37,
+          "population": 743307
+        }
+      ],
+      "audio_url": "data/audio/story-5-20261212T132940Z.mp3",
+      "duration_sec": 47.81
+    },
+    {
+      "id": "2026-12-bulgaria-icy-roads",
+      "rank": 6,
+      "kicker": "SNOW · SOUTHERN BULGARIA",
+      "headline": "Bulgaria: a cold front brings rain, snow and icy roads to the south",
+      "ticker": "Low near **-2.3 °C** south-east of Khaskovo /// About **10 mm** precipitation, high near **4.6 °C** /// **Yellow alert** for icy roads, lorries restricted /// Low **1.6 °C**, high **1.8 °C** below typical /// About **0.4 °C** warmer than mid-century",
+      "voice_script": "Bulgaria: a cold front is crossing the hills 61 kilometres south-east of Khaskovo, with temperatures forecast to dip to about minus 2 degrees Celsius overnight. Around 10 millimetres of precipitation is forecast, and with the high only about 5 degrees, some of it will fall as snow on higher ground. BTA reports a yellow alert for icy roads across southern Bulgaria, with heavy goods traffic restricted on two motorways while crews clear snow. It is only slightly colder than usual: the low sits about 1.6 degrees below the typical figure, and the high about 1.8 degrees below. This time of year here is about 0.4 degrees warmer than in the mid-twentieth century, a small shift, with no clear change in cold extremes.",
+      "region": "Southern Bulgaria",
+      "country": "Bulgaria",
+      "hazard": "cold",
+      "primary_layer": "temperature",
+      "centre": {
+        "lat": 41.5,
+        "lon": 26.0
+      },
+      "stats": {
+        "headline_metric": "-2.3 °C",
+        "metric_label": "forecast low",
+        "era5_rank": "",
+        "persistence": "0 cold nights in last 14"
+      },
+      "camera_waypoints": [
+        {
+          "lat": 41.15,
+          "lon": 25.4,
+          "distance": 1.82
+        },
+        {
+          "lat": 41.38,
+          "lon": 25.82,
+          "distance": 1.68
+        },
+        {
+          "lat": 41.65,
+          "lon": 26.21,
+          "distance": 1.64
+        },
+        {
+          "lat": 41.85,
+          "lon": 26.6,
+          "distance": 1.76
+        }
+      ],
+      "cues": [
+        {
+          "layer": "temperature",
+          "lat": 41.5,
+          "lon": 26.0,
+          "distance": 1.82,
+          "bearing": -10.0,
+          "label": "SOUTH-EAST OF KHASKOVO",
+          "metric": "-2.3 °C",
+          "spoken": "Bulgaria: a cold front is crossing the hills 61 kilometres south-east of Khaskovo, with temperatures forecast to dip to about minus 2 degrees Celsius overnight.",
+          "ticker": "Low near **-2.3 °C** south-east of Khaskovo",
+          "start_sec": 0.0,
+          "end_sec": 10.13
+        },
+        {
+          "layer": "rain",
+          "lat": 41.6,
+          "lon": 25.8,
+          "distance": 1.71,
+          "bearing": -5.0,
+          "label": "WET AND WINTRY",
+          "metric": "10 mm",
+          "spoken": "Around 10 millimetres of precipitation is forecast, and with the high only about 5 degrees, some of it will fall as snow on higher ground.",
+          "ticker": "About **10 mm** precipitation, high near **4.6 °C**",
+          "start_sec": 10.13,
+          "end_sec": 18.72
+        },
+        {
+          "layer": "temperature",
+          "lat": 42.1,
+          "lon": 24.7,
+          "distance": 1.66,
+          "bearing": 0.0,
+          "label": "ROAD WARNINGS",
+          "metric": "",
+          "spoken": "BTA reports a yellow alert for icy roads across southern Bulgaria, with heavy goods traffic restricted on two motorways while crews clear snow.",
+          "ticker": "**Yellow alert** for icy roads, lorries restricted",
+          "start_sec": 18.72,
+          "end_sec": 27.79
+        },
+        {
+          "layer": "temperature",
+          "lat": 41.5,
+          "lon": 26.0,
+          "distance": 1.67,
+          "bearing": 5.0,
+          "label": "AGAINST NORMAL",
+          "metric": "-1.6 °C",
+          "spoken": "It is only slightly colder than usual: the low sits about 1.6 degrees below the typical figure, and the high about 1.8 degrees below.",
+          "ticker": "Low **1.6 °C**, high **1.8 °C** below typical",
+          "start_sec": 27.79,
+          "end_sec": 36.74
+        },
+        {
+          "layer": "anomaly",
+          "lat": 41.5,
+          "lon": 26.0,
+          "distance": 1.76,
+          "bearing": 10.0,
+          "label": "CLIMATE CONTEXT",
+          "metric": "+0.4 °C",
+          "spoken": "This time of year here is about 0.4 degrees warmer than in the mid-twentieth century, a small shift, with no clear change in cold extremes.",
+          "ticker": "About **0.4 °C** warmer than mid-century",
+          "start_sec": 36.74,
+          "end_sec": 45.7
+        }
+      ],
+      "beats": [
+        {
+          "tag": "THE FORECAST",
+          "title": "The forecast",
+          "layer": "temperature",
+          "text": "Bulgaria: a cold front is crossing the hills 61 kilometres south-east of Khaskovo, with temperatures forecast to dip to about minus 2 degrees Celsius overnight."
+        },
+        {
+          "tag": "WHAT IT MEANS",
+          "title": "What it means",
+          "layer": "rain",
+          "text": "Around 10 millimetres of precipitation is forecast, and with the high only about 5 degrees, some of it will fall as snow on higher ground."
+        },
+        {
+          "tag": "THE BACKGROUND",
+          "title": "The background",
+          "layer": "temperature",
+          "text": "BTA reports a yellow alert for icy roads across southern Bulgaria, with heavy goods traffic restricted on two motorways while crews clear snow. It is only slightly colder than usual: the low sits about 1.6 degrees below the typical figure, and the high about 1.8 degrees below."
+        },
+        {
+          "tag": "IN CONTEXT",
+          "title": "In context",
+          "layer": "anomaly",
+          "text": "This time of year here is about 0.4 degrees warmer than in the mid-twentieth century, a small shift, with no clear change in cold extremes."
+        }
+      ],
+      "news_links": [
+        {
+          "source": "БТА",
+          "title": "Yellow Alert for Icy Roads in Effect for Southern Bulgaria, Heavy Duty Traffic Restricted on Two Motorways for Snow Removal",
+          "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxON1hCekE3TkNKa3RtWjMxb3BMb0N1aUNrYUdOVS1pWlppUmJacDRIS1AzcFNQUnkxdkVWbm95azRzS3BjZXNkMWU3S2trdDNXYlBIU1BheG54Yi1RWXBUbkpIbEttdmZWVVJYMW5IajJZX21Xc1NPQWRUZnM4VXFCOEl5Y2dId24xaGxWbVctZS1mTDZWRjEwU2NsdERGZC1uRWo0OGxQbkNkdk5xbFhXemJua2ZpYlZTbG1hNVRnSHc?oc=5"
+        },
+        {
+          "source": "БНР Новини",
+          "title": "Cold front to bring rain and snow across Bulgaria",
+          "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQd2VyaHFmaGthYlBOVnM1N0g4d0F0MEktMVJaWmVVWXp2MUtCZUN6VmZVbGR2dEdYTGVyeDZ2TVlCTkRFN1M4b1A3ZmpjWm04d01wR2JZcWZxZEJjTlhtVlVIS0djcExDdXlLRldZWV93ZEFhMEx2dTluY0tkczIwLVRtTDdJWjJHWndz?oc=5"
+        },
+        {
+          "source": "БНР Новини",
+          "title": "Cloudy skies, fog and mainly snow in western Bulgaria on Thursday",
+          "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQTUZvbHYzRGk5UlVGNkdraTFINmFZTExRRktDTHZEbnJfQ1FFXzRkdmJzQm51VTVvVF9ZUDBJSElITXk0ZjZXS2J2T0RCTTZVWTNtODA5M0xUa2RYcGVYOGJwZVNmV2tQWWJIaG1hd3plZXRIcllwaXM5SXMxUGlUVERhXzRPQ0JSdlB5US1jbjB0NTFhY0NuRDVWcGtGQ28?oc=5"
+        }
+      ],
+      "news_facts": [
+        {
+          "claim": "BTA reports a yellow alert for icy roads is in effect for southern Bulgaria, with heavy duty traffic restricted on two motorways for snow removal.",
+          "source_url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxON1hCekE3TkNKa3RtWjMxb3BMb0N1aUNrYUdOVS1pWlppUmJacDRIS1AzcFNQUnkxdkVWbm95azRzS3BjZXNkMWU3S2trdDNXYlBIU1BheG54Yi1RWXBUbkpIbEttdmZWVVJYMW5IajJZX21Xc1NPQWRUZnM4VXFCOEl5Y2dId24xaGxWbVctZS1mTDZWRjEwU2NsdERGZC1uRWo0OGxQbkNkdk5xbFhXemJua2ZpYlZTbG1hNVRnSHc?oc=5"
+        }
+      ],
+      "nearby_cities": [
+        {
+          "name": "Edirne",
+          "lat": 41.67,
+          "lon": 26.57,
+          "population": 126470
+        },
+        {
+          "name": "Istanbul",
+          "lat": 41.107,
+          "lon": 29.008,
+          "population": 10061000
+        },
+        {
+          "name": "Athens",
+          "lat": 37.985,
+          "lon": 23.731,
+          "population": 3242000
+        },
+        {
+          "name": "İzmir",
+          "lat": 38.438,
+          "lon": 27.15,
+          "population": 2587000
+        },
+        {
+          "name": "Bucharest",
+          "lat": 44.435,
+          "lon": 26.098,
+          "population": 1942000
+        },
+        {
+          "name": "Bursa",
+          "lat": 40.202,
+          "lon": 29.068,
+          "population": 1492000
+        }
+      ],
+      "audio_url": "data/audio/story-6-20261212T132940Z.mp3",
+      "duration_sec": 45.7
+    },
+    {
+      "id": "2026-12-newfoundland-offshore-gales",
+      "rank": 7,
+      "kicker": "GALES · NEWFOUNDLAND",
+      "headline": "Newfoundland and Labrador, Canada: a deep low keeps the gales coming off St. John's",
+      "ticker": "Gusts up to **122 km/h** off St. John's /// Low of **971 hPa** about **67 km** north-east /// Matched or beaten in **7 of 86** years /// Gusts over **65 km/h** on **11 of 28** days /// About **0.3 °C** warmer, no clear gust trend",
+      "voice_script": "Newfoundland and Labrador, Canada: the deep low is still close, and gusts off the coast near St. John's could reach 122 kilometres per hour. The centre of the low, forecast at about 971 hectopascals, sits some 67 kilometres to the north-east, pressure low enough to drive a long, rough sea. Seven years have brought stronger gusts at this time of year, including 1977, 2021 and 2025, so this is a big blow but not an extreme one. Gales are a familiar feature of this coast: gusts have topped 65 kilometres per hour on eleven of the last twenty-eight days. Warming here since the mid-twentieth century is modest, about 0.3 degrees, and the data show no clear change in how often such gusts occur.",
+      "region": "Newfoundland and Labrador",
+      "country": "Canada",
+      "hazard": "cyclone",
+      "primary_layer": "wind",
+      "centre": {
+        "lat": 48.5,
+        "lon": -52.5
+      },
+      "stats": {
+        "headline_metric": "122 km/h",
+        "metric_label": "peak gust",
+        "era5_rank": "8th strongest since 1940",
+        "persistence": "11 of last 28 days over 65 km/h"
+      },
+      "camera_waypoints": [
+        {
+          "lat": 48.15,
+          "lon": -53.18,
+          "distance": 1.82
+        },
+        {
+          "lat": 48.38,
+          "lon": -52.7,
+          "distance": 1.68
+        },
+        {
+          "lat": 48.65,
+          "lon": -52.26,
+          "distance": 1.64
+        },
+        {
+          "lat": 48.85,
+          "lon": -51.82,
+          "distance": 1.76
+        }
+      ],
+      "cues": [
+        {
+          "layer": "wind",
+          "lat": 48.5,
+          "lon": -52.5,
+          "distance": 1.82,
+          "bearing": -10.0,
+          "label": "OFF ST. JOHN'S",
+          "metric": "122 km/h",
+          "spoken": "Newfoundland and Labrador, Canada: the deep low is still close, and gusts off the coast near St. John's could reach 122 kilometres per hour.",
+          "ticker": "Gusts up to **122 km/h** off St. John's",
+          "start_sec": 0.0,
+          "end_sec": 9.53
+        },
+        {
+          "layer": "pressure",
+          "lat": 49.0,
+          "lon": -52.0,
+          "distance": 1.71,
+          "bearing": -5.0,
+          "label": "LOW NEARBY",
+          "metric": "971 hPa",
+          "spoken": "The centre of the low, forecast at about 971 hectopascals, sits some 67 kilometres to the north-east, pressure low enough to drive a long, rough sea.",
+          "ticker": "Low of **971 hPa** about **67 km** north-east",
+          "start_sec": 9.53,
+          "end_sec": 20.33
+        },
+        {
+          "layer": "wind",
+          "lat": 48.5,
+          "lon": -52.5,
+          "distance": 1.66,
+          "bearing": 0.0,
+          "label": "RANKING",
+          "metric": "8th",
+          "spoken": "Seven years have brought stronger gusts at this time of year, including 1977, 2021 and 2025, so this is a big blow but not an extreme one.",
+          "ticker": "Matched or beaten in **7 of 86** years",
+          "start_sec": 20.33,
+          "end_sec": 31.13
+        },
+        {
+          "layer": "wind",
+          "lat": 48.0,
+          "lon": -53.0,
+          "distance": 1.67,
+          "bearing": 5.0,
+          "label": "FREQUENT STORMS",
+          "metric": "11 of 28 days",
+          "spoken": "Gales are a familiar feature of this coast: gusts have topped 65 kilometres per hour on eleven of the last twenty-eight days.",
+          "ticker": "Gusts over **65 km/h** on **11 of 28** days",
+          "start_sec": 31.13,
+          "end_sec": 39.07
+        },
+        {
+          "layer": "anomaly",
+          "lat": 48.5,
+          "lon": -52.5,
+          "distance": 1.76,
+          "bearing": 10.0,
+          "label": "CLIMATE CONTEXT",
+          "metric": "+0.3 °C",
+          "spoken": "Warming here since the mid-twentieth century is modest, about 0.3 degrees, and the data show no clear change in how often such gusts occur.",
+          "ticker": "About **0.3 °C** warmer, no clear gust trend",
+          "start_sec": 39.07,
+          "end_sec": 48.26
+        }
+      ],
+      "beats": [
+        {
+          "tag": "THE FORECAST",
+          "title": "The forecast",
+          "layer": "wind",
+          "text": "Newfoundland and Labrador, Canada: the deep low is still close, and gusts off the coast near St. John's could reach 122 kilometres per hour."
+        },
+        {
+          "tag": "WHAT IT MEANS",
+          "title": "What it means",
+          "layer": "pressure",
+          "text": "The centre of the low, forecast at about 971 hectopascals, sits some 67 kilometres to the north-east, pressure low enough to drive a long, rough sea."
+        },
+        {
+          "tag": "THE BACKGROUND",
+          "title": "The background",
+          "layer": "wind",
+          "text": "Seven years have brought stronger gusts at this time of year, including 1977, 2021 and 2025, so this is a big blow but not an extreme one. Gales are a familiar feature of this coast: gusts have topped 65 kilometres per hour on eleven of the last twenty-eight days."
+        },
+        {
+          "tag": "IN CONTEXT",
+          "title": "In context",
+          "layer": "anomaly",
+          "text": "Warming here since the mid-twentieth century is modest, about 0.3 degrees, and the data show no clear change in how often such gusts occur."
+        }
+      ],
+      "news_links": [
+        {
+          "source": "iPhone in Canada",
+          "title": "Canada's Emergency Alerts Keep Misfiring. The CRTC Wants Your Phone to Fix It",
+          "url": "https://www.iphoneincanada.ca/2026/12/12/crtc-tornado-alerts-phone-location/"
+        },
+        {
+          "source": "CBC.ca",
+          "title": "Storm packing high winds, snowfall set to slam Sask.: Environment Canada",
+          "url": "https://www.cbc.ca/news/canada/saskatchewan/heavy-winds-snow-storm-coming-weekend-9.7456957"
+        },
+        {
+          "source": "InQuinte.ca",
+          "title": "Wind Warning in PEC, Special Weather Statement in most of Quinte because of high winds",
+          "url": "https://www.inquinte.ca/2026/12/wind-warning-in-pec-special-weather-statement-in-most-of-quinte-because-of-high-winds/"
+        }
+      ],
+      "news_facts": [],
+      "nearby_cities": [
+        {
+          "name": "St. John's",
+          "lat": 47.585,
+          "lon": -52.681,
+          "population": 131469
+        }
+      ],
+      "audio_url": "data/audio/story-7-20261212T132940Z.mp3",
+      "duration_sec": 48.26
+    }
+  ],
+  "stories_model_run_utc": "2026-12-12T06:00:00Z",
+  "voice": "en-GB-SoniaNeural"
+}

@@ -1,0 +1,226 @@
+{
+  "version": 1,
+  "updated_utc": "2026-12-12T13:29:40Z",
+  "events": [
+    {
+      "event_id": "2026-12-south-australia-heat",
+      "kind": "heat",
+      "country": "Australia",
+      "region": "South Australia",
+      "lat": -33.5,
+      "lon": 139.5,
+      "first_seen_utc": "2026-12-12T08:30:45Z",
+      "last_seen_utc": "2026-12-12T13:29:40Z",
+      "appearances": 2,
+      "consecutive_runs": 2,
+      "peak_value": 42.6,
+      "last_value": 42.6,
+      "metric_units": "°C",
+      "last_headline": "South Australia, Australia: heat builds again in the mid-north farming country",
+      "last_summary": "the afternoon high 86 kilometres south-east of Peterborough is forecast to reach about 42.6 degrees Celsius, hotter again than the last bulletin's outback reading.",
+      "cited_urls": [
+        "https://www.theguardian.com/australia-news/2026/dec/12/heatwave-warnings-australia-hot-weather-nsw-victoria-wa-nt",
+        "https://www.sbs.com.au/news/article/temperatures-in-sydney-melbourne-brisbane-adelaide-as-heatwave-grows/iqz7b4khw",
+        "https://www.sbs.com.au/news/article/temperatures-to-soar-above-40c-as-australia-braces-for-another-heatwave/jy6eebe6q"
+      ]
+    },
+    {
+      "event_id": "2026-12-tibet-gusts",
+      "kind": "wind",
+      "country": "China",
+      "region": "Tibet",
+      "lat": 28.0,
+      "lon": 88.0,
+      "first_seen_utc": "2026-12-12T08:30:45Z",
+      "last_seen_utc": "2026-12-12T13:29:40Z",
+      "appearances": 2,
+      "consecutive_runs": 2,
+      "peak_value": 122.0,
+      "last_value": 122.0,
+      "metric_units": "km/h",
+      "last_headline": "Tibet, China: the plateau winds blow on, stronger than yesterday's",
+      "last_summary": "for a second bulletin the high plateau south-west of Xigaze is in the grip of wind, with gusts forecast to reach 122 kilometres per hour.",
+      "cited_urls": [
+        "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5HM3JuVVlNTjc1SWY4MjVtRGRrUE4xUVRaNDVENWE2ZUlqa0E1Uzg1RjRJamJ0bTBPdTQ3Tlptd2RmVlR2SmdTeEZkR2Z1MUl3XzR1SHNxWE5tbXgyblYyUnJ3?oc=5",
+        "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5rWXBVLW50UjNSWW5NSzZTTTBhRElpb0xlZjBCalVFMzdnUHI5TWtCeHhWcHNSTmpvMVFhNldrN2I0UFd1R2NUMUw4NDM3VEZlMVpvNUstWWx3dzl4YnJOT09n?oc=5",
+        "https://news.google.com/rss/articles/CBMiswFBVV95cUxQNmpzajRudUJjWTNnMkZIdEEtRTZFczdMU1Fmd2tqUFNndE9xUk1ORFdKM1NBSERXUkxKSVY5U0k3M0dQcnBXUWtmaVZlZGtnZC1RTncydDJieEVQdEMtbWJIZTVUMnhjZzFlcDZfMDFpNVl1WFlIdTV0eVRvODdZUV9iWGNYbXlRemtsVnhPcEhzYUR0UkMtWnI5bHpOdjlERTQtRmVNb3JNU1JldGhMdGJGNA?oc=5",
+        "https://www.chinadaily.com.cn/a/202612/09/WS6b193a02e4b03ebf851a13e2.html"
+      ]
+    },
+    {
+      "event_id": "2026-12-newfoundland-gale",
+      "kind": "cyclone",
+      "country": "Canada",
+      "region": "Newfoundland and Labrador",
+      "lat": 48.5,
+      "lon": -52.5,
+      "first_seen_utc": "2026-12-12T08:30:45Z",
+      "last_seen_utc": "2026-12-12T13:29:40Z",
+      "appearances": 2,
+      "consecutive_runs": 2,
+      "peak_value": 122.0,
+      "last_value": 122.0,
+      "metric_units": "km/h",
+      "last_headline": "Newfoundland and Labrador, Canada: a deep low keeps the gales coming off St. John's",
+      "last_summary": "the deep low is still close, and gusts off the coast near St. John's could reach 122 kilometres per hour.",
+      "cited_urls": [
+        "https://www.iphoneincanada.ca/2026/12/12/crtc-tornado-alerts-phone-location/",
+        "https://www.cbc.ca/news/canada/saskatchewan/heavy-winds-snow-storm-coming-weekend-9.7456957",
+        "https://www.inquinte.ca/2026/12/wind-warning-in-pec-special-weather-statement-in-most-of-quinte-because-of-high-winds/",
+        "https://news.google.com/rss/articles/CBMiswFBVV95cUxQSGxrTDdMTGNNbkxrd1RscDlVMl9VemtPdzlsOGxhcm1vYkVsX1ZmeWl6QVdnS2xFdXNqTFJ0NVIzd3IwT2FuTzRSTE9FbzN6cHVWb28td3BoSHBBOWExU1FwWXprQjBrTW5RckJpQWhkakxjQld4MDRUQlNlR1lZS0REbEhReHQxMDNFb0NPTk9PTU5tVUdPeWRsckVKVW9maDhKa3dqM3VIc0ZURFR1TUZ4cw?oc=5"
+      ]
+    },
+    {
+      "event_id": "2026-12-primorsky-cold",
+      "kind": "cold",
+      "country": "Russia",
+      "region": "Primorsky Krai",
+      "lat": 45.5,
+      "lon": 135.5,
+      "first_seen_utc": "2026-12-12T08:30:45Z",
+      "last_seen_utc": "2026-12-12T13:29:40Z",
+      "appearances": 2,
+      "consecutive_runs": 2,
+      "peak_value": -24.8,
+      "last_value": -24.8,
+      "metric_units": "°C",
+      "last_headline": "Primorsky Krai, Russia: an ordinary deep-winter freeze in the forested hills",
+      "last_summary": "the frost continues in the hills 107 kilometres north of Dalnegorsk, with the overnight low forecast near minus 25 degrees Celsius.",
+      "cited_urls": [
+        "https://www.theguardian.com/world/2026/dec/09/ukraine-war-briefing-public-morale-russia-winter-strikes",
+        "https://iz.ru/en/node/2215413",
+        "https://news.google.com/rss/articles/CBMiYkFVX3lxTE4xUlpvaDJLYkpNVmRiWkdQLWREZDRlcTRHUmQyNUsxU241WjVjanVCaUFaNlJ3TFBuazhGX2xBbG1sUGdUdllzNXhFbGp2VktEY0pqelYzVndvNzA4aFNyUlFn?oc=5"
+      ]
+    },
+    {
+      "event_id": "2026-12-manitoba-mild-spell",
+      "kind": "heat",
+      "country": "Canada",
+      "region": "Manitoba",
+      "lat": 53.0,
+      "lon": -95.0,
+      "first_seen_utc": "2026-12-12T13:29:40Z",
+      "last_seen_utc": "2026-12-12T13:29:40Z",
+      "appearances": 1,
+      "consecutive_runs": 1,
+      "peak_value": 0.6,
+      "last_value": 0.6,
+      "metric_units": "°C",
+      "last_headline": "Manitoba, Canada: a winter day that feels more like early spring",
+      "last_summary": "in the northern forest 76 kilometres north-west of Deer Lake, the afternoon high is forecast to reach about 0.6 degrees Celsius.",
+      "cited_urls": [
+        "https://globalnews.ca/video/12184996/el-nino-expected-to-have-impact-on-winter/",
+        "https://news.google.com/rss/articles/CBMidkFVX3lxTE9SLXRhTlVvYnljS2Q1SkRoWjRkVHR4LWdjTTg1XzdKUUg1YXpWUXluLVMtRjRoVUNoX19ydmVmTWRHbHByMXFlYmFCS0dHN2Q4UURIS2p6b3FuZkFJMnFFMUpZME4xdWVKNDlRcFZqTmdiRXM0d2c?oc=5",
+        "https://news.google.com/rss/articles/CBMi4wFBVV95cUxQQmpoNVYxSExRVkliNVZnRVhiNlBiT09UTzVRbzI3ZGJIaTZ2cGd0Vkhia3MyMXpKMkl6VTNoOXM5WFlZYzJjUjJGUGF3aVQ5VUhoa2VYRGotdFBKWW02aXk3WlhqeU5JQ2JPVlRSVkpnbkpmZl9YQU9RMnR0UDFEeGgxOV90VGdnUURMdGlfTXZKWHFQUU1zM2JtQndxQ19WVnM3SkVUVTItZTM0UmJ4UDAyay1Sa0hpYTB1Z0dJVERoNkVCUEo3di1hYVBwZTJpQl9MMUhIVkp4MVVSSDlEYjVOcw?oc=5"
+      ]
+    },
+    {
+      "event_id": "2026-12-taiwan-north-coast-rain",
+      "kind": "rain",
+      "country": "Taiwan",
+      "region": "Taiwan",
+      "lat": 26.0,
+      "lon": 122.5,
+      "first_seen_utc": "2026-12-12T13:29:40Z",
+      "last_seen_utc": "2026-12-12T13:29:40Z",
+      "appearances": 1,
+      "consecutive_runs": 1,
+      "peak_value": 102.9,
+      "last_value": 102.9,
+      "metric_units": "mm",
+      "last_headline": "Taiwan: a soaking for the north coast after days of persistent rain",
+      "last_summary": "out at sea about 123 kilometres from Keelung, up to 103 millimetres of rain is forecast over the next 24 hours.",
+      "cited_urls": [
+        "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9KM19zWjAxWF9IblB3VkxlMm5Kc2QxaTFaVUw5RnMxWE41UVk4ZDdaeUpuSzNUT0ZiYXJEWlRwNG9kOTA5SThhX194S3JGSUI3QjZ0WUhB?oc=5",
+        "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9jTEhVM0VfcVVGcWxCTzlBM3dja2hVSU1PdDNwb1JzTU14SnE3anhRMWhmRXMteGw3WkZFdTAtRXczZGtjQUJhOWp4cTEtQlBWZklUYnk1amJsUDg?oc=5",
+        "https://news.google.com/rss/articles/CBMiVkFVX3lxTE96allaWGMtMHpORTEtTDlZcnBPeWx4Qmd2YnR3NW52QWNhX25YZmpPLTZyUU9DZWFqaUhOdnRhaHh0MWEzbGoxY05EbDJaWU1NOFcyazlR?oc=5"
+      ]
+    },
+    {
+      "event_id": "2026-12-bulgaria-icy-roads",
+      "kind": "cold",
+      "country": "Bulgaria",
+      "region": "Southern Bulgaria",
+      "lat": 41.5,
+      "lon": 26.0,
+      "first_seen_utc": "2026-12-12T13:29:40Z",
+      "last_seen_utc": "2026-12-12T13:29:40Z",
+      "appearances": 1,
+      "consecutive_runs": 1,
+      "peak_value": -2.3,
+      "last_value": -2.3,
+      "metric_units": "°C",
+      "last_headline": "Bulgaria: a cold front brings rain, snow and icy roads to the south",
+      "last_summary": "a cold front is crossing the hills 61 kilometres south-east of Khaskovo, with temperatures forecast to dip to about minus 2 degrees Celsius overnight.",
+      "cited_urls": [
+        "https://news.google.com/rss/articles/CBMiwAFBVV95cUxON1hCekE3TkNKa3RtWjMxb3BMb0N1aUNrYUdOVS1pWlppUmJacDRIS1AzcFNQUnkxdkVWbm95azRzS3BjZXNkMWU3S2trdDNXYlBIU1BheG54Yi1RWXBUbkpIbEttdmZWVVJYMW5IajJZX21Xc1NPQWRUZnM4VXFCOEl5Y2dId24xaGxWbVctZS1mTDZWRjEwU2NsdERGZC1uRWo0OGxQbkNkdk5xbFhXemJua2ZpYlZTbG1hNVRnSHc?oc=5",
+        "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQd2VyaHFmaGthYlBOVnM1N0g4d0F0MEktMVJaWmVVWXp2MUtCZUN6VmZVbGR2dEdYTGVyeDZ2TVlCTkRFN1M4b1A3ZmpjWm04d01wR2JZcWZxZEJjTlhtVlVIS0djcExDdXlLRldZWV93ZEFhMEx2dTluY0tkczIwLVRtTDdJWjJHWndz?oc=5",
+        "https://news.google.com/rss/articles/CBMinwFBVV95cUxQTUZvbHYzRGk5UlVGNkdraTFINmFZTExRRktDTHZEbnJfQ1FFXzRkdmJzQm51VTVvVF9ZUDBJSElITXk0ZjZXS2J2T0RCTTZVWTNtODA5M0xUa2RYcGVYOGJwZVNmV2tQWWJIaG1hd3plZXRIcllwaXM5SXMxUGlUVERhXzRPQ0JSdlB5US1jbjB0NTFhY0NuRDVWcGtGQ28?oc=5"
+      ]
+    },
+    {
+      "event_id": "2026-12-maharashtra-warmth",
+      "kind": "heat",
+      "country": "India",
+      "region": "Maharashtra",
+      "lat": 19.5,
+      "lon": 76.5,
+      "first_seen_utc": "2026-12-12T08:30:45Z",
+      "last_seen_utc": "2026-12-12T08:30:45Z",
+      "appearances": 1,
+      "consecutive_runs": 0,
+      "peak_value": null,
+      "last_value": null,
+      "metric_units": "",
+      "last_headline": "Maharashtra, India: a warm, dry December day around Parbhani",
+      "last_summary": "around Parbhani, in the cotton and sorghum country of the Deccan, the afternoon high is forecast to reach about 32.7 degrees Celsius.",
+      "cited_urls": [
+        "https://www.theguardian.com/environment/2026/dec/11/tropical-cyclone-bertrand-meteorological-history",
+        "https://news.google.com/rss/articles/CBMilAFBVV95cUxOTFpqMVFkbTBkSkxnQzY3Vy04Q0hEaDZYYXNmNmFiOUVpb2RrUDJsQ042STBNQ1dVbzVNNm11eU1BeWVWeUZCeElzbm50djdBdHNVSE9jc2Q1c0N3NU5SN1otd0N4bm94d2JJblhXYndMUmxrU09CeWtEMzhzSnoybjdYb3VGcm8xM3luTTNtVkhxOEkx?oc=5",
+        "https://news.google.com/rss/articles/CBMifkFVX3lxTFBpektPeHNGT3NnS2ZQQ2pJV3lnMWZ3b1o3cDFPdHNKNUpJa3Y1d0ZPaTBqSExVaV95RFIwd0g2Q2RvUU52dlUwWko1MndfbWp5aC1kYVVaQXJaODhKTlNaNWZ5c0Q2bHNHTV9PZVdCS1lHYnlKcDJneE5lOGVSQQ?oc=5"
+      ]
+    },
+    {
+      "event_id": "2026-12-new-zealand-gusts",
+      "kind": "wind",
+      "country": "New Zealand",
+      "region": "Canterbury and Cook Strait",
+      "lat": -42.0,
+      "lon": 174.0,
+      "first_seen_utc": "2026-12-12T08:30:45Z",
+      "last_seen_utc": "2026-12-12T08:30:45Z",
+      "appearances": 1,
+      "consecutive_runs": 0,
+      "peak_value": null,
+      "last_value": null,
+      "metric_units": "",
+      "last_headline": "New Zealand: strong gusts and warm air sweep Cook Strait and Kaikoura",
+      "last_summary": "north-east of Kaikoura, gusts could reach 100 kilometres per hour, enough to bring down branches and make Cook Strait crossings uncomfortable.",
+      "cited_urls": [
+        "https://www.nzherald.co.nz/nz/weather-otago-bracing-for-flooding-as-heavy-rain-and-severe-gales-hit-the-region/GHFR4V4MVVA65GRIX7FQTITQ3U/",
+        "https://www.rnz.co.nz/news/weather/3057061/weather-gales-and-heavy-rain-to-lash-south-island-as-front-sweeps-in",
+        "https://b2bnews.co.nz/news/wellington-flood-zones-buyers-quit-before-making-offers/"
+      ]
+    },
+    {
+      "event_id": "2026-12-alaska-gulf-storm",
+      "kind": "cyclone",
+      "country": "United States",
+      "region": "Alaska",
+      "lat": 60.0,
+      "lon": -143.0,
+      "first_seen_utc": "2026-12-12T08:30:45Z",
+      "last_seen_utc": "2026-12-12T08:30:45Z",
+      "appearances": 1,
+      "consecutive_runs": 0,
+      "peak_value": null,
+      "last_value": null,
+      "metric_units": "",
+      "last_headline": "Alaska, USA: gales and a soaking forecast on the coast east of Cordova",
+      "last_summary": "on the storm-battered coast 164 kilometres east of Cordova, gusts could reach 139 kilometres per hour as a deep Pacific low spins offshore.",
+      "cited_urls": [
+        "https://www.aljazeera.com/news/2026/12/10/gulf-economies-signal-business-as-usual-despite-regional-storm-clouds"
+      ]
+    }
+  ]
+}
