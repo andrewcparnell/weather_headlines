@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { latLonToVec3, vec3ToLatLon } from './globe.js?v=76cfe0ec';
+import { latLonToVec3, vec3ToLatLon } from './globe.js?v=010925ba';
 
 let tvModeSuppressedAnalytics = false;
 
@@ -191,9 +191,11 @@ export class BroadcastTour {
 
     this.linksOffsetPx = 0;
     this.linksSingleWidth = 1100;
+    this._linksTickerPaused = false;
     this.scriptWordEls = [];
     this.fastFlowSec = [];
     this.spokenCueFracs = [];
+    this._revealedWordCount = 0;
 
     const mq = window.matchMedia?.('(prefers-reduced-motion: reduce)');
     this.reducedMotion = Boolean(mq?.matches);
@@ -634,16 +636,34 @@ export class BroadcastTour {
       .map(w => `<span class="${initialClass}">${escapeHtml(w)}</span>`)
       .join(' ');
     this.scriptWordEls = Array.from(this.dom.scriptText.querySelectorAll('.script-word'));
+    this._revealedWordCount = this.reducedMotion ? this.scriptWordEls.length : 0;
   }
 
   _updateScriptWordsProgress(cueElapsedSec, cueU) {
-    if (!this.scriptWordEls.length || this.reducedMotion) return;
-    for (let i = 0; i < this.scriptWordEls.length; i++) {
+    const total = this.scriptWordEls.length;
+    if (!total || this.reducedMotion) return;
+    let targetCount = 0;
+    for (let i = 0; i < total; i++) {
       const visible = this.voiceEnabled
         ? cueU >= this.spokenCueFracs[i]
         : cueElapsedSec >= this.fastFlowSec[i];
-      this.scriptWordEls[i].classList.toggle('spoken', visible);
+      if (visible) {
+        targetCount = i + 1;
+      } else {
+        break;
+      }
     }
+    if (targetCount === this._revealedWordCount) return;
+    if (targetCount > this._revealedWordCount) {
+      for (let i = this._revealedWordCount; i < targetCount; i++) {
+        this.scriptWordEls[i].classList.add('spoken');
+      }
+    } else {
+      for (let i = targetCount; i < this._revealedWordCount; i++) {
+        this.scriptWordEls[i].classList.remove('spoken');
+      }
+    }
+    this._revealedWordCount = targetCount;
   }
 
   _sampleStorySpline(elapsedSec) {
@@ -704,7 +724,7 @@ export class BroadcastTour {
       this.dom.kicker.textContent = story.kicker || story.country || story.region || 'WORLD WEATHER';
     }
     this.dom.headline.textContent = story.headline || '';
-    this.dom.progressBar.style.width = '0%';
+    this.dom.progressBar.style.transform = 'scaleX(0)';
     if (this.dom.prevBtn) {
       this.dom.prevBtn.disabled = this.storyIndex === 0;
     }
@@ -714,6 +734,8 @@ export class BroadcastTour {
       if (linksHtml) {
         this.dom.linksBar.hidden = false;
         this.linksOffsetPx = 0;
+        this._linksTickerPaused = false;
+        this.dom.newsLinks.classList.remove('is-scrolling');
         this.dom.newsLinks.innerHTML =
           `<div class="links-copy">${linksHtml}</div>` +
           `<div class="links-copy" aria-hidden="true" inert>${linksHtml}</div>` +
@@ -721,9 +743,10 @@ export class BroadcastTour {
           `<div class="links-copy" aria-hidden="true" inert>${linksHtml}</div>` +
           `<div class="links-copy" aria-hidden="true" inert>${linksHtml}</div>` +
           `<div class="links-copy" aria-hidden="true" inert>${linksHtml}</div>`;
-        this.dom.newsLinks.style.transform = 'translate3d(0px, 0, 0)';
+        this.dom.newsLinks.style.animationPlayState = 'running';
       } else {
         this.dom.linksBar.hidden = true;
+        this.dom.newsLinks.classList.remove('is-scrolling');
         this.dom.newsLinks.innerHTML = '';
       }
     }
@@ -732,6 +755,12 @@ export class BroadcastTour {
       const firstLinksCopy = this.dom.newsLinks?.querySelector('.links-copy');
       if (firstLinksCopy && firstLinksCopy.offsetWidth > 80) {
         this.linksSingleWidth = firstLinksCopy.offsetWidth;
+      }
+      if (this.dom.newsLinks && !this.dom.linksBar?.hidden && !this.reducedMotion) {
+        const durSec = Math.max(8, this.linksSingleWidth / LINKS_TICKER_SPEED);
+        this.dom.newsLinks.style.setProperty('--ticker-dist', `${this.linksSingleWidth}px`);
+        this.dom.newsLinks.style.setProperty('--ticker-dur', `${durSec.toFixed(2)}s`);
+        this.dom.newsLinks.classList.add('is-scrolling');
       }
     });
   }
@@ -790,11 +819,13 @@ export class BroadcastTour {
     }
   }
 
-  _updateLinksTicker(dtSec) {
+  _updateLinksTicker() {
     if (this.reducedMotion || !this.dom.newsLinks || this.dom.linksBar?.hidden) return;
-    if (this._isTickerPaused(this.dom.linksBar || this.dom.linksViewport)) return;
-    this.linksOffsetPx = (this.linksOffsetPx + LINKS_TICKER_SPEED * dtSec) % Math.max(1, this.linksSingleWidth);
-    this.dom.newsLinks.style.transform = `translate3d(${-this.linksOffsetPx.toFixed(1)}px, 0, 0)`;
+    const paused = this._isTickerPaused(this.dom.linksBar || this.dom.linksViewport);
+    if (paused !== this._linksTickerPaused) {
+      this._linksTickerPaused = paused;
+      this.dom.newsLinks.style.animationPlayState = paused ? 'paused' : 'running';
+    }
   }
 
   _tick(now) {
@@ -805,7 +836,7 @@ export class BroadcastTour {
 
     if (!this.active || !this.stories.length || !this.cues.length) return;
 
-    this._updateLinksTicker(dtSec);
+    this._updateLinksTicker();
 
     if (this.phase === 'flight' && this.flightState) {
       this.phaseElapsedMs += dtMs;
@@ -852,7 +883,7 @@ export class BroadcastTour {
     }
 
     const overallProgress = Math.min(1, this.storyElapsedSec / Math.max(1, this.storyDurationSec));
-    this.dom.progressBar.style.width = `${(overallProgress * 100).toFixed(1)}%`;
+    this.dom.progressBar.style.transform = `scaleX(${overallProgress.toFixed(4)})`;
 
     let targetCueIdx = this.cues.length - 1;
     for (let i = 0; i < this.cues.length; i++) {

@@ -366,3 +366,30 @@ def test_tv_kiosk_modes_1_and_2_and_short_routes():
     # Short TV remote-friendly path aliases /tv1/ and /tv2/
     assert "../?tv=1" in (SITE_DIR / "tv1" / "index.html").read_text()
     assert "../?tv=2" in (SITE_DIR / "tv2" / "index.html").read_text()
+
+
+def test_aimsir_colour_palette_and_samsung_tv_smoothness_optimisations():
+    css = (SITE_DIR / "style.css").read_text()
+    globe_js = (SITE_DIR / "js" / "globe.js").read_text()
+    tour_js = (SITE_DIR / "js" / "tour.js").read_text()
+    main_js = (SITE_DIR / "js" / "main.js").read_text()
+    svg = (SITE_DIR / "favicon.svg").read_text()
+
+    # Aimsir logo palette replaces the old crimson red UI chrome
+    for token in ("#134579", "#1998a1", "#0c994b", "#f4d400"):
+        assert token in css, f"Missing Aimsir logo colour {token} in style.css"
+    assert "#c8102e" not in css and "--accent-red" not in css
+    assert "0xe11d48" not in globe_js and "0x1998a1" in globe_js
+    assert "#1998a1" in svg and "#c8102e" not in svg
+
+    # Samsung TV / low-power smoothness optimisations (active only in ?tv=1 / ?tv=2 or ?perf=low)
+    assert "export function resolveLowPowerMode" in main_js
+    assert "return Boolean(tvMode);" in main_js and "perf-tv" in main_js and "body.perf-tv" in css
+    assert "antialias: !this.lowPower" in globe_js
+    assert "this.lowPower ? 550 : 3000" in globe_js  # lighter wind streaks on TV only
+    assert "_adaptiveDowngraded" not in globe_js  # standard mode always keeps full wind streaks
+    assert "if (uMix > 0.001)" in globe_js  # skip idle second-layer shader lookup
+    assert "cachedW" in globe_js and "this.focusCallout.el.offsetWidth || 260" not in globe_js  # no per-frame reflow
+    assert "scaleX(" in tour_js and "@keyframes newsTickerScroll" in css  # compositor-thread progress & news bar
+    assert "_revealedWordCount" in tour_js  # avoid redundant per-frame word DOM churn
+

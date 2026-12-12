@@ -388,8 +388,22 @@ def attach_news(candidates: list[dict]) -> list[dict]:
     return candidates
 
 
-def choose_stories(candidates: list[dict], n: int | None = None) -> list[dict]:
-    """Pick the bulletin's stories: significant weather, on land where people live, in the news, and varied."""
+def choose_stories(
+    candidates: list[dict],
+    n: int | None = None,
+    story_history: dict | None = None,
+    now_utc: datetime | None = None,
+) -> list[dict]:
+    """Pick the bulletin's stories: significant weather, on land where people live, in the news, and varied.
+
+    When story_history is provided (or candidates already carry `_arc_fatigue`), quiet unchanging
+    anomalies that have already run in 2+ recent bulletins receive a gentle fatigue penalty so
+    fresher locations rotate in, while intensifying events keep full priority.
+    """
+    if story_history is not None:
+        from .story_history import attach_story_arcs
+
+        attach_story_arcs(candidates, story_history, now_utc=now_utc)
 
     def base_score(idx: int, c: dict) -> float:
         loc = c.get("location") or {}
@@ -397,6 +411,7 @@ def choose_stories(candidates: list[dict], n: int | None = None) -> list[dict]:
         # News weighs more: each story should be able to cite three articles.
         n_news = min(LEADS_PER_STORY, len(c.get("news_leads") or []))
         score = -0.4 * idx + 3.0 * n_news - (4.0 if n_news == 0 else 0.0)
+        score -= float(c.get("_arc_fatigue") or 0.0)
         if not loc.get("country"):
             score -= 12.0  # open ocean, nobody to tell
         offshore_km = float(loc.get("offshore_km") or 0)

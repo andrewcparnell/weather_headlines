@@ -1,6 +1,6 @@
-import { WeatherGlobe, sampleLayerColourAtValue } from './globe.js?v=76cfe0ec';
-import { LocationSearch } from './search.js?v=76cfe0ec';
-import { BroadcastTour } from './tour.js?v=76cfe0ec';
+import { WeatherGlobe, sampleLayerColourAtValue } from './globe.js?v=010925ba';
+import { LocationSearch } from './search.js?v=010925ba';
+import { BroadcastTour } from './tour.js?v=010925ba';
 
 const $ = id => document.getElementById(id);
 
@@ -32,6 +32,14 @@ export function resolveCycleDwellMs(locationObj = window.location) {
     return Math.round(dwellSec * 1000);
   }
   return AUTO_LAYER_CYCLE_MS;
+}
+
+export function resolveLowPowerMode(tvMode = ACTIVE_TV_MODE, locationObj = window.location) {
+  const params = new URLSearchParams(locationObj.search || '');
+  const perf = (params.get('perf') || '').trim().toLowerCase();
+  if (perf === 'high' || perf === 'full' || perf === '0') return false;
+  if (perf === 'low' || perf === 'tv' || perf === 'lite' || perf === '1') return true;
+  return Boolean(tvMode);
 }
 
 const ACTIVE_TV_MODE = resolveTvMode();
@@ -209,6 +217,7 @@ function showSpotReadout(globe, { name, sub, lat, lon }) {
 
 async function init() {
   const tvMode = ACTIVE_TV_MODE;
+  const lowPower = resolveLowPowerMode(tvMode);
   const cycleDwellMs = resolveCycleDwellMs();
   let tour = null;
   let tvMode2Started = false;
@@ -224,6 +233,9 @@ async function init() {
     }
   };
 
+  if (lowPower) {
+    document.body.classList.add('perf-tv');
+  }
   if (tvMode) {
     document.body.classList.add('tv-mode', `tv-mode-${tvMode}`);
     $('playLauncher').hidden = true;
@@ -251,6 +263,7 @@ async function init() {
   });
 
   const globe = new WeatherGlobe($('globeStage'), $('globeOverlay'), {
+    lowPower,
     onSpotClick: (lat, lon) => {
       const ns = lat >= 0 ? 'N' : 'S';
       const ew = lon >= 0 ? 'E' : 'W';

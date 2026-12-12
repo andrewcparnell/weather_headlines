@@ -102,17 +102,27 @@ export function computeViewportCameraParams(width, height) {
   return { aspect, fov, initialDist, altitudeScale };
 }
 
-function maxPixelRatioForViewport() {
+function maxPixelRatioForViewport(lowPower = false) {
+  if (lowPower) {
+    // Cap backing WebGL buffer around ~1440px wide so 4K/HiDPI smart TVs stay smooth
+    const capScale = 1440 / Math.max(1440, window.innerWidth || 1440);
+    return Math.min(1, capScale);
+  }
   return window.innerWidth < 768 ? 1.5 : 2;
 }
 
 export class WeatherGlobe {
-  constructor(stageEl, overlayEl, { onSpotClick, onPinClick, onUserInteract } = {}) {
+  constructor(stageEl, overlayEl, { onSpotClick, onPinClick, onUserInteract, lowPower = false } = {}) {
     this.stageEl = stageEl;
     this.overlayEl = overlayEl;
     this.onSpotClick = onSpotClick;
     this.onPinClick = onPinClick;
     this.onUserInteract = onUserInteract;
+    this.lowPower = Boolean(lowPower);
+    this._viewportW = window.innerWidth;
+    this._viewportH = window.innerHeight;
+    this._particleAccumDt = 0;
+    this._particleFrameToggle = 0;
 
     this.manifest = null;
     this.layerSpecs = new Map();
@@ -174,9 +184,13 @@ export class WeatherGlobe {
     this.camera = new THREE.PerspectiveCamera(vp.fov, vp.aspect, 0.05, 50);
     latLonToVec3(HOME_LAT, HOME_LON, vp.initialDist, this.camera.position);
 
-    this.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
-    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, maxPixelRatioForViewport()));
-    this.renderer.setSize(window.innerWidth, window.innerHeight);
+    this.renderer = new THREE.WebGLRenderer({
+      antialias: !this.lowPower,
+      alpha: true,
+      powerPreference: 'high-performance',
+    });
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, maxPixelRatioForViewport(this.lowPower)));
+    this.renderer.setSize(this._viewportW, this._viewportH);
     this.stageEl.appendChild(this.renderer.domElement);
 
     this.controls = new OrbitControls(this.camera, this.renderer.domElement);
@@ -188,7 +202,7 @@ export class WeatherGlobe {
     this.controls.minDistance = 1.24;
     this.controls.maxDistance = 7.2;
 
-    const starCount = 1200;
+    const starCount = this.lowPower ? 500 : 1200;
     const starPos = new Float32Array(starCount * 3);
     for (let i = 0; i < starCount; i++) {
       const u = Math.random() * 2 - 1;
@@ -285,11 +299,14 @@ export class WeatherGlobe {
 
           vec2 uvField = vec2(u + 0.5 / uGrid.x, (vTop * (uGrid.y - 1.0) + 0.5) / uGrid.y);
           float normA = 0.0;
-          float normB = 0.0;
-          vec4 colA = sampleLayer(uTexA, uLutA, uChannelA, uSqrtA, uvField, normA);
-          vec4 colB = sampleLayer(uTexB, uLutB, uChannelB, uSqrtB, uvField, normB);
-          vec4 weather = mix(colA, colB, uMix);
-          float intensity = mix(normA, normB, uMix);
+          vec4 weather = sampleLayer(uTexA, uLutA, uChannelA, uSqrtA, uvField, normA);
+          float intensity = normA;
+          if (uMix > 0.001) {
+            float normB = 0.0;
+            vec4 colB = sampleLayer(uTexB, uLutB, uChannelB, uSqrtB, uvField, normB);
+            weather = mix(weather, colB, uMix);
+            intensity = mix(normA, normB, uMix);
+          }
 
           if (uLayerMode == 3 && weather.a > 0.15) {
             float wave = 0.5 + 0.5 * sin(uTime * 4.4 - latDeg * 0.65 + lonDeg * 0.55);
@@ -319,7 +336,8 @@ export class WeatherGlobe {
       `,
     });
 
-    this.sphereMesh = new THREE.Mesh(new THREE.SphereGeometry(1, 128, 96), globeMat);
+    const sphereSegs = this.lowPower ? [64, 48] : [128, 96];
+    this.sphereMesh = new THREE.Mesh(new THREE.SphereGeometry(1, sphereSegs[0], sphereSegs[1]), globeMat);
     this.earthGroup.add(this.sphereMesh);
 
     const haloMat = new THREE.ShaderMaterial({
@@ -341,11 +359,12 @@ export class WeatherGlobe {
         varying vec3 vView;
         void main() {
           float intensity = pow(clamp(0.72 - dot(vNormal, vView), 0.0, 1.0), 2.8);
-          gl_FragColor = vec4(0.22, 0.56, 0.88, intensity * 0.46);
+          gl_FragColor = vec4(0.10, 0.60, 0.63, intensity * 0.44);
         }
       `,
     });
-    this.earthGroup.add(new THREE.Mesh(new THREE.SphereGeometry(1.042, 80, 56), haloMat));
+    const haloSegs = this.lowPower ? [48, 32] : [80, 56];
+    this.earthGroup.add(new THREE.Mesh(new THREE.SphereGeometry(1.042, haloSegs[0], haloSegs[1]), haloMat));
 
     this.isobarGroup = new THREE.Group();
     this.isobarGroup.visible = false;
@@ -353,8 +372,8 @@ export class WeatherGlobe {
   }
 
   _initParticles() {
-    this.globalParticleCount = 3000;
-    this.regionalParticleCount = 1800;
+    this.globalParticleCount = this.lowPower ? 550 : 3000;
+    this.regionalParticleCount = this.lowPower ? 250 : 1800;
     this.particleCount = this.globalParticleCount + this.regionalParticleCount;
 
     this.particles = new Float32Array(this.particleCount * 3);
@@ -388,24 +407,24 @@ export class WeatherGlobe {
     const ringGeoA = new THREE.RingGeometry(0.012, 0.017, 48);
     const ringGeoB = new THREE.RingGeometry(0.012, 0.016, 48);
     this.focusRingMatA = new THREE.MeshBasicMaterial({
-      color: 0xfde047,
+      color: 0xf4d400,
       side: THREE.DoubleSide,
       transparent: true,
-      opacity: 0.85,
+      opacity: 0.88,
       depthWrite: false,
     });
     this.focusRingMatB = new THREE.MeshBasicMaterial({
-      color: 0xffffff,
+      color: 0x1998a1,
       side: THREE.DoubleSide,
       transparent: true,
-      opacity: 0.65,
+      opacity: 0.72,
       depthWrite: false,
     });
     this.focusRingA = new THREE.Mesh(ringGeoA, this.focusRingMatA);
     this.focusRingB = new THREE.Mesh(ringGeoB, this.focusRingMatB);
     this.focusDot = new THREE.Mesh(
       new THREE.CircleGeometry(0.0085, 24),
-      new THREE.MeshBasicMaterial({ color: 0xe11d48, side: THREE.DoubleSide, depthWrite: false })
+      new THREE.MeshBasicMaterial({ color: 0x1998a1, side: THREE.DoubleSide, depthWrite: false })
     );
     this.focusRingGroup.add(this.focusRingA, this.focusRingB, this.focusDot);
     this.earthGroup.add(this.focusRingGroup);
@@ -427,6 +446,8 @@ export class WeatherGlobe {
       targetVec: new THREE.Vector3(0, 0, 1.006),
       currentVec: new THREE.Vector3(0, 0, 1.006),
       active: false,
+      cachedW: 260,
+      cachedH: 48,
     };
   }
 
@@ -512,6 +533,14 @@ export class WeatherGlobe {
     this.focusCallout.metricEl.textContent = cue.metric || '';
     this.focusCallout.metricEl.hidden = !cue.metric;
     this.focusRingGroup.visible = true;
+    // Measure callout dimensions once per cue change (never inside the 60fps loop)
+    requestAnimationFrame(() => {
+      if (!this.focusCallout?.active) return;
+      const w = this.focusCallout.el.offsetWidth;
+      const h = this.focusCallout.el.offsetHeight;
+      if (w > 20) this.focusCallout.cachedW = w;
+      if (h > 12) this.focusCallout.cachedH = h;
+    });
   }
 
   async loadBasemap(url = 'assets/basemap.webp') {
@@ -910,8 +939,8 @@ export class WeatherGlobe {
   }
 
   setTourCameraPose(focusLat, focusLon, distance, bearingDeg = 0, tiltDeg = 18) {
-    const vp = computeViewportCameraParams(window.innerWidth, window.innerHeight);
-    const isNarrowMobile = window.innerWidth <= 820;
+    const vp = computeViewportCameraParams(this._viewportW, this._viewportH);
+    const isNarrowMobile = this._viewportW <= 820;
     const effDist = 1.0 + Math.max(0.24, distance - 1.0) * vp.altitudeScale;
 
     const vFocus = latLonToVec3(focusLat, focusLon, 1.0);
@@ -952,12 +981,16 @@ export class WeatherGlobe {
 
   _bindEvents() {
     window.addEventListener('resize', () => {
-      const vp = computeViewportCameraParams(window.innerWidth, window.innerHeight);
+      this._viewportW = window.innerWidth;
+      this._viewportH = window.innerHeight;
+      const vp = computeViewportCameraParams(this._viewportW, this._viewportH);
       this.camera.fov = vp.fov;
       this.camera.aspect = vp.aspect;
       this.camera.updateProjectionMatrix();
-      this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, maxPixelRatioForViewport()));
-      this.renderer.setSize(window.innerWidth, window.innerHeight);
+      this.renderer.setPixelRatio(
+        Math.min(window.devicePixelRatio || 1, maxPixelRatioForViewport(this.lowPower))
+      );
+      this.renderer.setSize(this._viewportW, this._viewportH);
     });
 
     let pointerDownPos = null;
@@ -1008,6 +1041,18 @@ export class WeatherGlobe {
     if (this.reducedMotion) {
       this.particleLines.geometry.setDrawRange(0, 0);
       return;
+    }
+
+    // In TV mode (`?tv=1` / `?tv=2`), step the lighter wind streaks on alternating frames with
+    // accumulated dt so visual speed stays identical while cutting CPU & buffer-upload work in half.
+    if (this.lowPower) {
+      this._particleAccumDt += dt;
+      this._particleFrameToggle ^= 1;
+      if (this._particleFrameToggle === 1) {
+        return;
+      }
+      dt = Math.min(0.08, this._particleAccumDt);
+      this._particleAccumDt = 0;
     }
 
     const posAttr = this.particleLines.geometry.getAttribute('position');
@@ -1160,8 +1205,8 @@ export class WeatherGlobe {
   }
 
   _updateOverlayProjections() {
-    const w = window.innerWidth;
-    const h = window.innerHeight;
+    const w = this._viewportW;
+    const h = this._viewportH;
     const isMobile = w <= 820;
     const camDir = this._camDir.copy(this.camera.position).normalize();
     const proj = this._projVec;
@@ -1169,29 +1214,37 @@ export class WeatherGlobe {
     const showHl = this.currentLayer === 'pressure';
     for (const item of this.hlElements) {
       if (!showHl || item.vec.dot(camDir) < 0.28) {
-        item.el.hidden = true;
-        item.el.style.visibility = 'hidden';
+        if (!item.el.hidden) {
+          item.el.hidden = true;
+          item.el.style.visibility = 'hidden';
+        }
         continue;
       }
       proj.copy(item.vec).project(this.camera);
       const x = (proj.x * 0.5 + 0.5) * w;
       const y = (-proj.y * 0.5 + 0.5) * h;
-      item.el.hidden = false;
-      item.el.style.visibility = 'visible';
+      if (item.el.hidden) {
+        item.el.hidden = false;
+        item.el.style.visibility = 'visible';
+      }
       item.el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) translate(-50%, -50%)`;
     }
 
     for (const pin of this.storyPinElements) {
       if (this.tourControlled || pin.vec.dot(camDir) < 0.18) {
-        pin.el.hidden = true;
-        pin.el.style.visibility = 'hidden';
+        if (!pin.el.hidden) {
+          pin.el.hidden = true;
+          pin.el.style.visibility = 'hidden';
+        }
         continue;
       }
       proj.copy(pin.vec).project(this.camera);
       const x = (proj.x * 0.5 + 0.5) * w;
       const y = (-proj.y * 0.5 + 0.5) * h;
-      pin.el.hidden = false;
-      pin.el.style.visibility = 'visible';
+      if (pin.el.hidden) {
+        pin.el.hidden = false;
+        pin.el.style.visibility = 'visible';
+      }
       pin.el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) translate(-50%, -50%)`;
     }
 
@@ -1200,19 +1253,23 @@ export class WeatherGlobe {
       const fv = this.focusCallout.currentVec;
       const dot = (fv.x * camDir.x + fv.y * camDir.y + fv.z * camDir.z) / Math.max(1e-6, fv.length());
       if (dot < 0.2) {
-        this.focusCallout.el.hidden = true;
-        this.focusCallout.el.style.visibility = 'hidden';
+        if (!this.focusCallout.el.hidden) {
+          this.focusCallout.el.hidden = true;
+          this.focusCallout.el.style.visibility = 'hidden';
+        }
       } else {
         proj.copy(fv).project(this.camera);
         const x = (proj.x * 0.5 + 0.5) * w;
         const y = (-proj.y * 0.5 + 0.5) * h;
         const offsetTransform = isMobile ? 'translate(-50%, -132%)' : 'translate(16px, -50%)';
-        this.focusCallout.el.hidden = false;
-        this.focusCallout.el.style.visibility = 'visible';
+        if (this.focusCallout.el.hidden) {
+          this.focusCallout.el.hidden = false;
+          this.focusCallout.el.style.visibility = 'visible';
+        }
         this.focusCallout.el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) ${offsetTransform}`;
-        // Screen box of the callout (plus padding), so city labels never sit on top of it
-        const cw = this.focusCallout.el.offsetWidth || 260;
-        const ch = this.focusCallout.el.offsetHeight || 48;
+        // Use cached callout dimensions (measured once per cue) to avoid forced layout reflow every frame
+        const cw = this.focusCallout.cachedW || 260;
+        const ch = this.focusCallout.cachedH || 48;
         calloutBox = isMobile
           ? { x0: x - cw / 2 - 12, x1: x + cw / 2 + 12, y0: y - ch * 1.32 - 12, y1: y + 12 }
           : { x0: x - 12, x1: x + 16 + cw + 12, y0: y - ch / 2 - 10, y1: y + ch / 2 + 10 };
@@ -1238,27 +1295,34 @@ export class WeatherGlobe {
           !placed.some(p => Math.abs(p.x - x) < 110 && Math.abs(p.y - y) < 22);
       }
       if (!show) {
-        city.el.hidden = true;
-        city.el.style.visibility = 'hidden';
+        if (!city.el.hidden) {
+          city.el.hidden = true;
+          city.el.style.visibility = 'hidden';
+        }
         continue;
       }
       placed.push({ x, y });
-      city.el.hidden = false;
-      city.el.style.visibility = 'visible';
+      if (city.el.hidden) {
+        city.el.hidden = false;
+        city.el.style.visibility = 'visible';
+      }
       city.el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) translate(-4px, -50%)`;
     }
 
-
     if (this.searchMarker?.active && !this.tourControlled) {
       if (this.searchMarker.vec.dot(camDir) < 0.18) {
-        this.searchMarker.el.hidden = true;
-        this.searchMarker.el.style.visibility = 'hidden';
+        if (!this.searchMarker.el.hidden) {
+          this.searchMarker.el.hidden = true;
+          this.searchMarker.el.style.visibility = 'hidden';
+        }
       } else {
         proj.copy(this.searchMarker.vec).project(this.camera);
         const x = (proj.x * 0.5 + 0.5) * w;
         const y = (-proj.y * 0.5 + 0.5) * h;
-        this.searchMarker.el.hidden = false;
-        this.searchMarker.el.style.visibility = 'visible';
+        if (this.searchMarker.el.hidden) {
+          this.searchMarker.el.hidden = false;
+          this.searchMarker.el.style.visibility = 'visible';
+        }
         this.searchMarker.el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) translate(-7px, -50%)`;
       }
     }

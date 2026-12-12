@@ -98,7 +98,11 @@ CLIMATE SENTENCE
 - Vary the wording between stories. Wind-only storms usually don't need one unless the data shows something notable.
 
 THE STORIES
-- Write exactly one story for each entry in `stories_to_write`, in the same order (they have already been chosen). If a story continues one in `previous_headlines`, find a fresh angle.
+- Write exactly one story for each entry in `stories_to_write`, in the same order (they have already been chosen).
+- STORY ARCS & CONTINUITY: some entries carry a `story_arc` object (`days_running`, `bulletins_covered`, `trajectory`: intensifying / continuing / easing, `previous_headline`, `previous_summary`). Treat the bulletin like a real rolling news desk:
+  * New story (no `story_arc`): set the scene clearly and explain what is arriving and why it matters to people there.
+  * Intensifying (`trajectory: "intensifying"`): lead with what has escalated or shifted (for example entering its third day, pushing further inland, or strengthening).
+  * Continuing or easing (`trajectory: "continuing"` or `"easing"`): acknowledge how long the spell has lasted and move the story forward to the next chapter (cumulative impacts, saturated ground, travel disruption, or relief ahead) rather than repeating `previous_summary` or reusing the same opening angle.
 - Temperatures: compare like with like. Use `history.high_vs_typical_c` (forecast high minus the typical high) or `history.low_vs_typical_c` (forecast low minus the typical low) for any "warmer/colder than usual" claim. Do not compute differences yourself.
 
 OUTPUT: a single compact JSON object `{"stories": [...]}` and nothing else. Each story has ONLY these keys:
@@ -258,6 +262,8 @@ def slim_candidate(cand: dict) -> dict:
     ]
     if len(leads) < NEWS_PER_STORY:
         out["needs_more_news"] = NEWS_PER_STORY - len(leads)
+    if isinstance(cand.get("story_arc"), dict) and cand["story_arc"]:
+        out["story_arc"] = cand["story_arc"]
     return out
 
 

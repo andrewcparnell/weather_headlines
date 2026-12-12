@@ -22,6 +22,7 @@ from .pack_globe import package_globe_layers
 from .places import attach_location_context, attach_nearby_cities
 from .scanner import detect_global_candidates
 from .stamp_assets import stamp_frontend_assets
+from .story_history import attach_story_arcs, load_story_history, save_story_history, update_story_history
 from .tts import build_bulletin_audio
 from .validator import validate_and_clean_bulletin
 from .warnings_feed import fetch_global_warnings
@@ -69,12 +70,14 @@ def run_pipeline(
 ) -> int:
     out_dir.mkdir(parents=True, exist_ok=True)
     headlines_path = out_dir / "headlines.json"
+    history_path = out_dir / "story_history.json"
     previous_bulletin = None
     if headlines_path.exists():
         try:
             previous_bulletin = json.loads(headlines_path.read_text())
         except Exception:
             previous_bulletin = None
+    story_history = load_story_history(history_path, fallback_bulletin=previous_bulletin)
 
     # 1. Live global 0.25 deg ECMWF forecast
     weather = fetch_live_weather()
@@ -96,9 +99,10 @@ def run_pipeline(
         file=sys.stderr,
     )
 
-    # 4. Place names, free news leads, and the choice of stories (land, in the news, varied)
+    # 4. Place names, free news leads, rolling story arcs, and the choice of stories
     candidates = attach_location_context(candidates, weather, pressure_centres=manifest.get("pressure_centres"))
     candidates = attach_news(candidates)
+    candidates = attach_story_arcs(candidates, story_history, now_utc=weather.valid_time)
     stories = choose_stories(candidates, n=STORIES_PER_BULLETIN)
     print(
         "[build] Stories: " + "; ".join(f"{(c.get('location') or {}).get('headline_prefix')} ({c['kind']})" for c in stories),
@@ -172,6 +176,9 @@ def run_pipeline(
     tmp = headlines_path.with_suffix(".tmp.json")
     tmp.write_text(json.dumps(bulletin, indent=2, ensure_ascii=False))
     tmp.replace(headlines_path)
+    if has_key:
+        updated_history = update_story_history(story_history, bulletin, candidates=enriched)
+        save_story_history(history_path, updated_history)
     asset_ver = stamp_frontend_assets()
     print(
         f"[build] Published {len(bulletin['stories'])} weather headlines to {headlines_path} (asset version ?v={asset_ver}).",

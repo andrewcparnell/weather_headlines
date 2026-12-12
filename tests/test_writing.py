@@ -866,3 +866,96 @@ def test_google_news_lead_typos_repaired_trusted_and_shortfall_never_crashes_run
     assert "cite at least 3 news articles" in calls[1]["messages"][-1]["content"]
     assert len(bulletin["stories"][0]["news_links"]) == 2
 
+
+def test_story_history_rotates_stale_anomalies_keeps_intensifying_events_and_attaches_arcs(tmp_path):
+    """Rolling 7-day story memory: unchanging anomalies fatigue out after 2 runs so fresh
+    regions rotate in, while escalating events stay in the bulletin with a compact story_arc."""
+    from pipeline.news_agent import SYSTEM_PROMPT, slim_candidate
+    from pipeline.news_leads import choose_stories
+    from pipeline.story_history import (
+        attach_story_arcs,
+        load_story_history,
+        save_story_history,
+        update_story_history,
+    )
+
+    assert "STORY ARCS & CONTINUITY" in SYSTEM_PROMPT
+
+    day1 = datetime(2026, 12, 10, 6, tzinfo=timezone.utc)
+    day2 = datetime(2026, 12, 11, 6, tzinfo=timezone.utc)
+    day3 = datetime(2026, 12, 12, 0, tzinfo=timezone.utc)
+
+    def _mk(i, kind, lat, lon, country, val_key, val, urls):
+        c = _cand(i, kind, lat, lon)
+        c[val_key] = val
+        c["location"] = {"country": country, "headline_prefix": country, "offshore_km": 0}
+        c["news_leads"] = [{"source": "News", "title": f"{country} weather report {j}", "url": u} for j, u in enumerate(urls)]
+        return c
+
+    stale_urls = [f"https://example.org/news/2026/12/10/siberia-{i}" for i in range(3)]
+    storm_urls = [f"https://example.org/news/2026/12/10/vietnam-{i}" for i in range(3)]
+    fresh_urls = [f"https://example.org/news/2026/12/12/chile-{i}" for i in range(3)]
+
+    # Simulate two consecutive bulletins covering a stationary Siberia cold anomaly and Vietnam rain
+    b1 = {
+        "generated_utc": "2026-12-10T06:00:00Z",
+        "stories": [
+            {
+                "id": "siberia-cold",
+                "hazard": "cold",
+                "country": "Russia",
+                "region": "Siberia",
+                "headline": "Russia: bitter cold holds across central Siberia",
+                "centre": {"lat": 61.0, "lon": 95.0},
+                "cues": [{"spoken": "Russia: bitter cold keeps temperatures near minus 38 degrees across central Siberia."}],
+                "news_links": [{"url": u} for u in stale_urls],
+            },
+            {
+                "id": "vietnam-rain",
+                "hazard": "rain",
+                "country": "Vietnam",
+                "region": "Central Vietnam",
+                "headline": "Vietnam: heavy downpours swell rivers on central coast",
+                "centre": {"lat": 15.5, "lon": 108.5},
+                "cues": [{"spoken": "Vietnam: heavy rain brings flooding along the central coast around Quang Ngai."}],
+                "news_links": [{"url": u} for u in storm_urls],
+            },
+        ],
+    }
+    cands_day1 = [
+        _mk(1, "cold", 61.0, 95.0, "Russia", "t2m_min_24h_c", -38.0, stale_urls),
+        _mk(2, "rain", 15.5, 108.5, "Vietnam", "rain_24h_mm", 90.0, storm_urls),
+    ]
+    hist = update_story_history(None, b1, candidates=cands_day1, now_utc=day1)
+    hist = update_story_history(hist, dict(b1, generated_utc="2026-12-11T06:00:00Z"), candidates=cands_day1, now_utc=day2)
+    hist_path = tmp_path / "story_history.json"
+    save_story_history(hist_path, hist)
+    loaded = load_story_history(hist_path)
+    assert len(loaded["events"]) == 2 and loaded["events"][0]["consecutive_runs"] == 2
+
+    # On Day 3: Russia is unchanged with the same old articles (should fatigue out),
+    # Vietnam rainfall jumped from 90 mm to 165 mm (intensifying -> zero fatigue, stays #1),
+    # and Chile is a brand-new heat story (should rotate in ahead of unchanging Russia).
+    cands_day3 = [
+        _mk(1, "cold", 61.2, 95.3, "Russia", "t2m_min_24h_c", -37.5, stale_urls),
+        _mk(2, "rain", 15.4, 108.6, "Vietnam", "rain_24h_mm", 165.0, storm_urls),
+        _mk(3, "heat", -33.4, -70.6, "Chile", "t2m_max_24h_c", 38.0, fresh_urls),
+    ]
+    attach_story_arcs(cands_day3, loaded, now_utc=day3)
+    assert cands_day3[0]["_arc_fatigue"] >= 2.5 and cands_day3[0]["story_arc"]["trajectory"] == "continuing"
+    assert cands_day3[1]["_arc_fatigue"] == 0.0 and cands_day3[1]["story_arc"]["trajectory"] == "intensifying"
+    assert "story_arc" not in cands_day3[2] and cands_day3[2]["_arc_fatigue"] == 0.0
+
+    picked = choose_stories(cands_day3, n=2)
+    picked_countries = [c["location"]["country"] for c in picked]
+    assert picked_countries == ["Vietnam", "Chile"]
+
+    # Slim candidate forwards the compact story_arc only when matched (low token overhead)
+    vietnam_slim = slim_candidate(picked[0])
+    chile_slim = slim_candidate(picked[1])
+    assert vietnam_slim["story_arc"]["status"] == "day_2_intensifying"
+    assert vietnam_slim["story_arc"]["bulletins_covered"] == 2
+    assert "Quang Ngai" in vietnam_slim["story_arc"]["previous_summary"]
+    assert "story_arc" not in chile_slim
+
+
