@@ -148,25 +148,25 @@ def save_lossless_webp(img_arr: np.ndarray, path: Path) -> None:
     tmp.replace(path)
 
 
-def package_globe_layers(
-    weather: LiveWeatherFields,
+def _write_step_layer_webps(
+    t2m_c: np.ndarray,
     anom_025_c: np.ndarray,
-    climo_source: str,
-    out_dir: Path,
-) -> dict:
-    """Write all 5 global 0.5 deg WebP textures and manifest.json under out_dir."""
-    layers_dir = out_dir / "layers"
-    layers_dir.mkdir(parents=True, exist_ok=True)
-
-    t2m_05 = to_half_degree(weather.t2m_c)
+    u10: np.ndarray,
+    v10: np.ndarray,
+    rain_24h_mm: np.ndarray,
+    mslp_hpa: np.ndarray,
+    target_dir: Path,
+) -> tuple[list[dict], list[dict]]:
+    """Quantise and write all 5 0.5-deg lossless WebP textures for one forecast time step."""
+    target_dir.mkdir(parents=True, exist_ok=True)
+    t2m_05 = to_half_degree(t2m_c)
     anom_05 = to_half_degree(anom_025_c)
-    u10_05 = to_half_degree(weather.u10)
-    v10_05 = to_half_degree(weather.v10)
+    u10_05 = to_half_degree(u10)
+    v10_05 = to_half_degree(v10)
     wspd_05 = np.hypot(u10_05, v10_05).astype(np.float32)
-    rain_05 = to_half_degree(weather.rain_24h_mm)
-    mslp_05 = to_half_degree(weather.mslp_hpa)
+    rain_05 = to_half_degree(rain_24h_mm)
+    mslp_05 = to_half_degree(mslp_hpa)
 
-    # 1. Scalar 8-bit greyscale layers
     for layer_id, grid in (
         ("temperature", t2m_05),
         ("anomaly", anom_05),
@@ -175,24 +175,84 @@ def package_globe_layers(
     ):
         spec = LAYERS[layer_id]
         u8 = quantise_u8(grid, spec.lo, spec.hi, spec.scale)
-        save_lossless_webp(u8, layers_dir / f"{layer_id}.webp")
+        save_lossless_webp(u8, target_dir / f"{layer_id}.webp")
 
-    # 2. Wind RGB WebP: R = u10 [-45..45], G = v10 [-45..45], B = speed [0..45]
     wind_spec = LAYERS["wind"]
     u_u8 = quantise_u8(u10_05, -wind_spec.hi, wind_spec.hi, "linear")
     v_u8 = quantise_u8(v10_05, -wind_spec.hi, wind_spec.hi, "linear")
     s_u8 = quantise_u8(wspd_05, wind_spec.lo, wind_spec.hi, "linear")
     wind_rgb = np.stack([u_u8, v_u8, s_u8], axis=-1)
-    save_lossless_webp(wind_rgb, layers_dir / "wind.webp")
+    save_lossless_webp(wind_rgb, target_dir / "wind.webp")
+
+    return extract_pressure_features(mslp_05)
+
+
+def package_globe_layers(
+    weather: LiveWeatherFields,
+    anom_025_c: np.ndarray,
+    climo_source: str,
+    out_dir: Path,
+    outlook_steps: list[dict] | None = None,
+    climo_mean_c: np.ndarray | None = None,
+) -> dict:
+    """Write all 5 global 0.5 deg WebP textures (plus optional +24h/+48h/+72h steps) and manifest.json."""
+    layers_dir = out_dir / "layers"
+    layers_dir.mkdir(parents=True, exist_ok=True)
+    wind_spec = LAYERS["wind"]
+
+    centres, isobars = _write_step_layer_webps(
+        weather.t2m_c,
+        anom_025_c,
+        weather.u10,
+        weather.v10,
+        weather.rain_24h_mm,
+        weather.mslp_hpa,
+        layers_dir,
+    )
+
+    forecast_steps: list[dict] = [
+        {
+            "key": "now",
+            "label": "Now",
+            "offset_hours": 0,
+            "step_hours": weather.step_hours,
+            "valid_time_utc": weather.valid_time.strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "prefix": "data/layers",
+        }
+    ]
+    for st in outlook_steps or []:
+        key = str(st["key"])
+        st_dir = layers_dir / key
+        st_anom = (st["t2m_c"] - climo_mean_c).astype(np.float32) if climo_mean_c is not None else anom_025_c
+        st_centres, st_isobars = _write_step_layer_webps(
+            st["t2m_c"],
+            st_anom,
+            st["u10"],
+            st["v10"],
+            st["rain_24h_mm"],
+            st["mslp_hpa"],
+            st_dir,
+        )
+        pres_path = st_dir / "pressure.json"
+        tmp_p = pres_path.with_suffix(".tmp.json")
+        tmp_p.write_text(json.dumps({"pressure_centres": st_centres, "isobars": st_isobars}, separators=(",", ":")))
+        tmp_p.replace(pres_path)
+        forecast_steps.append(
+            {
+                "key": key,
+                "label": str(st["label"]),
+                "offset_hours": int(st["offset_hours"]),
+                "step_hours": int(st["step_hours"]),
+                "valid_time_utc": st["valid_time"].strftime("%Y-%m-%dT%H:%M:%SZ"),
+                "prefix": f"data/layers/{key}",
+            }
+        )
 
     # Ensure pre-rendered basemap.webp exists for instant client startup
     basemap_webp = SITE_DIR / "assets" / "basemap.webp"
     basemap_json = SITE_DIR / "assets" / "basemap.json"
     if not basemap_webp.exists() and basemap_json.exists():
         render_basemap_webp(basemap_json, basemap_webp)
-
-    # 3. Pressure centres & smooth global isobars
-    centres, isobars = extract_pressure_features(mslp_05)
 
     now_utc = datetime.now(timezone.utc)
     manifest = {
@@ -217,6 +277,7 @@ def package_globe_layers(
             "maps": "Outlines: Natural Earth (public domain). Places: GeoNames (CC BY 4.0).",
         },
         "layers": layer_metadata(),
+        "forecast_steps": forecast_steps,
         "pressure_centres": centres,
         "isobars": isobars,
     }

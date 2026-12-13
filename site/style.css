@@ -61,7 +61,11 @@ html, body {
 }
 
 /* Hide Explore chrome cleanly during Tour mode while keeping report schedule & legend visible */
-body.tour-active .search-box,
+body.tour-active .menu-btn,
+body.tour-active .menu-drawer,
+body.tour-active .menu-backdrop,
+body.tour-active .challenge-card,
+body.tour-active .forecast-steps-bar,
 body.tour-active .layer-buttons,
 body.tour-active .mobile-layers-toggle,
 body.tour-active .spot-card,
@@ -255,138 +259,82 @@ body.tour-active .layer-rail {
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.72);
 }
 
-/* --- Top-Left Search Bar & Schedule Pill --- */
+/* --- Top-Left Compact Menu Button & One-Line Schedule Pill --- */
 .top-left-bar {
   position: fixed;
-  top: 22px;
-  left: 22px;
+  top: 20px;
+  left: 20px;
   z-index: 50;
   display: flex;
   flex-direction: column;
-  gap: 9px;
-  width: min(360px, calc(100vw - 44px));
+  gap: 8px;
+  max-width: calc(100vw - 40px);
 }
 
-.search-box {
-  position: relative;
-  z-index: 10;
+.top-left-row {
   display: flex;
   align-items: center;
-  min-height: 46px;
-  background: var(--navy-panel);
-  border: 1.5px solid var(--border);
-  border-radius: 8px;
-  box-shadow: var(--shadow);
-}
-
-.search-box:focus-within {
-  border-color: #ffffff;
-}
-
-.search-icon {
-  width: 18px;
-  height: 18px;
-  margin-left: 14px;
-  color: var(--text-muted);
-  flex-shrink: 0;
-}
-
-#searchInput {
-  width: 100%;
-  min-height: 44px;
-  border: 0;
-  background: transparent;
-  color: var(--text);
-  font-size: 16px;
-  font-weight: 500;
-  padding: 10px 14px 10px 10px;
-  outline: none;
-}
-
-#searchInput::placeholder {
-  color: var(--text-muted);
-}
-
-.search-results {
-  position: absolute;
-  z-index: 20;
-  top: calc(100% + 6px);
-  left: 0;
-  right: 0;
-  background: #081a30;
-  border: 1.5px solid rgba(255, 255, 255, 0.38);
-  border-radius: 8px;
-  box-shadow: var(--shadow);
-  max-height: 320px;
-  overflow-y: auto;
-  padding: 6px;
-}
-
-.search-item {
-  width: 100%;
-  min-height: 44px;
-  border: 0;
-  background: transparent;
-  color: var(--text);
-  text-align: left;
-  padding: 10px 12px;
-  border-radius: 5px;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
   gap: 10px;
-  font-size: 14.5px;
-  font-weight: 600;
+  flex-wrap: nowrap;
 }
 
-.search-item:hover,
-.search-item.highlighted {
+.menu-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border-radius: 8px;
+  border: 1.5px solid var(--border);
+  background: var(--navy-panel);
+  color: #ffffff;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  flex-shrink: 0;
+  transition: background 0.14s ease, border-color 0.14s ease;
+}
+
+.menu-btn:hover,
+.menu-btn:focus-visible,
+.menu-btn[aria-expanded="true"] {
   background: var(--accent-primary);
-  color: #ffffff;
+  border-color: #ffffff;
+  outline: 2px solid var(--highlight-gold);
+  outline-offset: 2px;
 }
 
-.search-item-sub {
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--text-muted);
-}
-
-.search-item:hover .search-item-sub,
-.search-item.highlighted .search-item-sub {
-  color: #ffffff;
+.menu-badge-dot {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--highlight-gold);
+  box-shadow: 0 0 0 2px var(--navy-solid);
 }
 
 .live-pill {
   position: relative;
   z-index: 1;
   display: inline-flex;
-  flex-direction: column;
-  gap: 3px;
-  align-self: flex-start;
-  padding: 8px 13px;
-  border-radius: 6px;
-  background: var(--navy-panel);
-  border: 1px solid var(--border);
-  font-size: 13px;
-  font-weight: 600;
-  color: #f1f5f9;
-  line-height: 1.35;
-}
-
-.live-pill-row {
-  display: inline-flex;
   align-items: center;
   gap: 8px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  background: var(--navy-panel);
+  border: 1px solid var(--border);
+  font-size: 13.5px;
+  font-weight: 650;
+  color: #f1f5f9;
+  line-height: 1.3;
   white-space: nowrap;
-}
-
-.live-pill-sub {
-  padding-left: 16px;
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--text-muted);
-  white-space: nowrap;
+  box-shadow: var(--shadow);
 }
 
 .live-dot {
@@ -398,13 +346,525 @@ body.tour-active .layer-rail {
   flex-shrink: 0;
 }
 
+/* --- Slide-Over Hamburger Drawer --- */
+.menu-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(3, 10, 20, 0.62);
+}
+
+.menu-drawer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  z-index: 65;
+  width: min(410px, 92vw);
+  background: var(--navy-solid);
+  border-right: 1.5px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 12px 0 40px rgba(0, 0, 0, 0.78);
+  display: flex;
+  flex-direction: column;
+  user-select: text;
+}
+
+.drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 18px;
+  background: #0b223e;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.drawer-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 850;
+  color: #ffffff;
+}
+
+.drawer-subtitle {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: var(--highlight-gold);
+  font-weight: 650;
+}
+
+.drawer-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px 18px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.drawer-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.drawer-section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.drawer-heading {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.drawer-meta {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.drawer-note {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+.challenge-teaser {
+  background: #0b223e;
+  border: 1px solid rgba(244, 212, 0, 0.45);
+  border-left: 5px solid var(--highlight-gold);
+  border-radius: 8px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.challenge-teaser-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.challenge-pill {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: rgba(244, 212, 0, 0.18);
+  color: var(--highlight-gold);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+}
+
+.challenge-streak {
+  font-size: 13px;
+  font-weight: 700;
+  color: #6ee7a8;
+}
+
+.challenge-teaser-text {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: #f1f5f9;
+}
+
+.drawer-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 6px;
+  border: 1.5px solid rgba(255, 255, 255, 0.72);
+  background: var(--accent-primary);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 0.14s ease;
+}
+
+.drawer-action-btn:hover,
+.drawer-action-btn:focus-visible {
+  background: var(--accent-primary-bright);
+  outline: 2px solid var(--highlight-gold);
+  outline-offset: 2px;
+}
+
+.drawer-story-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.drawer-story-row {
+  display: flex;
+  align-items: stretch;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.drawer-story-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 10px 10px 11px;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  text-align: left;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.14s ease;
+}
+
+.drawer-story-main:hover,
+.drawer-story-main:focus-visible {
+  background: rgba(25, 152, 161, 0.22);
+  outline: none;
+}
+
+.drawer-story-num {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--accent-primary);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.drawer-story-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.drawer-story-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 750;
+  color: var(--highlight-gold);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.drawer-story-tag {
+  padding: 1px 6px;
+  border-radius: 3px;
+  background: var(--aimsir-navy);
+  color: #e2e8f0;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.drawer-story-headline {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: #ffffff;
+}
+
+.drawer-share-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 0;
+  border-left: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+
+.drawer-share-btn:hover,
+.drawer-share-btn:focus-visible {
+  background: var(--accent-primary);
+  color: #ffffff;
+}
+
+.drawer-feed-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.drawer-feed-card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 8px;
+  padding: 11px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.drawer-feed-info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.drawer-feed-info strong {
+  font-size: 14.5px;
+  color: #ffffff;
+}
+
+.drawer-feed-info span {
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+.drawer-feed-actions,
+.drawer-tv-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.drawer-mini-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  background: var(--navy-elevated);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 750;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.14s ease, border-color 0.14s ease;
+}
+
+.drawer-mini-btn-lg {
+  min-height: 44px;
+  padding: 0 14px;
+  font-size: 14px;
+}
+
+.drawer-mini-btn:hover,
+.drawer-mini-btn:focus-visible {
+  background: var(--accent-primary);
+  border-color: #ffffff;
+}
+
+/* --- Daily Weather & Climate Challenge Overlay Card --- */
+.challenge-card {
+  position: fixed;
+  top: 78px;
+  left: 20px;
+  z-index: 48;
+  width: min(410px, calc(100vw - 40px));
+  max-height: calc(100vh - 110px);
+  overflow-y: auto;
+  background: var(--navy-panel);
+  border: 1.5px solid rgba(244, 212, 0, 0.72);
+  border-left: 5px solid var(--aimsir-teal);
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+  padding: 16px;
+  user-select: text;
+}
+
+.challenge-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.challenge-card-kicker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.challenge-date {
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--text-muted);
+}
+
+.challenge-question {
+  margin: 0;
+  font-size: 16.5px;
+  font-weight: 800;
+  line-height: 1.35;
+  color: #ffffff;
+}
+
+.challenge-options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.challenge-option {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 13px;
+  border-radius: 7px;
+  border: 1.5px solid rgba(255, 255, 255, 0.24);
+  background: rgba(255, 255, 255, 0.05);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 14.5px;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  transition: background 0.14s ease, border-color 0.14s ease;
+}
+
+.challenge-option:hover:not(:disabled),
+.challenge-option:focus-visible:not(:disabled) {
+  background: rgba(25, 152, 161, 0.28);
+  border-color: #ffffff;
+}
+
+.challenge-option.is-correct {
+  background: var(--aimsir-green-deep);
+  border-color: #6ee7a8;
+}
+
+.challenge-option.is-wrong {
+  background: rgba(185, 28, 28, 0.42);
+  border-color: rgba(248, 113, 113, 0.78);
+}
+
+.challenge-option-sub {
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--highlight-gold);
+}
+
+.challenge-result {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.challenge-verdict {
+  font-size: 15px;
+  font-weight: 850;
+  color: var(--highlight-gold);
+}
+
+.challenge-explanation {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.48;
+  color: #f8fafc;
+}
+
+.challenge-climate-note {
+  margin: 0;
+  padding: 9px 11px;
+  border-radius: 6px;
+  background: rgba(19, 69, 121, 0.52);
+  border-left: 3px solid var(--highlight-gold);
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: #f1f5f9;
+}
+
+.challenge-result-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+/* --- Slim Forecast Lead-Time Selector (Explore Mode Only) --- */
+.forecast-steps-bar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  background: var(--navy-panel);
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  padding: 4px;
+  box-shadow: var(--shadow);
+}
+
+.forecast-step-btn {
+  min-height: 34px;
+  padding: 4px 6px;
+  border-radius: 5px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 750;
+  cursor: pointer;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+
+.forecast-step-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+
+.forecast-step-btn.active {
+  background: var(--accent-primary);
+  border-color: rgba(255, 255, 255, 0.7);
+  color: #ffffff;
+}
+
 /* --- Spot Weather Readout Card --- */
 .spot-card {
   position: fixed;
-  top: 142px;
-  left: 22px;
+  top: 78px;
+  left: 20px;
   z-index: 18;
-  width: min(350px, calc(100vw - 44px));
+  width: min(350px, calc(100vw - 40px));
   background: var(--navy-panel);
   border: 1.5px solid var(--border);
   border-left: 5px solid var(--aimsir-teal);
@@ -1040,11 +1500,17 @@ body.tour-active .layer-rail {
     right: 12px;
   }
 
-  .spot-card {
-    top: 126px;
+  .spot-card,
+  .challenge-card {
+    top: 72px;
     left: 12px;
     right: 12px;
     width: auto;
+  }
+
+  .live-pill {
+    font-size: 13px;
+    padding: 6px 10px;
   }
 
   .layer-rail {
@@ -1204,7 +1670,11 @@ body.perf-tv .chyron-plate {
   box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.5);
 }
 
-body.tv-mode .search-box,
+body.tv-mode .menu-btn,
+body.tv-mode .menu-drawer,
+body.tv-mode .menu-backdrop,
+body.tv-mode .challenge-card,
+body.tv-mode .forecast-steps-bar,
 body.tv-mode .play-launcher,
 body.tv-mode .chyron-actions,
 body.tv-mode .mobile-layers-toggle,

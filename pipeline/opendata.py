@@ -61,6 +61,7 @@ class LiveWeatherFields:
     ifs_sdor_m: np.ndarray | None = None  # IFS sub-gridscale orography std in metres
     rain_window_start_utc: datetime | None = None
     rain_window_end_utc: datetime | None = None
+    stream: str = "oper"
 
 
 def floor6(dt: datetime) -> datetime:
@@ -330,7 +331,82 @@ def fetch_live_weather(now: datetime | None = None) -> LiveWeatherFields:
         ifs_sdor_m=ifs_sdor_m,
         rain_window_start_utc=rain_start_utc,
         rain_window_end_utc=rain_end_utc,
+        stream=stream,
     )
+
+
+def fetch_forecast_outlook_steps(
+    weather: LiveWeatherFields,
+    offsets_h: tuple[int, ...] = (24, 48, 72),
+) -> list[dict]:
+    """Fetch compact 0.25 deg global fields for future lead times (+24h, +48h, +72h) from the same ECMWF run.
+
+    Best-effort: any step unavailable on the current stream (for example > 90h on scda) or failing
+    transiently is skipped so the main bulletin build is never blocked.
+    """
+    max_step = 90 if weather.stream == "scda" else 240
+    valid_offsets = [off for off in offsets_h if weather.step_hours + off <= max_step]
+    if not valid_offsets:
+        return []
+
+    requests_to_fetch: list[tuple[str, int, str]] = []
+    tp_steps_needed: set[int] = set()
+    for off in valid_offsets:
+        st = weather.step_hours + off
+        requests_to_fetch.extend(
+            [
+                (f"t2m_{off}", st, "2t"),
+                (f"u10_{off}", st, "10u"),
+                (f"v10_{off}", st, "10v"),
+                (f"msl_{off}", st, "msl"),
+            ]
+        )
+        tp_steps_needed.add(st)
+        if st - 24 > 0:
+            tp_steps_needed.add(st - 24)
+
+    for tp_st in sorted(tp_steps_needed):
+        requests_to_fetch.append((f"tp_{tp_st}", tp_st, "tp"))
+
+    def _worker(item: tuple[str, int, str]) -> tuple[str, np.ndarray | None]:
+        key, st, param = item
+        try:
+            p = fetch_grib_message(weather.run_time, weather.stream, st, param)
+            return key, decode_grib_025(p)
+        except Exception as exc:
+            print(f"[opendata] Outlook field {param} step +{st}h skipped: {exc}", file=sys.stderr)
+            return key, None
+
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        results = dict(pool.map(_worker, requests_to_fetch))
+
+    steps_out: list[dict] = []
+    for off in valid_offsets:
+        st = weather.step_hours + off
+        t2m_k = results.get(f"t2m_{off}")
+        u10 = results.get(f"u10_{off}")
+        v10 = results.get(f"v10_{off}")
+        msl = results.get(f"msl_{off}")
+        tp_end = results.get(f"tp_{st}")
+        if t2m_k is None or u10 is None or v10 is None or msl is None or tp_end is None:
+            continue
+        tp_prev = results.get(f"tp_{st - 24}") if st - 24 > 0 else None
+        tp_diff_m = tp_end if tp_prev is None else (tp_end - tp_prev)
+        steps_out.append(
+            {
+                "key": f"f{off}",
+                "label": f"+{off}h",
+                "offset_hours": off,
+                "step_hours": st,
+                "valid_time": weather.run_time + st * HOUR,
+                "t2m_c": (t2m_k - 273.15).astype(np.float32),
+                "u10": u10.astype(np.float32),
+                "v10": v10.astype(np.float32),
+                "rain_24h_mm": np.maximum(0.0, tp_diff_m * 1000.0).astype(np.float32),
+                "mslp_hpa": (msl / 100.0).astype(np.float32),
+            }
+        )
+    return steps_out
 
 
 def to_half_degree(field_025: np.ndarray) -> np.ndarray:

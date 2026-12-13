@@ -4,12 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Weather Headlines · Aimsir Live Global Weather</title>
-  <meta name="description" content="Explore live global ECMWF weather forecasts on an interactive 3D Earth and watch a 6-hourly broadcast tour of the world's top 5 weather stories.">
+  <meta name="description" content="Global weather headlines, extremes, and climate context from Aimsir: live ECMWF 3D Earth forecasts updated every six hours.">
   <link rel="canonical" href="https://headlines.aimsir.org/">
+  <link rel="alternate" type="application/rss+xml" title="Aimsir Weather Headlines RSS" href="/feed.xml">
+  <link rel="alternate" type="application/rss+xml" title="Aimsir Daily Weather Podcast" href="/podcast/feed.xml">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Aimsir · Weather Headlines">
-  <meta property="og:title" content="Weather Headlines · Live Global Weather">
-  <meta property="og:description" content="Interactive 3D live global weather explorer and 6-hourly broadcast tour of the world's top 5 weather events.">
+  <meta property="og:title" content="Weather Headlines · Extremes &amp; Climate Context">
+  <meta property="og:description" content="Global weather headlines, extremes, and climate context on an interactive 3D Earth, updated every six hours.">
   <meta property="og:url" content="https://headlines.aimsir.org/">
   <meta property="og:image" content="https://headlines.aimsir.org/icon-512.png">
   <meta name="theme-color" content="#061426">
@@ -17,12 +19,12 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Headlines">
-  <link rel="icon" href="/favicon.ico?v=845a8c5b" sizes="48x48 32x32 16x16">
-  <link rel="icon" href="/favicon.svg?v=845a8c5b" type="image/svg+xml">
-  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=845a8c5b">
-  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=845a8c5b">
+  <link rel="icon" href="/favicon.ico?v=8c03ce6f" sizes="48x48 32x32 16x16">
+  <link rel="icon" href="/favicon.svg?v=8c03ce6f" type="image/svg+xml">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=8c03ce6f">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=8c03ce6f">
   <link rel="manifest" href="/site.webmanifest">
-  <link rel="stylesheet" href="style.css?v=845a8c5b">
+  <link rel="stylesheet" href="style.css?v=8c03ce6f">
   <script type="importmap">
     {
       "imports": {
@@ -33,9 +35,9 @@
   <link rel="modulepreload" href="./vendor/three.module.js">
   <link rel="modulepreload" href="./vendor/three.core.min.js">
   <link rel="modulepreload" href="./vendor/OrbitControls.js">
-  <link rel="modulepreload" href="./js/globe.js?v=845a8c5b">
-  <link rel="modulepreload" href="./js/tour.js?v=845a8c5b">
-  <link rel="modulepreload" href="./js/search.js?v=845a8c5b">
+  <link rel="modulepreload" href="./js/globe.js?v=8c03ce6f">
+  <link rel="modulepreload" href="./js/tour.js?v=8c03ce6f">
+  <link rel="modulepreload" href="./js/challenge.js?v=8c03ce6f">
   <!-- Anonymous, cookie-free visit and event counts (GoatCounter). Blocked by some ad blockers; the site works either way. -->
   <script data-goatcounter="https://andrewparnell.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -44,40 +46,140 @@
   <div id="globeStage" class="globe-stage" aria-label="Interactive 3D weather globe"></div>
   <div id="globeOverlay" class="globe-overlay"></div>
 
-  <!-- Top-left: Country & City Search + Report Schedule -->
+  <!-- Top-left: Single Hamburger Menu Button + Compact One-Line Report Pill -->
   <header class="top-left-bar" id="exploreHeader">
-    <div class="search-box" role="search">
-      <svg class="search-icon" viewBox="0 0 20 20" aria-hidden="true">
-        <circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/>
-        <path d="M12.8 12.8L17.2 17.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-      </svg>
-      <input
-        id="searchInput"
-        type="search"
-        placeholder="Search country or city..."
-        autocomplete="off"
-        spellcheck="false"
-        aria-label="Search country or city"
-        aria-controls="searchResults"
+    <div class="top-left-row">
+      <button
+        id="menuBtn"
+        class="menu-btn"
+        type="button"
+        aria-label="Open headlines, climate challenge, and feeds"
+        aria-controls="menuDrawer"
         aria-expanded="false"
       >
-      <div id="searchResults" class="search-results" role="listbox" hidden></div>
-    </div>
-    <div class="live-pill" id="liveBadge">
-      <div class="live-pill-row">
+        <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true">
+          <path d="M3 5.5h14M3 10h14M3 14.5h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <span id="menuBadgeDot" class="menu-badge-dot" aria-hidden="true" hidden></span>
+      </button>
+
+      <div class="live-pill" id="liveBadge">
         <span class="live-dot" aria-hidden="true"></span>
-        <span id="liveTimestamp">Report created: Loading...</span>
+        <span id="liveTimestamp">Loading latest report...</span>
       </div>
-      <div class="live-pill-sub" id="nextReportTimestamp">Next report: --</div>
     </div>
   </header>
 
-  <!-- Local Weather Readout Card (Explore mode) -->
+  <!-- Slide-Over Drawer: Today's Headlines, Daily Climate Challenge, Podcast & RSS, TV Display -->
+  <div id="menuBackdrop" class="menu-backdrop" hidden></div>
+  <aside id="menuDrawer" class="menu-drawer" hidden aria-label="Weather Headlines menu">
+    <div class="drawer-header">
+      <div>
+        <h2 class="drawer-title">Weather Headlines</h2>
+        <p class="drawer-subtitle">Global extremes &amp; climate context</p>
+      </div>
+      <button id="menuClose" class="icon-close" type="button" aria-label="Close menu">
+        <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+          <path d="M5 5l10 10M15 5L5 15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="drawer-body">
+      <section class="drawer-section">
+        <div class="challenge-teaser" id="challengeTeaser">
+          <div class="challenge-teaser-head">
+            <span class="challenge-pill">DAILY CHALLENGE</span>
+            <span id="drawerStreak" class="challenge-streak" hidden></span>
+          </div>
+          <p id="challengeTeaserText" class="challenge-teaser-text">Test your eye on today's global weather extremes and climate context in 30 seconds.</p>
+          <button id="openChallengeBtn" class="drawer-action-btn" type="button">Play Today's Challenge</button>
+        </div>
+      </section>
+
+      <section class="drawer-section">
+        <div class="drawer-section-head">
+          <h3 class="drawer-heading">Today's Headlines</h3>
+          <span id="drawerEditionMeta" class="drawer-meta"></span>
+        </div>
+        <div id="drawerStoryList" class="drawer-story-list"></div>
+      </section>
+
+      <section class="drawer-section">
+        <h3 class="drawer-heading">Listen &amp; Follow</h3>
+        <div class="drawer-feed-cards">
+          <div class="drawer-feed-card">
+            <div class="drawer-feed-info">
+              <strong>Daily 3-Min Podcast</strong>
+              <span>Morning audio briefing of global extremes and climate context.</span>
+            </div>
+            <div class="drawer-feed-actions">
+              <a id="podcastListenLink" class="drawer-mini-btn" href="podcast/latest.mp3" target="_blank" rel="noopener">Listen</a>
+              <button class="drawer-mini-btn" type="button" data-copy-url="https://headlines.aimsir.org/podcast/feed.xml">Copy RSS</button>
+            </div>
+          </div>
+
+          <div class="drawer-feed-card">
+            <div class="drawer-feed-info">
+              <strong>Headlines RSS Feed</strong>
+              <span>Six-hourly bulletins with direct story links for readers and Slack.</span>
+            </div>
+            <div class="drawer-feed-actions">
+              <a class="drawer-mini-btn" href="feed.xml" target="_blank" rel="noopener">Open</a>
+              <button class="drawer-mini-btn" type="button" data-copy-url="https://headlines.aimsir.org/feed.xml">Copy RSS</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="drawer-section">
+        <h3 class="drawer-heading">TV &amp; Classroom Display</h3>
+        <p class="drawer-note">Run continuously on an office TV or classroom screen with lighter graphics.</p>
+        <div class="drawer-tv-links">
+          <button class="drawer-mini-btn" type="button" data-copy-url="https://headlines.aimsir.org/tv1">Copy Mode 1 (Globe + Stories)</button>
+          <button class="drawer-mini-btn" type="button" data-copy-url="https://headlines.aimsir.org/tv2">Copy Mode 2 (Stories Loop)</button>
+          <a class="drawer-mini-btn" href="tv/" target="_blank" rel="noopener">TV Guide</a>
+        </div>
+      </section>
+    </div>
+  </aside>
+
+  <!-- Daily Weather & Climate Challenge Card (Opened from Menu Drawer) -->
+  <aside id="challengeCard" class="challenge-card" hidden aria-live="polite">
+    <div class="challenge-card-head">
+      <div>
+        <div class="challenge-card-kicker">
+          <span class="challenge-pill">DAILY CHALLENGE</span>
+          <span id="challengeDateLabel" class="challenge-date"></span>
+        </div>
+        <h2 id="challengeQuestion" class="challenge-question"></h2>
+      </div>
+      <button id="challengeClose" class="icon-close" type="button" aria-label="Close daily challenge">
+        <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+          <path d="M5 5l10 10M15 5L5 15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <div id="challengeOptions" class="challenge-options"></div>
+
+    <div id="challengeResult" class="challenge-result" hidden>
+      <div id="challengeVerdict" class="challenge-verdict"></div>
+      <p id="challengeExplanation" class="challenge-explanation"></p>
+      <p id="challengeClimateNote" class="challenge-climate-note" hidden></p>
+      <div class="challenge-result-actions">
+        <button id="challengeShareBtn" class="drawer-action-btn" type="button">Share Result</button>
+        <button id="challengeWatchBtn" class="drawer-mini-btn drawer-mini-btn-lg" type="button">Watch This Story</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Local Weather Readout Card (Tap anywhere on globe in Explore mode) -->
   <aside id="spotCard" class="spot-card" hidden aria-live="polite">
     <div class="spot-header">
       <div>
         <div id="spotSub" class="spot-sub">Selected Location</div>
-        <h2 id="spotTitle" class="spot-title">Dublin</h2>
+        <h2 id="spotTitle" class="spot-title">Forecast Point</h2>
       </div>
       <button id="spotClose" class="icon-close" type="button" aria-label="Close location weather">
         <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
@@ -109,7 +211,7 @@
     </div>
   </aside>
 
-  <!-- Right side: Weather Layer Selector + Always-Visible Compact Legend -->
+  <!-- Right side: Weather Layer Selector + Slim Forecast Time Steps + Compact Legend -->
   <nav class="layer-rail" id="layerRail" aria-label="Weather layers">
     <button
       id="mobileLayersToggle"
@@ -147,6 +249,8 @@
       </button>
     </div>
 
+    <div id="forecastStepsBar" class="forecast-steps-bar" role="radiogroup" aria-label="Forecast lead time" hidden></div>
+
     <div class="legend-card" id="legendCard">
       <div id="legendTitle" class="legend-title">2 m Temperature</div>
       <div id="legendGradient" class="legend-gradient"></div>
@@ -176,13 +280,13 @@
     <div id="voiceScriptText" class="voice-script-text"></div>
   </aside>
 
-  <!-- Broadcast Lower-Third Chyron: Controls + Headline + Dual-Speed STORY & IN THE NEWS Scrolling Tickers -->
+  <!-- Broadcast Lower-Third Chyron: Controls + Headline + Scrolling IN THE NEWS Ticker -->
   <section id="tourHud" class="broadcast-chyron" hidden aria-label="World Weather Headlines">
     <div class="chyron-plate">
       <div class="chyron-strap">
         <span class="strap-live">
           <span class="strap-dot" aria-hidden="true"></span>
-          <span id="tourCounter">1 / 5</span>
+          <span id="tourCounter">1 / 7</span>
         </span>
         <span id="tourKicker" class="strap-location">WORLD WEATHER</span>
 
@@ -219,6 +323,16 @@
             <span id="tourMuteLabel">Sound Off</span>
           </button>
 
+          <button id="tourShareBtn" class="chyron-btn chyron-btn-share" type="button" aria-label="Copy link to this story">
+            <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
+              <circle cx="14.5" cy="4.5" r="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+              <circle cx="5.5" cy="10" r="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+              <circle cx="14.5" cy="15.5" r="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+              <path d="M7.5 8.8l5-3.1M7.5 11.2l5 3.1" fill="none" stroke="currentColor" stroke-width="1.8"/>
+            </svg>
+            <span id="tourShareLabel">Share</span>
+          </button>
+
           <button id="tourExit" class="chyron-btn chyron-btn-util" type="button" aria-label="Close headlines">
             <svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true">
               <path d="M5 5l10 10M15 5L5 15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
@@ -252,6 +366,6 @@
     <span>Data: © ECMWF CC BY 4.0 · ERA5 (Copernicus C3S) · Guidance only · Anonymous visit counts, no cookies (GoatCounter)</span>
   </footer>
 
-  <script type="module" src="js/main.js?v=845a8c5b"></script>
+  <script type="module" src="js/main.js?v=8c03ce6f"></script>
 </body>
 </html>

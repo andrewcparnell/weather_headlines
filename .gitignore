@@ -7,5 +7,7 @@ __pycache__/
 .DS_Store
 pipeline_cache/
 
-# Generated 6-hourly weather layers & audio (deployed directly via Pages artifact)
+# Generated 6-hourly weather layers, audio, RSS & podcast feeds (deployed directly via Pages artifact)
 site/data/
+site/feed.xml
+site/podcast/

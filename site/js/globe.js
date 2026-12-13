@@ -129,6 +129,8 @@ export class WeatherGlobe {
     this.layerLuts = new Map();
     this.layerTextures = new Map();
     this.layerBuffers = new Map();
+    this.stepCache = new Map();
+    this.activeForecastStep = 'now';
     this.baseMapTexture = null;
 
     const mq = window.matchMedia?.('(prefers-reduced-motion: reduce)');
@@ -583,6 +585,17 @@ export class WeatherGlobe {
       prevLut?.dispose();
     }
 
+    // Dispose cached step textures from any previous manifest refresh
+    for (const cached of this.stepCache.values()) {
+      for (const tex of cached.textures.values()) {
+        tex?.dispose();
+      }
+    }
+    this.stepCache.clear();
+    this.layerTextures = new Map();
+    this.layerBuffers = new Map();
+    this.activeForecastStep = 'now';
+
     const cacheBust = encodeURIComponent(manifest.generated_utc || 'latest');
     const results = await Promise.allSettled(
       manifest.layers.map(spec => this._loadLayerImage(spec.id, `data/layers/${spec.id}.webp?v=${cacheBust}`))
@@ -591,6 +604,13 @@ export class WeatherGlobe {
       if (res.status === 'rejected') {
         console.warn(`Layer ${manifest.layers[idx]?.id} failed to load:`, res.reason);
       }
+    });
+
+    this.stepCache.set('now', {
+      textures: this.layerTextures,
+      buffers: this.layerBuffers,
+      isobars: manifest.isobars || [],
+      centres: manifest.pressure_centres || [],
     });
 
     this._buildIsobarsAndCentres(manifest.isobars || [], manifest.pressure_centres || []);
@@ -604,7 +624,53 @@ export class WeatherGlobe {
     return manifest;
   }
 
-  async _loadLayerImage(layerId, url) {
+  async setForecastStep(stepKey = 'now') {
+    if (!this.manifest) return false;
+    if (stepKey === this.activeForecastStep && this.stepCache.has(stepKey)) return true;
+
+    let bundle = this.stepCache.get(stepKey);
+    if (!bundle) {
+      const stepSpec = (this.manifest.forecast_steps || []).find(s => s.key === stepKey);
+      if (!stepSpec) return false;
+      const cacheBust = encodeURIComponent(this.manifest.generated_utc || 'latest');
+      const prefix = stepSpec.prefix || `data/layers/${stepKey}`;
+      const textures = new Map();
+      const buffers = new Map();
+
+      await Promise.allSettled(
+        this.manifest.layers.map(async spec => {
+          const decoded = await this._decodeLayerImage(`${prefix}/${spec.id}.webp?v=${cacheBust}`);
+          textures.set(spec.id, decoded.tex);
+          buffers.set(spec.id, decoded.buf);
+        })
+      );
+      if (!textures.size) return false;
+
+      let isobars = this.manifest.isobars || [];
+      let centres = this.manifest.pressure_centres || [];
+      try {
+        const pr = await fetch(`${prefix}/pressure.json?v=${cacheBust}`, { cache: 'no-cache' });
+        if (pr.ok) {
+          const pData = await pr.json();
+          if (Array.isArray(pData.isobars)) isobars = pData.isobars;
+          if (Array.isArray(pData.pressure_centres)) centres = pData.pressure_centres;
+        }
+      } catch {
+        // Fallback to current isobars if optional step pressure.json is absent
+      }
+      bundle = { textures, buffers, isobars, centres };
+      this.stepCache.set(stepKey, bundle);
+    }
+
+    this.activeForecastStep = stepKey;
+    this.layerTextures = bundle.textures;
+    this.layerBuffers = bundle.buffers;
+    this._buildIsobarsAndCentres(bundle.isobars, bundle.centres);
+    this.setLayer(this.currentLayer, false);
+    return true;
+  }
+
+  async _decodeLayerImage(url) {
     const img = new Image();
     img.crossOrigin = 'anonymous';
     img.decoding = 'async';
@@ -619,7 +685,7 @@ export class WeatherGlobe {
     const ctx = c.getContext('2d', { willReadFrequently: true });
     ctx.drawImage(img, 0, 0);
     const rgba = ctx.getImageData(0, 0, nx, ny).data;
-    this.layerBuffers.set(layerId, { rgba, nx, ny });
+    const buf = { rgba, nx, ny };
 
     const tex = new THREE.DataTexture(new Uint8Array(rgba.buffer), nx, ny, THREE.RGBAFormat, THREE.UnsignedByteType);
     tex.flipY = false;
@@ -628,7 +694,12 @@ export class WeatherGlobe {
     tex.minFilter = THREE.LinearFilter;
     tex.magFilter = THREE.LinearFilter;
     tex.needsUpdate = true;
+    return { tex, buf };
+  }
 
+  async _loadLayerImage(layerId, url) {
+    const { tex, buf } = await this._decodeLayerImage(url);
+    this.layerBuffers.set(layerId, buf);
     const prevTex = this.layerTextures.get(layerId);
     this.layerTextures.set(layerId, tex);
     prevTex?.dispose();

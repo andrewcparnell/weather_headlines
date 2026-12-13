@@ -959,3 +959,84 @@ def test_story_history_rotates_stale_anomalies_keeps_intensifying_events_and_att
     assert "story_arc" not in chile_slim
 
 
+def test_feeds_podcast_and_multi_step_forecast_packaging(tmp_path):
+    """Verify RSS feed, 3-minute stitched podcast archive, and multi-day forecast outlook WebP packing."""
+    import xml.etree.ElementTree as ET
+
+    from pipeline.feeds import build_daily_podcast, build_headlines_rss
+    from pipeline.pack_globe import package_globe_layers
+
+    site = tmp_path / "site"
+    audio_dir = site / "data" / "audio"
+    audio_dir.mkdir(parents=True)
+    # Create two synthetic MP3 payloads (> 2 KB each, with ID3 header on first)
+    mp3_1 = b"ID3\x03\x00\x00\x00\x00\x00\x00" + (b"\xff\xf3\x64\xc4" + b"\x00" * 140) * 30
+    mp3_2 = (b"\xff\xf3\x64\xc4" + b"\x00" * 140) * 35
+    (audio_dir / "story-1.mp3").write_bytes(mp3_1)
+    (audio_dir / "story-2.mp3").write_bytes(mp3_2)
+
+    bulletin = {
+        "generated_utc": "2026-12-13T07:30:00Z",
+        "stories": [
+            {
+                "id": "vietnam-floods",
+                "headline": "Vietnam: heavy rain brings flooding along central coast",
+                "voice_script": "Vietnam: heavy rain is forecast with climate warming adding moisture.",
+                "stats": {"headline_metric": "220 mm", "era5_rank": "Top 3 since 1940"},
+                "audio_url": "data/audio/story-1.mp3",
+                "duration_sec": 42.0,
+            },
+            {
+                "id": "chile-heat",
+                "headline": "Chile: unusually high afternoon temperatures build inland",
+                "voice_script": "Chile: unusually warm air persists across central valleys.",
+                "stats": {"headline_metric": "38 °C", "era5_rank": ""},
+                "audio_url": "data/audio/story-2.mp3",
+                "duration_sec": 38.0,
+            },
+        ],
+    }
+
+    rss_path = build_headlines_rss(bulletin, site_dir=site)
+    rss_root = ET.fromstring(rss_path.read_text())
+    items = rss_root.findall("./channel/item")
+    assert len(items) == 2
+    assert "https://headlines.aimsir.org/?story=vietnam-floods" == items[0].findtext("link")
+    assert "Top 3 since 1940" in (items[0].findtext("description") or "")
+
+    pod_feed = build_daily_podcast(bulletin, site_dir=site, synthesise_intro=False, max_episodes=7)
+    assert pod_feed is not None and pod_feed.exists()
+    assert (site / "podcast" / "latest.mp3").exists()
+    assert (site / "podcast" / "episode-2026-12-13.mp3").exists()
+    pod_root = ET.fromstring(pod_feed.read_text())
+    enclosure = pod_root.find("./channel/item/enclosure")
+    assert enclosure is not None and enclosure.attrib["type"] == "audio/mpeg"
+    assert enclosure.attrib["url"].endswith("/podcast/episode-2026-12-13.mp3")
+
+    # Multi-step forecast outlook packaging (+24h step)
+    now = datetime(2026, 12, 13, 6, tzinfo=timezone.utc)
+    weather = _weather(now)
+    anom = np.zeros((721, 1440), dtype=np.float32)
+    climo = np.full((721, 1440), 10.0, dtype=np.float32)
+    outlook = [
+        {
+            "key": "f24",
+            "label": "+24h",
+            "offset_hours": 24,
+            "step_hours": 30,
+            "valid_time": now + timedelta(hours=30),
+            "t2m_c": np.full((721, 1440), 14.0, dtype=np.float32),
+            "u10": np.full((721, 1440), 5.0, dtype=np.float32),
+            "v10": np.full((721, 1440), -3.0, dtype=np.float32),
+            "rain_24h_mm": np.full((721, 1440), 12.0, dtype=np.float32),
+            "mslp_hpa": np.full((721, 1440), 1008.0, dtype=np.float32),
+        }
+    ]
+    out_data = tmp_path / "data_out"
+    manifest = package_globe_layers(weather, anom, "test-climo", out_data, outlook_steps=outlook, climo_mean_c=climo)
+    assert [s["key"] for s in manifest["forecast_steps"]] == ["now", "f24"]
+    assert (out_data / "layers" / "f24" / "temperature.webp").exists()
+    assert (out_data / "layers" / "f24" / "pressure.json").exists()
+
+
+

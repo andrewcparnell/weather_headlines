@@ -15,9 +15,10 @@ from pathlib import Path
 
 from .climatology import enrich_all_candidates, load_era5_historical_context
 from .config import DATA_DIR, STORIES_PER_BULLETIN
+from .feeds import build_daily_podcast, build_headlines_rss
 from .news_agent import build_deterministic_bulletin, generate_headlines_with_claude
 from .news_leads import attach_news, choose_stories
-from .opendata import fetch_live_weather
+from .opendata import fetch_forecast_outlook_steps, fetch_live_weather
 from .pack_globe import package_globe_layers
 from .places import attach_location_context, attach_nearby_cities
 from .scanner import detect_global_candidates
@@ -91,11 +92,23 @@ def run_pipeline(
         weather, climo_mean_c, climo_std_c, max_candidates=HOTSPOTS_TO_SCAN, era5_elev_025_m=era5_elev
     )
 
-    # 3. Globe layers, isobars and H/L centres
-    manifest = package_globe_layers(weather, anom_025_c, climo_source, out_dir)
+    # 3. Globe layers (+ optional +24h/+48h/+72h outlook steps), isobars and H/L centres
+    outlook_steps: list[dict] = []
+    try:
+        outlook_steps = fetch_forecast_outlook_steps(weather)
+    except Exception as exc:
+        print(f"[build] Warning: forecast outlook steps skipped ({exc}).", file=sys.stderr)
+    manifest = package_globe_layers(
+        weather,
+        anom_025_c,
+        climo_source,
+        out_dir,
+        outlook_steps=outlook_steps,
+        climo_mean_c=climo_mean_c,
+    )
     print(
-        f"[build] Wrote 5 global WebP weather layers and manifest ({len(manifest['isobars'])} isobars, "
-        f"{len(manifest['pressure_centres'])} H/L centres).",
+        f"[build] Wrote 5 global WebP weather layers (+{len(outlook_steps)} outlook steps) and manifest "
+        f"({len(manifest['isobars'])} isobars, {len(manifest['pressure_centres'])} H/L centres).",
         file=sys.stderr,
     )
 
@@ -179,6 +192,11 @@ def run_pipeline(
     if has_key:
         updated_history = update_story_history(story_history, bulletin, candidates=enriched)
         save_story_history(history_path, updated_history)
+    try:
+        build_headlines_rss(bulletin, site_dir=out_dir.parent)
+        build_daily_podcast(bulletin, site_dir=out_dir.parent, synthesise_intro=need_audio_synth)
+    except Exception as exc:
+        print(f"[build] Warning: RSS/podcast generation failed ({exc}); continuing.", file=sys.stderr)
     asset_ver = stamp_frontend_assets()
     print(
         f"[build] Published {len(bulletin['stories'])} weather headlines to {headlines_path} (asset version ?v={asset_ver}).",

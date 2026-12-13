@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { latLonToVec3, vec3ToLatLon } from './globe.js?v=845a8c5b';
+import { latLonToVec3, vec3ToLatLon } from './globe.js?v=8c03ce6f';
 
 let tvModeSuppressedAnalytics = false;
 
@@ -280,6 +280,10 @@ export class BroadcastTour {
     this.bulletinStamp = encodeURIComponent(bulletin?.generated_utc || 'latest');
     this.bulletinFailed = false;
     this._hideUnavailableNotice();
+    if (this.dom.playCaption && !this._hasCompletedTour) {
+      this.dom.playCaption.textContent =
+        this.stories.length > 0 ? `Play Headlines · ${this.stories.length} stories` : 'Play Headlines';
+    }
     this.onBulletinApplied?.(bulletin);
   }
 
@@ -776,6 +780,7 @@ export class BroadcastTour {
       this.goToStory(this.storyIndex + 1, { playSting: true })
     );
     this.dom.muteBtn?.addEventListener('click', () => this.toggleMute());
+    this.dom.shareBtn?.addEventListener('click', () => this._copyCurrentStoryLink());
     this.dom.exitBtn?.addEventListener('click', () => this.stop({ completed: false }));
 
     // Tickers pause only while the mouse is actually over them (or a link has keyboard focus).
@@ -807,6 +812,29 @@ export class BroadcastTour {
         this.toggleMute();
       }
     });
+  }
+
+  _copyCurrentStoryLink() {
+    const story = this.stories[this.storyIndex];
+    if (!story) return;
+    const url = new URL(window.location.href);
+    url.search = '';
+    url.searchParams.set('story', story.id || String(this.storyIndex + 1));
+    const shareUrl = url.toString();
+    track('share-story', story.id || String(this.storyIndex + 1));
+    const flash = () => {
+      if (!this.dom.shareLabel) return;
+      this.dom.shareLabel.textContent = 'Copied!';
+      clearTimeout(this._shareResetTimer);
+      this._shareResetTimer = setTimeout(() => {
+        if (this.dom.shareLabel) this.dom.shareLabel.textContent = 'Share';
+      }, 1800);
+    };
+    if (navigator.clipboard?.writeText) {
+      navigator.clipboard.writeText(shareUrl).then(flash).catch(flash);
+    } else {
+      flash();
+    }
   }
 
   _isTickerPaused(bar) {

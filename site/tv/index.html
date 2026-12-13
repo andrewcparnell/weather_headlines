@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TV &amp; Classroom Display · Aimsir Weather Headlines</title>
+  <meta name="description" content="Display live global weather headlines, extremes, and climate context on an office TV or classroom screen.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <style>
+    :root {
+      --navy: #061426;
+      --panel: #0b223e;
+      --brand-navy: #134579;
+      --teal: #1998a1;
+      --teal-deep: #127c84;
+      --green: #0c994b;
+      --gold: #f4d400;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at 50% 25%, #0e2d52 0%, #07162a 60%, #030a14 100%);
+      color: var(--text);
+      font-family: "Helvetica Neue", -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, Arial, sans-serif;
+      padding: 36px 20px 56px;
+    }
+    main { max-width: 780px; margin: 0 auto; }
+    .kicker {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 4px;
+      background: var(--brand-navy);
+      color: var(--gold);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    h1 { font-size: clamp(26px, 4vw, 38px); margin: 14px 0 10px; }
+    p { color: var(--muted); font-size: 16px; line-height: 1.55; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin: 26px 0; }
+    .card {
+      background: var(--panel);
+      border: 1.5px solid rgba(255, 255, 255, 0.2);
+      border-top: 4px solid var(--teal);
+      border-radius: 10px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .card h2 { margin: 0; font-size: 20px; }
+    .url {
+      display: block;
+      padding: 10px 12px;
+      border-radius: 6px;
+      background: var(--navy);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: var(--gold);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 14px;
+      word-break: break-all;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: 6px;
+      background: var(--teal-deep);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 14px;
+      text-decoration: none;
+      border: 1.5px solid rgba(255, 255, 255, 0.7);
+      align-self: flex-start;
+    }
+    .btn:hover { background: var(--teal); }
+    ul { color: var(--muted); line-height: 1.65; padding-left: 20px; }
+    a.back { color: var(--gold); font-weight: 700; text-decoration: none; }
+    a.back:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <main>
+    <span class="kicker">Aimsir · Weather Headlines</span>
+    <h1>Display on an Office TV or Classroom Screen</h1>
+    <p>
+      Weather Headlines includes two built-in looping display modes optimised for smart TV browsers and wall displays.
+      They hide mouse controls, scale text for distance reading, use lighter wind graphics for smooth playback, and
+      refresh automatically every six hours as new ECMWF bulletins publish.
+    </p>
+
+    <div class="cards">
+      <div class="card">
+        <h2>Mode 1: Globe + Stories Loop</h2>
+        <p>Cycles 20 seconds on each global weather variable (temperature, anomaly, wind, rain, pressure), then plays Stories 1 to 7, then repeats.</p>
+        <code class="url">https://headlines.aimsir.org/tv1</code>
+        <a class="btn" href="../?tv=1">Launch Mode 1</a>
+      </div>
+
+      <div class="card">
+        <h2>Mode 2: Headlines Only Loop</h2>
+        <p>Plays Stories 1 to 7 continuously on a loop, zooming the 3D globe straight to each global extreme and its climate context.</p>
+        <code class="url">https://headlines.aimsir.org/tv2</code>
+        <a class="btn" href="../?tv=2">Launch Mode 2</a>
+      </div>
+    </div>
+
+    <ul>
+      <li><strong>No sign-in or setup:</strong> Just open either link full-screen in your TV browser (Samsung Tizen, LG webOS, Chrome, Safari, or Firefox).</li>
+      <li><strong>Custom dwell time:</strong> Append <code>&amp;dwell=15</code> (seconds) to <code>?tv=1</code> if you want variables to cycle faster or slower.</li>
+      <li><strong>Automatic updates:</strong> New forecasts and stories load silently between stories with no manual refresh needed.</li>
+    </ul>
+
+    <p><a class="back" href="../">&larr; Back to Weather Headlines</a></p>
+  </main>
+</body>
+</html>

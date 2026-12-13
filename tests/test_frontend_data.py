@@ -69,7 +69,8 @@ def test_no_em_dashes_in_frontend_or_readme():
         SITE_DIR / "js" / "main.js",
         SITE_DIR / "js" / "globe.js",
         SITE_DIR / "js" / "tour.js",
-        SITE_DIR / "js" / "search.js",
+        SITE_DIR / "js" / "challenge.js",
+        SITE_DIR / "tv" / "index.html",
     ]
     for path in files_to_check:
         txt = path.read_text()
@@ -319,9 +320,9 @@ def test_anonymous_analytics_is_wired_in_and_cannot_break_the_app():
     assert "no cookies" in html  # privacy note in the footer
     for js in (main_js, tour_js):
         assert "window.goatcounter?.count?.(" in js and "catch" in js
-    for event in ("play-headlines", "story-${", "tour-finished", "sound-on", "news-link"):
+    for event in ("play-headlines", "story-${", "tour-finished", "sound-on", "news-link", "share-story"):
         assert event in tour_js
-    assert "layer-${layerId}" in main_js and "track('search'" in main_js
+    assert "layer-${layerId}" in main_js and "track('challenge-answer'" in main_js
 
 
 def test_standard_mode_auto_cycles_weather_layers_every_20_seconds():
@@ -392,4 +393,33 @@ def test_aimsir_colour_palette_and_samsung_tv_smoothness_optimisations():
     assert "cachedW" in globe_js and "this.focusCallout.el.offsetWidth || 260" not in globe_js  # no per-frame reflow
     assert "scaleX(" in tour_js and "@keyframes newsTickerScroll" in css  # compositor-thread progress & news bar
     assert "_revealedWordCount" in tour_js  # avoid redundant per-frame word DOM churn
+
+
+def test_decluttered_menu_drawer_daily_challenge_share_links_and_forecast_steps():
+    html = (SITE_DIR / "index.html").read_text()
+    css = (SITE_DIR / "style.css").read_text()
+    main_js = (SITE_DIR / "js" / "main.js").read_text()
+    challenge_js = (SITE_DIR / "js" / "challenge.js").read_text()
+    globe_js = (SITE_DIR / "js" / "globe.js").read_text()
+    tour_js = (SITE_DIR / "js" / "tour.js").read_text()
+
+    # Main screen decluttered: city search box removed, compact one-line status pill + hamburger menu added
+    assert 'id="searchInput"' not in html and 'id="nextReportTimestamp"' not in html
+    assert 'id="menuBtn"' in html and 'id="menuDrawer"' in html and 'id="menuBadgeDot"' in html
+    assert 'id="drawerStoryList"' in html and 'id="challengeCard"' in html
+    assert 'id="tourShareBtn"' in html and 'id="forecastStepsBar"' in html
+    assert "Global extremes &amp; climate context" in html
+
+    # Daily challenge highlights extremes & climate context, direct ?story= deep links, lazy forecast steps
+    assert "export function buildDailyChallenge" in challenge_js
+    assert "formatChallengeShareText" in challenge_js
+    assert "resolveInitialStoryIndex" in main_js
+    assert "async setForecastStep" in globe_js
+    assert "_copyCurrentStoryLink" in tour_js
+    assert "body.tv-mode .menu-btn" in css and "body.tv-mode .forecast-steps-bar" in css
+    assert (SITE_DIR / "tv" / "index.html").exists()
+    assert (SITE_DIR / "feed.xml").exists()
+    if (SITE_DIR / "podcast" / "feed.xml").exists():
+        assert (SITE_DIR / "podcast" / "latest.mp3").exists()
+
 
