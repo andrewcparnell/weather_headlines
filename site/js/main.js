@@ -1,6 +1,6 @@
-import { WeatherGlobe, sampleLayerColourAtValue } from './globe.js?v=010925ba';
-import { LocationSearch } from './search.js?v=010925ba';
-import { BroadcastTour } from './tour.js?v=010925ba';
+import { WeatherGlobe, sampleLayerColourAtValue } from './globe.js?v=845a8c5b';
+import { LocationSearch } from './search.js?v=845a8c5b';
+import { BroadcastTour } from './tour.js?v=845a8c5b';
 
 const $ = id => document.getElementById(id);
 

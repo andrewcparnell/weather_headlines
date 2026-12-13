@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { latLonToVec3, vec3ToLatLon } from './globe.js?v=010925ba';
+import { latLonToVec3, vec3ToLatLon } from './globe.js?v=845a8c5b';
 
 let tvModeSuppressedAnalytics = false;
 
