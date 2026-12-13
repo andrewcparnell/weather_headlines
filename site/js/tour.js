@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { latLonToVec3, vec3ToLatLon } from './globe.js?v=8c03ce6f';
+import { latLonToVec3, vec3ToLatLon } from './globe.js?v=5078ba78';
 
 let tvModeSuppressedAnalytics = false;
 
@@ -817,10 +817,8 @@ export class BroadcastTour {
   _copyCurrentStoryLink() {
     const story = this.stories[this.storyIndex];
     if (!story) return;
-    const url = new URL(window.location.href);
-    url.search = '';
-    url.searchParams.set('story', story.id || String(this.storyIndex + 1));
-    const shareUrl = url.toString();
+    const slug = encodeURIComponent(story.id || String(this.storyIndex + 1));
+    const shareUrl = new URL(`s/${slug}/`, `${window.location.origin}/`).toString();
     track('share-story', story.id || String(this.storyIndex + 1));
     const flash = () => {
       if (!this.dom.shareLabel) return;

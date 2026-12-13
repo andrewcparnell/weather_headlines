@@ -53,7 +53,7 @@ def build_headlines_rss(bulletin: dict, site_dir: Path = SITE_DIR) -> Path:
             continue
         slug = str(st.get("id") or f"story-{idx}")
         headline = str(st.get("headline") or f"Weather Story {idx}")
-        link = f"{SITE_BASE_URL}/?story={quote(slug)}"
+        link = f"{SITE_BASE_URL}/s/{quote(slug)}/"
         guid = f"{bulletin.get('generated_utc', gen_dt.isoformat())}-{slug}"
 
         stats = st.get("stats") or {}
@@ -294,3 +294,91 @@ def build_daily_podcast(
         file=sys.stderr,
     )
     return feed_path
+
+
+def build_story_share_pages(bulletin: dict, site_dir: Path = SITE_DIR) -> list[Path]:
+    """Write lightweight static Open Graph share stubs at site/s/<slug>/index.html.
+
+    When someone shares a story URL on Slack, WhatsApp, or LinkedIn, social crawlers read that
+    story's exact headline, extreme metric, and climate context from Open Graph tags, while human
+    visitors are redirected immediately to `/?story=<slug>`.
+    """
+    share_root = site_dir / "s"
+    share_root.mkdir(parents=True, exist_ok=True)
+    stories = bulletin.get("stories") or []
+
+    active_slugs: set[str] = set()
+    written: list[Path] = []
+    for idx, st in enumerate(stories, start=1):
+        if not isinstance(st, dict):
+            continue
+        raw_slug = str(st.get("id") or f"story-{idx}").strip()
+        slug = "".join(ch if (ch.isalnum() or ch in "-_") else "-" for ch in raw_slug).strip("-") or f"story-{idx}"
+        active_slugs.add(slug)
+
+        headline = str(st.get("headline") or f"Weather Story {idx}").strip()
+        stats = st.get("stats") or {}
+        metric = str(stats.get("headline_metric") or "").strip()
+        rank = str(stats.get("era5_rank") or "").strip()
+        cues = st.get("cues") or []
+        spoken = str(st.get("voice_script") or "").strip()
+        if not spoken and cues:
+            spoken = " ".join(str(c.get("spoken") or "").strip() for c in cues if isinstance(c, dict)).strip()
+        lead_parts = [p for p in (metric, rank) if p]
+        prefix = f"{' · '.join(lead_parts)} | " if lead_parts else ""
+        desc = (prefix + (spoken or headline))[:260].strip()
+
+        story_url = f"{SITE_BASE_URL}/s/{quote(slug)}/"
+        target_rel = f"../../?story={quote(slug)}"
+        html = (
+            "<!doctype html>\n"
+            '<html lang="en-GB">\n'
+            "<head>\n"
+            '  <meta charset="utf-8">\n'
+            '  <meta name="viewport" content="width=device-width, initial-scale=1">\n'
+            f"  <title>{xml_escape(headline)} · Aimsir Weather Headlines</title>\n"
+            f'  <meta name="description" content="{xml_escape(desc)}">\n'
+            f'  <link rel="canonical" href="{xml_escape(story_url)}">\n'
+            '  <meta property="og:type" content="article">\n'
+            '  <meta property="og:site_name" content="Aimsir · Weather Headlines">\n'
+            f'  <meta property="og:title" content="{xml_escape(headline)}">\n'
+            f'  <meta property="og:description" content="{xml_escape(desc)}">\n'
+            f'  <meta property="og:url" content="{xml_escape(story_url)}">\n'
+            f'  <meta property="og:image" content="{SITE_BASE_URL}/icon-512.png">\n'
+            '  <meta name="twitter:card" content="summary">\n'
+            f'  <meta name="twitter:title" content="{xml_escape(headline)}">\n'
+            f'  <meta name="twitter:description" content="{xml_escape(desc)}">\n'
+            f'  <meta name="twitter:image" content="{SITE_BASE_URL}/icon-512.png">\n'
+            f'  <meta http-equiv="refresh" content="0; url={xml_escape(target_rel)}">\n'
+            "  <style>body{margin:0;background:#061426;color:#f8fafc;font-family:system-ui,sans-serif;padding:32px;}"
+            "a{color:#f4d400;}</style>\n"
+            f'  <script>window.location.replace({json.dumps(target_rel)});</script>\n'
+            "</head>\n"
+            "<body>\n"
+            f"  <h1>{xml_escape(headline)}</h1>\n"
+            f"  <p>{xml_escape(desc)}</p>\n"
+            f'  <p><a href="{xml_escape(target_rel)}">Open interactive 3D globe story</a></p>\n'
+            "</body>\n"
+            "</html>\n"
+        )
+        out_dir = share_root / slug
+        out_dir.mkdir(parents=True, exist_ok=True)
+        out_file = out_dir / "index.html"
+        tmp = out_file.with_suffix(".tmp.html")
+        tmp.write_text(html, encoding="utf-8")
+        tmp.replace(out_file)
+        written.append(out_file)
+
+    # Prune old story stub directories no longer in the current bulletin
+    for child in share_root.iterdir():
+        if child.is_dir() and child.name not in active_slugs:
+            for sub in child.glob("*"):
+                try:
+                    sub.unlink()
+                except OSError:
+                    pass
+            try:
+                child.rmdir()
+            except OSError:
+                pass
+    return written

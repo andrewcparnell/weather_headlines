@@ -15,7 +15,7 @@ from pathlib import Path
 
 from .climatology import enrich_all_candidates, load_era5_historical_context
 from .config import DATA_DIR, STORIES_PER_BULLETIN
-from .feeds import build_daily_podcast, build_headlines_rss
+from .feeds import build_daily_podcast, build_headlines_rss, build_story_share_pages
 from .news_agent import build_deterministic_bulletin, generate_headlines_with_claude
 from .news_leads import attach_news, choose_stories
 from .opendata import fetch_forecast_outlook_steps, fetch_live_weather
@@ -194,9 +194,10 @@ def run_pipeline(
         save_story_history(history_path, updated_history)
     try:
         build_headlines_rss(bulletin, site_dir=out_dir.parent)
+        build_story_share_pages(bulletin, site_dir=out_dir.parent)
         build_daily_podcast(bulletin, site_dir=out_dir.parent, synthesise_intro=need_audio_synth)
     except Exception as exc:
-        print(f"[build] Warning: RSS/podcast generation failed ({exc}); continuing.", file=sys.stderr)
+        print(f"[build] Warning: RSS/podcast/share-page generation failed ({exc}); continuing.", file=sys.stderr)
     asset_ver = stamp_frontend_assets()
     print(
         f"[build] Published {len(bulletin['stories'])} weather headlines to {headlines_path} (asset version ?v={asset_ver}).",

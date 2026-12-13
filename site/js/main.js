@@ -1,11 +1,11 @@
-import { WeatherGlobe, sampleLayerColourAtValue } from './globe.js?v=8c03ce6f';
-import { BroadcastTour } from './tour.js?v=8c03ce6f';
+import { WeatherGlobe, sampleLayerColourAtValue } from './globe.js?v=5078ba78';
+import { BroadcastTour } from './tour.js?v=5078ba78';
 import {
   buildDailyChallenge,
   formatChallengeShareText,
   loadChallengeState,
   recordChallengeAnswer,
-} from './challenge.js?v=8c03ce6f';
+} from './challenge.js?v=5078ba78';
 
 const $ = id => document.getElementById(id);
 
@@ -110,6 +110,28 @@ function copyTextWithFeedback(text, btnEl, labelWhenDone = 'Copied!') {
 let manifestData = null;
 let reportCreatedIso = null;
 let activeForecastStepLabel = '';
+
+function buildStoryShareUrl(slug) {
+  const safeSlug = encodeURIComponent(String(slug || '1'));
+  return new URL(`s/${safeSlug}/`, `${window.location.origin}/`).toString();
+}
+
+function formatStepValidLabel(stepSpec) {
+  if (!stepSpec || stepSpec.key === 'now') return '';
+  const iso = stepSpec.valid_time_utc || '';
+  const dt = iso ? new Date(iso) : null;
+  if (dt && !Number.isNaN(dt.getTime())) {
+    const dayTime = dt.toLocaleString('en-GB', {
+      weekday: 'short',
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: false,
+      timeZone: 'UTC',
+    });
+    return `${dayTime} UTC (${stepSpec.label})`;
+  }
+  return stepSpec.label || '';
+}
 
 function formatUtcTimeShort(dt) {
   return (
@@ -356,6 +378,29 @@ async function init() {
     }
   });
 
+  const podcastPlayBtn = $('podcastPlayBtn');
+  const podcastAudio = $('podcastAudio');
+  const syncPodcastBtn = () => {
+    if (!podcastPlayBtn || !podcastAudio) return;
+    podcastPlayBtn.textContent = !podcastAudio.hidden && !podcastAudio.paused ? 'Pause' : 'Play Here';
+  };
+  podcastPlayBtn?.addEventListener('click', () => {
+    if (!podcastAudio) return;
+    if (podcastAudio.hidden) {
+      podcastAudio.hidden = false;
+      podcastAudio.play().catch(() => {});
+      track('podcast-play-inline');
+    } else if (podcastAudio.paused) {
+      podcastAudio.play().catch(() => {});
+    } else {
+      podcastAudio.pause();
+    }
+    syncPodcastBtn();
+  });
+  podcastAudio?.addEventListener('play', syncPodcastBtn);
+  podcastAudio?.addEventListener('pause', syncPodcastBtn);
+  podcastAudio?.addEventListener('ended', syncPodcastBtn);
+
   document.querySelectorAll('[data-copy-url]').forEach(btn => {
     btn.addEventListener('click', () => {
       const targetUrl = btn.getAttribute('data-copy-url') || '';
@@ -404,8 +449,25 @@ async function init() {
 
   const forecastStepsBar = $('forecastStepsBar');
   let activeForecastStepKey = 'now';
+  let forecastLoopTimer = null;
+
+  const stopForecastLoop = () => {
+    if (forecastLoopTimer) {
+      clearInterval(forecastLoopTimer);
+      forecastLoopTimer = null;
+    }
+    const playBtn = forecastStepsBar.querySelector('.forecast-play-btn');
+    if (playBtn) {
+      playBtn.classList.remove('active');
+      playBtn.setAttribute('aria-pressed', 'false');
+      playBtn.setAttribute('aria-label', 'Animate forecast steps');
+      playBtn.innerHTML =
+        '<svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M4.5 3.2l8 4.8-8 4.8V3.2z" fill="currentColor"/></svg>';
+    }
+  };
 
   const resetToCurrentStep = async () => {
+    stopForecastLoop();
     if (activeForecastStepKey !== 'now' && typeof globe.setForecastStep === 'function') {
       activeForecastStepKey = 'now';
       activeForecastStepLabel = '';
@@ -424,6 +486,7 @@ async function init() {
   };
 
   const renderForecastSteps = manifest => {
+    stopForecastLoop();
     const steps = Array.isArray(manifest?.forecast_steps) ? manifest.forecast_steps : [];
     if (steps.length < 2 || tvMode) {
       forecastStepsBar.hidden = true;
@@ -432,30 +495,69 @@ async function init() {
       activeForecastStepLabel = '';
       return;
     }
-    forecastStepsBar.innerHTML = steps
+    const btnsHtml = steps
       .map(
         st =>
           `<button class="forecast-step-btn${st.key === activeForecastStepKey ? ' active' : ''}" ` +
           `type="button" role="radio" aria-checked="${st.key === activeForecastStepKey}" ` +
-          `data-step="${escapeHtml(st.key)}" data-label="${escapeHtml(st.label)}">${escapeHtml(st.label)}</button>`
+          `data-step="${escapeHtml(st.key)}">${escapeHtml(st.label)}</button>`
       )
       .join('');
+    const playHtml =
+      `<button class="forecast-play-btn" type="button" aria-pressed="false" aria-label="Animate forecast steps" title="Animate forecast steps">` +
+      `<svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M4.5 3.2l8 4.8-8 4.8V3.2z" fill="currentColor"/></svg>` +
+      `</button>`;
+    forecastStepsBar.innerHTML = btnsHtml + playHtml;
     forecastStepsBar.hidden = false;
+
+    const activateStep = async stepSpec => {
+      if (!stepSpec || stepSpec.key === activeForecastStepKey) return;
+      manualLayerSelected = true;
+      activeForecastStepKey = stepSpec.key;
+      activeForecastStepLabel = formatStepValidLabel(stepSpec);
+      updateForecastStepButtons();
+      updateLegend(globe.currentLayer);
+      if (typeof globe.setForecastStep === 'function') {
+        await globe.setForecastStep(stepSpec.key);
+      }
+    };
+
     forecastStepsBar.querySelectorAll('.forecast-step-btn').forEach(btn => {
       btn.addEventListener('click', async () => {
+        stopForecastLoop();
         const key = btn.dataset.step || 'now';
-        const label = btn.dataset.label || '';
-        if (key === activeForecastStepKey) return;
-        manualLayerSelected = true;
-        activeForecastStepKey = key;
-        activeForecastStepLabel = key === 'now' ? '' : label;
-        updateForecastStepButtons();
-        updateLegend(globe.currentLayer);
+        const stepSpec = steps.find(s => s.key === key);
         track('forecast-step', key);
-        if (typeof globe.setForecastStep === 'function') {
-          await globe.setForecastStep(key);
-        }
+        await activateStep(stepSpec);
       });
+    });
+
+    const playBtn = forecastStepsBar.querySelector('.forecast-play-btn');
+    playBtn?.addEventListener('click', () => {
+      if (forecastLoopTimer) {
+        stopForecastLoop();
+        return;
+      }
+      manualLayerSelected = true;
+      playBtn.classList.add('active');
+      playBtn.setAttribute('aria-pressed', 'true');
+      playBtn.setAttribute('aria-label', 'Pause forecast animation');
+      playBtn.innerHTML =
+        '<svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><rect x="4" y="3" width="3" height="10" rx="0.6" fill="currentColor"/><rect x="9" y="3" width="3" height="10" rx="0.6" fill="currentColor"/></svg>';
+      track('forecast-step-loop');
+      const advance = async () => {
+        if (document.hidden || tour?.active) {
+          stopForecastLoop();
+          return;
+        }
+        const curIdx = Math.max(0, steps.findIndex(s => s.key === activeForecastStepKey));
+        const nextSpec = steps[(curIdx + 1) % steps.length];
+        await activateStep(nextSpec);
+      };
+      void advance();
+      forecastLoopTimer = setInterval(() => {
+        void advance();
+      }, 2600);
     });
   };
 
@@ -467,6 +569,9 @@ async function init() {
     const state = loadChallengeState();
     const playedToday = state.lastPlayedDay === currentChallenge.dayKey;
     menuBadgeDot.hidden = playedToday;
+    menuBtn.title = playedToday
+      ? 'Open headlines, climate challenge, and feeds'
+      : 'New daily weather & climate challenge - click to open';
     if (state.streak >= 1) {
       $('drawerStreak').textContent = `${state.streak}-day streak`;
       $('drawerStreak').hidden = false;
@@ -573,10 +678,8 @@ async function init() {
   $('challengeShareBtn').addEventListener('click', () => {
     if (!currentChallenge) return;
     const state = loadChallengeState();
-    const url = new URL(window.location.href);
-    url.search = '';
-    url.searchParams.set('story', currentChallenge.answerStory.id || String(currentChallenge.answerStoryIdx + 1));
-    const shareText = formatChallengeShareText(currentChallenge, state, url.toString());
+    const shareUrl = buildStoryShareUrl(currentChallenge.answerStory.id || String(currentChallenge.answerStoryIdx + 1));
+    const shareText = formatChallengeShareText(currentChallenge, state, shareUrl);
     track('share-challenge');
     copyTextWithFeedback(shareText, $('challengeShareBtn'), 'Copied result!');
   });
@@ -611,6 +714,7 @@ async function init() {
     listEl.querySelectorAll('[data-story-idx]').forEach(btn => {
       btn.addEventListener('click', () => {
         const idx = Number(btn.getAttribute('data-story-idx'));
+        podcastAudio?.pause();
         setMenuOpen(false);
         challengeCard.hidden = true;
         globe.clearSearchMarker();
@@ -622,11 +726,8 @@ async function init() {
       btn.addEventListener('click', e => {
         e.stopPropagation();
         const slug = btn.getAttribute('data-share-story') || '';
-        const url = new URL(window.location.href);
-        url.search = '';
-        url.searchParams.set('story', slug);
         track('share-story', slug);
-        copyTextWithFeedback(url.toString(), btn, 'Copied');
+        copyTextWithFeedback(buildStoryShareUrl(slug), btn, 'Copied');
       });
     });
   };
@@ -677,10 +778,11 @@ async function init() {
     }
   );
 
-  // Reset to current forecast step before launching Play Headlines from the main button
+  // Reset to current forecast step and pause inline podcast before launching Play Headlines
   $('playTourBtn').addEventListener(
     'click',
     () => {
+      podcastAudio?.pause();
       challengeCard.hidden = true;
       globe.clearSearchMarker();
       void resetToCurrentStep();

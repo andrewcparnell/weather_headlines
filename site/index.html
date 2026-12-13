@@ -19,12 +19,12 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Headlines">
-  <link rel="icon" href="/favicon.ico?v=8c03ce6f" sizes="48x48 32x32 16x16">
-  <link rel="icon" href="/favicon.svg?v=8c03ce6f" type="image/svg+xml">
-  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=8c03ce6f">
-  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=8c03ce6f">
+  <link rel="icon" href="/favicon.ico?v=5078ba78" sizes="48x48 32x32 16x16">
+  <link rel="icon" href="/favicon.svg?v=5078ba78" type="image/svg+xml">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=5078ba78">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=5078ba78">
   <link rel="manifest" href="/site.webmanifest">
-  <link rel="stylesheet" href="style.css?v=8c03ce6f">
+  <link rel="stylesheet" href="style.css?v=5078ba78">
   <script type="importmap">
     {
       "imports": {
@@ -35,9 +35,9 @@
   <link rel="modulepreload" href="./vendor/three.module.js">
   <link rel="modulepreload" href="./vendor/three.core.min.js">
   <link rel="modulepreload" href="./vendor/OrbitControls.js">
-  <link rel="modulepreload" href="./js/globe.js?v=8c03ce6f">
-  <link rel="modulepreload" href="./js/tour.js?v=8c03ce6f">
-  <link rel="modulepreload" href="./js/challenge.js?v=8c03ce6f">
+  <link rel="modulepreload" href="./js/globe.js?v=5078ba78">
+  <link rel="modulepreload" href="./js/tour.js?v=5078ba78">
+  <link rel="modulepreload" href="./js/challenge.js?v=5078ba78">
   <!-- Anonymous, cookie-free visit and event counts (GoatCounter). Blocked by some ad blockers; the site works either way. -->
   <script data-goatcounter="https://andrewparnell.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -114,9 +114,11 @@
               <span>Morning audio briefing of global extremes and climate context.</span>
             </div>
             <div class="drawer-feed-actions">
-              <a id="podcastListenLink" class="drawer-mini-btn" href="podcast/latest.mp3" target="_blank" rel="noopener">Listen</a>
+              <button id="podcastPlayBtn" class="drawer-mini-btn" type="button">Play Here</button>
               <button class="drawer-mini-btn" type="button" data-copy-url="https://headlines.aimsir.org/podcast/feed.xml">Copy RSS</button>
+              <a class="drawer-mini-btn" href="podcast/feed.xml" target="_blank" rel="noopener">RSS</a>
             </div>
+            <audio id="podcastAudio" class="drawer-podcast-audio" controls preload="none" src="podcast/latest.mp3" hidden></audio>
           </div>
 
           <div class="drawer-feed-card">
@@ -366,6 +368,6 @@
     <span>Data: © ECMWF CC BY 4.0 · ERA5 (Copernicus C3S) · Guidance only · Anonymous visit counts, no cookies (GoatCounter)</span>
   </footer>
 
-  <script type="module" src="js/main.js?v=8c03ce6f"></script>
+  <script type="module" src="js/main.js?v=5078ba78"></script>
 </body>
 </html>

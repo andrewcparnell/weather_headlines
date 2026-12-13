@@ -686,6 +686,13 @@ body.tour-active .layer-rail {
   border-color: #ffffff;
 }
 
+.drawer-podcast-audio {
+  width: 100%;
+  height: 36px;
+  margin-top: 2px;
+  border-radius: 6px;
+}
+
 /* --- Daily Weather & Climate Challenge Overlay Card --- */
 .challenge-card {
   position: fixed;
@@ -823,8 +830,8 @@ body.tour-active .layer-rail {
 
 /* --- Slim Forecast Lead-Time Selector (Explore Mode Only) --- */
 .forecast-steps-bar {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  display: flex;
+  align-items: stretch;
   gap: 4px;
   background: var(--navy-panel);
   border: 1.5px solid var(--border);
@@ -834,8 +841,10 @@ body.tour-active .layer-rail {
 }
 
 .forecast-step-btn {
+  flex: 1 1 0;
+  min-width: 0;
   min-height: 34px;
-  padding: 4px 6px;
+  padding: 4px 4px;
   border-radius: 5px;
   border: 1px solid transparent;
   background: transparent;
@@ -845,6 +854,28 @@ body.tour-active .layer-rail {
   font-weight: 750;
   cursor: pointer;
   transition: background 0.14s ease, color 0.14s ease;
+}
+
+.forecast-play-btn {
+  flex: 0 0 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 34px;
+  padding: 0;
+  border-radius: 5px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--highlight-gold);
+  cursor: pointer;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+
+.forecast-play-btn:hover,
+.forecast-play-btn.active {
+  background: var(--accent-primary);
+  border-color: #ffffff;
+  color: #ffffff;
 }
 
 .forecast-step-btn:hover {
@@ -1745,6 +1776,27 @@ body.tv-mode .story-pin {
 
   body.tv-mode .news-outlet-badge {
     font-size: 14px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .challenge-card {
+    width: min(460px, 40vw);
+    padding: 20px;
+  }
+
+  .challenge-question {
+    font-size: 19px;
+  }
+
+  .challenge-option {
+    font-size: 15.5px;
+    padding: 12px 15px;
+  }
+
+  .challenge-explanation,
+  .challenge-climate-note {
+    font-size: 15px;
   }
 }
 

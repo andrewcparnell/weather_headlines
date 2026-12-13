@@ -963,7 +963,7 @@ def test_feeds_podcast_and_multi_step_forecast_packaging(tmp_path):
     """Verify RSS feed, 3-minute stitched podcast archive, and multi-day forecast outlook WebP packing."""
     import xml.etree.ElementTree as ET
 
-    from pipeline.feeds import build_daily_podcast, build_headlines_rss
+    from pipeline.feeds import build_daily_podcast, build_headlines_rss, build_story_share_pages
     from pipeline.pack_globe import package_globe_layers
 
     site = tmp_path / "site"
@@ -1001,8 +1001,14 @@ def test_feeds_podcast_and_multi_step_forecast_packaging(tmp_path):
     rss_root = ET.fromstring(rss_path.read_text())
     items = rss_root.findall("./channel/item")
     assert len(items) == 2
-    assert "https://headlines.aimsir.org/?story=vietnam-floods" == items[0].findtext("link")
+    assert "https://headlines.aimsir.org/s/vietnam-floods/" == items[0].findtext("link")
     assert "Top 3 since 1940" in (items[0].findtext("description") or "")
+
+    share_pages = build_story_share_pages(bulletin, site_dir=site)
+    assert len(share_pages) == 2
+    vn_stub = (site / "s" / "vietnam-floods" / "index.html").read_text()
+    assert 'property="og:title" content="Vietnam: heavy rain brings flooding along central coast"' in vn_stub
+    assert "Top 3 since 1940" in vn_stub and "../../?story=vietnam-floods" in vn_stub
 
     pod_feed = build_daily_podcast(bulletin, site_dir=site, synthesise_intro=False, max_episodes=7)
     assert pod_feed is not None and pod_feed.exists()

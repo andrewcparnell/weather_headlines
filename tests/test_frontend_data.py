@@ -408,17 +408,20 @@ def test_decluttered_menu_drawer_daily_challenge_share_links_and_forecast_steps(
     assert 'id="menuBtn"' in html and 'id="menuDrawer"' in html and 'id="menuBadgeDot"' in html
     assert 'id="drawerStoryList"' in html and 'id="challengeCard"' in html
     assert 'id="tourShareBtn"' in html and 'id="forecastStepsBar"' in html
+    assert 'id="podcastPlayBtn"' in html and 'id="podcastAudio"' in html
     assert "Global extremes &amp; climate context" in html
 
-    # Daily challenge highlights extremes & climate context, direct ?story= deep links, lazy forecast steps
+    # Daily challenge highlights extremes & climate context, direct /s/<slug>/ share stubs, lazy forecast steps
     assert "export function buildDailyChallenge" in challenge_js
     assert "formatChallengeShareText" in challenge_js
-    assert "resolveInitialStoryIndex" in main_js
+    assert "resolveInitialStoryIndex" in main_js and "buildStoryShareUrl" in main_js
+    assert "formatStepValidLabel" in main_js and "forecast-play-btn" in main_js
     assert "async setForecastStep" in globe_js
-    assert "_copyCurrentStoryLink" in tour_js
+    assert "_copyCurrentStoryLink" in tour_js and "s/${slug}/" in tour_js
     assert "body.tv-mode .menu-btn" in css and "body.tv-mode .forecast-steps-bar" in css
     assert (SITE_DIR / "tv" / "index.html").exists()
     assert (SITE_DIR / "feed.xml").exists()
+    assert (SITE_DIR / "s").is_dir() and any((SITE_DIR / "s").glob("*/index.html"))
     if (SITE_DIR / "podcast" / "feed.xml").exists():
         assert (SITE_DIR / "podcast" / "latest.mp3").exists()
 
