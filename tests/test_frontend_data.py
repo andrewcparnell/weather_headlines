@@ -408,6 +408,7 @@ def test_decluttered_menu_drawer_daily_challenge_share_links_and_forecast_steps(
     assert 'id="menuBtn"' in html and 'id="menuDrawer"' in html and 'id="menuBadgeDot"' in html
     assert 'id="drawerStoryList"' in html and 'id="challengeCard"' in html
     assert 'id="tourShareBtn"' in html and 'id="forecastStepsBar"' in html
+    assert 'id="liveBadgeTooltip"' in html and 'id="liveTooltipUpdated"' in html and 'id="liveTooltipNext"' in html
     assert 'id="podcastPlayBtn"' in html and 'id="podcastAudio"' in html
     assert "Global extremes &amp; climate context" in html
 

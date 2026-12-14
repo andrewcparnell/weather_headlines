@@ -1,11 +1,11 @@
-import { WeatherGlobe, sampleLayerColourAtValue } from './globe.js?v=5078ba78';
-import { BroadcastTour } from './tour.js?v=5078ba78';
+import { WeatherGlobe, sampleLayerColourAtValue } from './globe.js?v=87cf42dc';
+import { BroadcastTour } from './tour.js?v=87cf42dc';
 import {
   buildDailyChallenge,
   formatChallengeShareText,
   loadChallengeState,
   recordChallengeAnswer,
-} from './challenge.js?v=5078ba78';
+} from './challenge.js?v=87cf42dc';
 
 const $ = id => document.getElementById(id);
 
@@ -188,6 +188,21 @@ function isNearScheduledReportWindow(nowMs = Date.now()) {
   return false;
 }
 
+function formatUtcFull(dt) {
+  return (
+    dt.toLocaleString('en-GB', {
+      weekday: 'short',
+      day: 'numeric',
+      month: 'short',
+      year: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: false,
+      timeZone: 'UTC',
+    }) + ' UTC'
+  );
+}
+
 function updateReportScheduleUi(isoString) {
   if (isoString) {
     reportCreatedIso = isoString;
@@ -197,18 +212,33 @@ function updateReportScheduleUi(isoString) {
   if (Number.isNaN(createdDt.getTime())) return;
 
   const createdShort = formatUtcTimeShort(createdDt);
+  const createdFull = formatUtcFull(createdDt);
   const nextDt = nextScheduledReportUtc(createdDt);
+  const nextFull = formatUtcFull(nextDt);
   const diffMs = nextDt.getTime() - Date.now();
   let nextText;
+  let nextTooltipText;
   if (diffMs <= 0) {
     nextText = 'Updating shortly';
+    nextTooltipText = `${nextFull} (updating shortly)`;
   } else {
     const minsLeft = Math.max(1, Math.round(diffMs / 60_000));
     const hrs = Math.floor(minsLeft / 60);
     const mins = minsLeft % 60;
-    nextText = hrs > 0 ? `Next in ${hrs}h ${String(mins).padStart(2, '0')}m` : `Next in ${mins}m`;
+    const rel = hrs > 0 ? `${hrs}h ${String(mins).padStart(2, '0')}m` : `${mins}m`;
+    nextText = `Next in ${rel}`;
+    nextTooltipText = `${nextFull} (in ${rel})`;
   }
   $('liveTimestamp').textContent = `${createdShort} · ${nextText}`;
+  if ($('liveTooltipUpdated')) {
+    $('liveTooltipUpdated').textContent = createdFull;
+  }
+  if ($('liveTooltipNext')) {
+    $('liveTooltipNext').textContent = nextTooltipText;
+  }
+  if ($('liveBadge')) {
+    $('liveBadge').title = `Last updated: ${createdFull}\nNext update: ${nextTooltipText}`;
+  }
   if ($('drawerEditionMeta')) {
     $('drawerEditionMeta').textContent = formatUtcStamp(createdDt);
   }

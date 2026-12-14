@@ -335,6 +335,67 @@ body.tour-active .layer-rail {
   line-height: 1.3;
   white-space: nowrap;
   box-shadow: var(--shadow);
+  cursor: default;
+  pointer-events: auto;
+}
+
+.live-pill:hover,
+.live-pill:focus-visible {
+  border-color: rgba(244, 212, 0, 0.72);
+  outline: none;
+}
+
+.live-pill-tooltip {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  min-width: 260px;
+  padding: 10px 13px;
+  border-radius: 8px;
+  background: var(--navy-solid);
+  border: 1.5px solid rgba(255, 255, 255, 0.28);
+  border-left: 4px solid var(--aimsir-teal);
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-4px);
+  transition: opacity 0.15s ease, transform 0.15s ease, visibility 0.15s ease;
+  z-index: 55;
+}
+
+.live-pill:hover .live-pill-tooltip,
+.live-pill:focus-visible .live-pill-tooltip {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+body.tv-mode .live-pill-tooltip {
+  display: none !important;
+}
+
+.live-tooltip-row {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.live-tooltip-label {
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--highlight-gold);
+}
+
+.live-tooltip-row strong {
+  font-size: 13.5px;
+  font-weight: 650;
+  color: #ffffff;
 }
 
 .live-dot {
@@ -1638,8 +1699,23 @@ body.tour-active .layer-rail {
 
 /* Phones (< 600 px): Single "Layers" button + Always-Visible Compact Legend with Units */
 @media (max-width: 599px) {
+  .play-launcher {
+    bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+    gap: 7px;
+  }
+
+  .play-circle {
+    width: 62px;
+    height: 62px;
+  }
+
+  .play-triangle {
+    width: 26px;
+    height: 26px;
+  }
+
   .layer-rail {
-    bottom: calc(114px + env(safe-area-inset-bottom, 0px));
+    bottom: calc(128px + env(safe-area-inset-bottom, 0px));
     left: 12px;
     right: 12px;
     flex-direction: row;
@@ -1668,7 +1744,17 @@ body.tour-active .layer-rail {
     align-items: stretch;
   }
 
+  .forecast-steps-bar {
+    display: none;
+    order: 0;
+    width: 100%;
+  }
+
   .layer-rail.layers-open .layer-buttons {
+    display: flex;
+  }
+
+  .layer-rail.layers-open .forecast-steps-bar:not([hidden]) {
     display: flex;
   }
 
@@ -1681,6 +1767,19 @@ body.tour-active .layer-rail {
     right: 12px;
     width: auto;
     bottom: calc(228px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .chyron-btn {
+    padding: 0 6px;
+    gap: 4px;
+  }
+
+  .chyron-btn-share span {
+    display: none;
+  }
+
+  .chyron-btn-share {
+    flex: 0 0 44px;
   }
 }
 

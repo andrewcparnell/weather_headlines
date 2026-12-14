@@ -19,12 +19,12 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Headlines">
-  <link rel="icon" href="/favicon.ico?v=5078ba78" sizes="48x48 32x32 16x16">
-  <link rel="icon" href="/favicon.svg?v=5078ba78" type="image/svg+xml">
-  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=5078ba78">
-  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=5078ba78">
+  <link rel="icon" href="/favicon.ico?v=87cf42dc" sizes="48x48 32x32 16x16">
+  <link rel="icon" href="/favicon.svg?v=87cf42dc" type="image/svg+xml">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=87cf42dc">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=87cf42dc">
   <link rel="manifest" href="/site.webmanifest">
-  <link rel="stylesheet" href="style.css?v=5078ba78">
+  <link rel="stylesheet" href="style.css?v=87cf42dc">
   <script type="importmap">
     {
       "imports": {
@@ -35,9 +35,9 @@
   <link rel="modulepreload" href="./vendor/three.module.js">
   <link rel="modulepreload" href="./vendor/three.core.min.js">
   <link rel="modulepreload" href="./vendor/OrbitControls.js">
-  <link rel="modulepreload" href="./js/globe.js?v=5078ba78">
-  <link rel="modulepreload" href="./js/tour.js?v=5078ba78">
-  <link rel="modulepreload" href="./js/challenge.js?v=5078ba78">
+  <link rel="modulepreload" href="./js/globe.js?v=87cf42dc">
+  <link rel="modulepreload" href="./js/tour.js?v=87cf42dc">
+  <link rel="modulepreload" href="./js/challenge.js?v=87cf42dc">
   <!-- Anonymous, cookie-free visit and event counts (GoatCounter). Blocked by some ad blockers; the site works either way. -->
   <script data-goatcounter="https://andrewparnell.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -63,9 +63,19 @@
         <span id="menuBadgeDot" class="menu-badge-dot" aria-hidden="true" hidden></span>
       </button>
 
-      <div class="live-pill" id="liveBadge">
+      <div class="live-pill" id="liveBadge" tabindex="0">
         <span class="live-dot" aria-hidden="true"></span>
         <span id="liveTimestamp">Loading latest report...</span>
+        <div id="liveBadgeTooltip" class="live-pill-tooltip" role="tooltip">
+          <div class="live-tooltip-row">
+            <span class="live-tooltip-label">Last updated</span>
+            <strong id="liveTooltipUpdated">--</strong>
+          </div>
+          <div class="live-tooltip-row">
+            <span class="live-tooltip-label">Next update</span>
+            <strong id="liveTooltipNext">--</strong>
+          </div>
+        </div>
       </div>
     </div>
   </header>
@@ -368,6 +378,6 @@
     <span>Data: © ECMWF CC BY 4.0 · ERA5 (Copernicus C3S) · Guidance only · Anonymous visit counts, no cookies (GoatCounter)</span>
   </footer>
 
-  <script type="module" src="js/main.js?v=5078ba78"></script>
+  <script type="module" src="js/main.js?v=87cf42dc"></script>
 </body>
 </html>
