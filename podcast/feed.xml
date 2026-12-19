@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Aimsir World Weather Headlines</title>
+    <link>https://headlines.aimsir.org/</link>
+    <atom:link href="https://headlines.aimsir.org/podcast/feed.xml" rel="self" type="application/rss+xml"/>
+    <language>en-gb</language>
+    <description>A concise daily 3-minute audio briefing of the world's standout weather headlines, extremes, and local climate context from Aimsir at University College Dublin.</description>
+    <itunes:author>Aimsir (UCD)</itunes:author>
+    <itunes:summary>Daily 3-minute briefing of global weather headlines, extremes, and climate context powered by ECMWF forecasts and ERA5 historical records.</itunes:summary>
+    <itunes:explicit>false</itunes:explicit>
+    <itunes:category text="Science"><itunes:category text="Earth Sciences"/></itunes:category>
+    <itunes:image href="https://headlines.aimsir.org/icon-512.png"/>
+    <lastBuildDate>Sat, 19 Dec 2026 13:30:56 +0000</lastBuildDate>
+    <item>
+      <title>World Weather Headlines · 19 December 2026</title>
+      <link>https://headlines.aimsir.org/</link>
+      <guid isPermaLink="false">aimsir-podcast-2026-12-19</guid>
+      <pubDate>Sat, 19 Dec 2026 13:30:56 +0000</pubDate>
+      <description>Today's global weather extremes and climate context: Western Australia, Australia: heat intensifies around Mount Barker; Inner Mongolia, China: a seventh day of cold, though the grip loosens; Kazakhstan: day six of the freeze as snow spreads across the steppe; Ireland: the Atlantic low keeps churning, with gusts near 130 km/h; Peru: a sixth warm day off Chimbote as dengue strains hospitals; Ecuador: floods claim lives as El Niño rain eases offshore; Manitoba, Canada: mild air returns near Winnipeg, a dozen degrees above normal.</description>
+      <itunes:summary>Today's global weather extremes and climate context: Western Australia, Australia: heat intensifies around Mount Barker; Inner Mongolia, China: a seventh day of cold, though the grip loosens; Kazakhstan: day six of the freeze as snow spreads across the steppe; Ireland: the Atlantic low keeps churning, with gusts near 130 km/h; Peru: a sixth warm day off Chimbote as dengue strains hospitals; Ecuador: floods claim lives as El Niño rain eases offshore; Manitoba, Canada: mild air returns near Winnipeg, a dozen degrees above normal.</itunes:summary>
+      <itunes:duration>06:14</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <enclosure url="https://headlines.aimsir.org/podcast/episode-2026-12-19.mp3" length="2243232" type="audio/mpeg"/>
+    </item>
+    <item>
+      <title>World Weather Headlines · 18 December 2026</title>
+      <link>https://headlines.aimsir.org/</link>
+      <guid isPermaLink="false">aimsir-podcast-2026-12-18</guid>
+      <pubDate>Fri, 18 Dec 2026 20:34:47 +0000</pubDate>
+      <description>Today's global weather extremes and climate context: Kazakhstan: frost loosens its grip as heavy snow heads for the steppe; Sri Lanka: a fresh burst of ocean rain as paddy farmers await help; Inner Mongolia, China: a sixth day in the deep freeze near Shuozhou; Japan: the rain band south-west of Okinawa weakens but stays warm and wet; Ireland: a deepening Atlantic low sends strong gusts towards Christmas week; Peru: a fifth day of fever-warm sea air as dengue emergency deepens; Sakha Republic, Russia: minus 54 forecast in the silent cold north of Khandyga.</description>
+      <itunes:summary>Today's global weather extremes and climate context: Kazakhstan: frost loosens its grip as heavy snow heads for the steppe; Sri Lanka: a fresh burst of ocean rain as paddy farmers await help; Inner Mongolia, China: a sixth day in the deep freeze near Shuozhou; Japan: the rain band south-west of Okinawa weakens but stays warm and wet; Ireland: a deepening Atlantic low sends strong gusts towards Christmas week; Peru: a fifth day of fever-warm sea air as dengue emergency deepens; Sakha Republic, Russia: minus 54 forecast in the silent cold north of Khandyga.</itunes:summary>
+      <itunes:duration>05:47</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <enclosure url="https://headlines.aimsir.org/podcast/episode-2026-12-18.mp3" length="2083248" type="audio/mpeg"/>
+    </item>
+    <item>
+      <title>World Weather Headlines · 17 December 2026</title>
+      <link>https://headlines.aimsir.org/</link>
+      <guid isPermaLink="false">aimsir-podcast-2026-12-17</guid>
+      <pubDate>Thu, 17 Dec 2026 20:33:26 +0000</pubDate>
+      <description>Today's global weather extremes and climate context: Tibet, China: gales return on the freezing plateau, day six; Ecuador: El Niño rain piles up over the sea as emergency begins; Kazakhstan: a hard, clear frost grips the foothills near Almaty; British Columbia, Canada: a third stormy day lashes the Central Coast; Italy: an Atlantic low sends a deluge towards Genoa and Liguria; Sakha Republic, Russia: a bone-still night at minus 50 in the taiga; Japan: a fourth day of storm winds over the Pacific off Sendai.</description>
+      <itunes:summary>Today's global weather extremes and climate context: Tibet, China: gales return on the freezing plateau, day six; Ecuador: El Niño rain piles up over the sea as emergency begins; Kazakhstan: a hard, clear frost grips the foothills near Almaty; British Columbia, Canada: a third stormy day lashes the Central Coast; Italy: an Atlantic low sends a deluge towards Genoa and Liguria; Sakha Republic, Russia: a bone-still night at minus 50 in the taiga; Japan: a fourth day of storm winds over the Pacific off Sendai.</itunes:summary>
+      <itunes:duration>06:18</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <enclosure url="https://headlines.aimsir.org/podcast/episode-2026-12-17.mp3" length="2266560" type="audio/mpeg"/>
+    </item>
+    <item>
+      <title>World Weather Headlines · 16 December 2026</title>
+      <link>https://headlines.aimsir.org/</link>
+      <guid isPermaLink="false">aimsir-podcast-2026-12-16</guid>
+      <pubDate>Wed, 16 Dec 2026 20:33:22 +0000</pubDate>
+      <description>Today's global weather extremes and climate context: Manitoba, Canada: a fifth day of mild air as winter lingers elsewhere; Hubei, China: freezing air and school closures near Jianmen; Sakha Republic, Russia: the taiga's mild spell strengthens again; British Columbia, Canada: another Pacific storm off Port Hardy; South Sumatra, Indonesia: heavier rain returns near Lahat; Kazakhstan: deep frost and a strong high near Qulan; Philippines: heavy rain forecast over the sea north-east of Luzon.</description>
+      <itunes:summary>Today's global weather extremes and climate context: Manitoba, Canada: a fifth day of mild air as winter lingers elsewhere; Hubei, China: freezing air and school closures near Jianmen; Sakha Republic, Russia: the taiga's mild spell strengthens again; British Columbia, Canada: another Pacific storm off Port Hardy; South Sumatra, Indonesia: heavier rain returns near Lahat; Kazakhstan: deep frost and a strong high near Qulan; Philippines: heavy rain forecast over the sea north-east of Luzon.</itunes:summary>
+      <itunes:duration>06:20</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <enclosure url="https://headlines.aimsir.org/podcast/episode-2026-12-16.mp3" length="2280528" type="audio/mpeg"/>
+    </item>
+    <item>
+      <title>World Weather Headlines · 15 December 2026</title>
+      <link>https://headlines.aimsir.org/</link>
+      <guid isPermaLink="false">aimsir-podcast-2026-12-15</guid>
+      <pubDate>Tue, 15 Dec 2026 20:34:28 +0000</pubDate>
+      <description>Today's global weather extremes and climate context: Kazakhstan: a second still, bitter day on the steppe after the blizzards; British Columbia, Canada: the Pacific gale strengthens off the island's coast; Spain: day two of hard frost on the high plains south of León; Sakha Republic, Russia: the taiga's mild spell begins to ease, but stays remarkable; Lampung, Indonesia: a soaking day for southern Sumatra after a drier run; Chiapas, Mexico: a deluge forecast for the lowlands near Villahermosa; Peru: a Pacific that will not cool leaves the north coast in unseasonable warmth.</description>
+      <itunes:summary>Today's global weather extremes and climate context: Kazakhstan: a second still, bitter day on the steppe after the blizzards; British Columbia, Canada: the Pacific gale strengthens off the island's coast; Spain: day two of hard frost on the high plains south of León; Sakha Republic, Russia: the taiga's mild spell begins to ease, but stays remarkable; Lampung, Indonesia: a soaking day for southern Sumatra after a drier run; Chiapas, Mexico: a deluge forecast for the lowlands near Villahermosa; Peru: a Pacific that will not cool leaves the north coast in unseasonable warmth.</itunes:summary>
+      <itunes:duration>06:01</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <enclosure url="https://headlines.aimsir.org/podcast/episode-2026-12-15.mp3" length="2168208" type="audio/mpeg"/>
+    </item>
+    <item>
+      <title>World Weather Headlines · 14 December 2026</title>
+      <link>https://headlines.aimsir.org/</link>
+      <guid isPermaLink="false">aimsir-podcast-2026-12-14</guid>
+      <pubDate>Mon, 14 Dec 2026 20:32:54 +0000</pubDate>
+      <description>Today's global weather extremes and climate context: Hebei, China: a deep freeze deepens on the high grassland tonight; Kazakhstan: biting frost settles over the steppe around Zhaltyr; Spain: icy roads and freezing fog linger on the plains south of León; British Columbia, Canada: the central coast rain finally begins to ease; New Zealand: a fourth blustery day for the West Coast and Canterbury; Peru: an El Niño warmth off the north coast fuels a health emergency; Sakha Republic, Russia: the taiga stays exceptionally mild for winter.</description>
+      <itunes:summary>Today's global weather extremes and climate context: Hebei, China: a deep freeze deepens on the high grassland tonight; Kazakhstan: biting frost settles over the steppe around Zhaltyr; Spain: icy roads and freezing fog linger on the plains south of León; British Columbia, Canada: the central coast rain finally begins to ease; New Zealand: a fourth blustery day for the West Coast and Canterbury; Peru: an El Niño warmth off the north coast fuels a health emergency; Sakha Republic, Russia: the taiga stays exceptionally mild for winter.</itunes:summary>
+      <itunes:duration>06:09</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <enclosure url="https://headlines.aimsir.org/podcast/episode-2026-12-14.mp3" length="2213280" type="audio/mpeg"/>
+    </item>
+  </channel>
+</rss>
