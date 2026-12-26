@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Aimsir World Weather Headlines</title>
+    <link>https://headlines.aimsir.org/</link>
+    <atom:link href="https://headlines.aimsir.org/podcast/feed.xml" rel="self" type="application/rss+xml"/>
+    <language>en-gb</language>
+    <description>A concise daily 3-minute audio briefing of the world's standout weather headlines, extremes, and local climate context from Aimsir at University College Dublin.</description>
+    <itunes:author>Aimsir (UCD)</itunes:author>
+    <itunes:summary>Daily 3-minute briefing of global weather headlines, extremes, and climate context powered by ECMWF forecasts and ERA5 historical records.</itunes:summary>
+    <itunes:explicit>false</itunes:explicit>
+    <itunes:category text="Science"><itunes:category text="Earth Sciences"/></itunes:category>
+    <itunes:image href="https://headlines.aimsir.org/icon-512.png"/>
+    <lastBuildDate>Sat, 26 Dec 2026 14:24:30 +0000</lastBuildDate>
+    <item>
+      <title>World Weather Headlines · 26 December 2026</title>
+      <link>https://headlines.aimsir.org/</link>
+      <guid isPermaLink="false">aimsir-podcast-2026-12-26</guid>
+      <pubDate>Sat, 26 Dec 2026 14:24:30 +0000</pubDate>
+      <description>Today's global weather extremes and climate context: Paraná, Brazil: a third hot day on the plateau around Rio Negro; Fujian, China: a sharp frost settles on the hills north of Nanping; British Columbia, Canada: a fierce Pacific storm spins far off the coast; Spain: winter sunshine feels like spring on the high ground inland; Jammu and Kashmir, India: the valley braces as the storm digs in; Kazakhstan: the freeze near Qapshaghay passes the two-week mark; Greenland: the gale off Ittoqqortoormiit begins to loosen its grip.</description>
+      <itunes:summary>Today's global weather extremes and climate context: Paraná, Brazil: a third hot day on the plateau around Rio Negro; Fujian, China: a sharp frost settles on the hills north of Nanping; British Columbia, Canada: a fierce Pacific storm spins far off the coast; Spain: winter sunshine feels like spring on the high ground inland; Jammu and Kashmir, India: the valley braces as the storm digs in; Kazakhstan: the freeze near Qapshaghay passes the two-week mark; Greenland: the gale off Ittoqqortoormiit begins to loosen its grip.</itunes:summary>
+      <itunes:duration>06:19</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <enclosure url="https://headlines.aimsir.org/podcast/episode-2026-12-26.mp3" length="2272896" type="audio/mpeg"/>
+    </item>
+    <item>
+      <title>World Weather Headlines · 25 December 2026</title>
+      <link>https://headlines.aimsir.org/</link>
+      <guid isPermaLink="false">aimsir-podcast-2026-12-25</guid>
+      <pubDate>Fri, 25 Dec 2026 20:31:59 +0000</pubDate>
+      <description>Today's global weather extremes and climate context: British Columbia, Canada: a Pacific storm roars far out to sea tonight; Kazakhstan: day twelve of the freeze, and a harder snap on the way; Jammu and Kashmir, India: a second wet day buries the hills south of Srinagar; Philippines: a cool, showery Christmas night in the far north of Luzon; Greenland: a second day of storm gusts hammers the sea off Ittoqqortoormiit; New South Wales, Australia: Christmas storms ease, but the sea off Batemans Bay stays wet; North Dakota, USA: a surprisingly mild Christmas on the prairie near Aberdeen.</description>
+      <itunes:summary>Today's global weather extremes and climate context: British Columbia, Canada: a Pacific storm roars far out to sea tonight; Kazakhstan: day twelve of the freeze, and a harder snap on the way; Jammu and Kashmir, India: a second wet day buries the hills south of Srinagar; Philippines: a cool, showery Christmas night in the far north of Luzon; Greenland: a second day of storm gusts hammers the sea off Ittoqqortoormiit; New South Wales, Australia: Christmas storms ease, but the sea off Batemans Bay stays wet; North Dakota, USA: a surprisingly mild Christmas on the prairie near Aberdeen.</itunes:summary>
+      <itunes:duration>06:25</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <enclosure url="https://headlines.aimsir.org/podcast/episode-2026-12-25.mp3" length="2307600" type="audio/mpeg"/>
+    </item>
+    <item>
+      <title>World Weather Headlines · 24 December 2026</title>
+      <link>https://headlines.aimsir.org/</link>
+      <guid isPermaLink="false">aimsir-podcast-2026-12-24</guid>
+      <pubDate>Thu, 24 Dec 2026 20:31:14 +0000</pubDate>
+      <description>Today's global weather extremes and climate context: Peru: day eight of El Niño rain, with a deluge forecast around Talara; Iceland: Christmas Eve gales strengthen off the south-east coast; Kazakhstan: after eleven days, the steppe freeze near Taraz begins to ease; Inner Mongolia, China: a bitter grassland night south of Xilinhot; Quebec, Canada: a rain-soaked, mild Christmas Eve in the boreal north; New South Wales, Australia: Christmas surf and a soaking offshore low; Oregon, USA: one more Pacific blow for a coast already worn thin.</description>
+      <itunes:summary>Today's global weather extremes and climate context: Peru: day eight of El Niño rain, with a deluge forecast around Talara; Iceland: Christmas Eve gales strengthen off the south-east coast; Kazakhstan: after eleven days, the steppe freeze near Taraz begins to ease; Inner Mongolia, China: a bitter grassland night south of Xilinhot; Quebec, Canada: a rain-soaked, mild Christmas Eve in the boreal north; New South Wales, Australia: Christmas surf and a soaking offshore low; Oregon, USA: one more Pacific blow for a coast already worn thin.</itunes:summary>
+      <itunes:duration>06:47</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <enclosure url="https://headlines.aimsir.org/podcast/episode-2026-12-24.mp3" length="2442672" type="audio/mpeg"/>
+    </item>
+    <item>
+      <title>World Weather Headlines · 23 December 2026</title>
+      <link>https://headlines.aimsir.org/</link>
+      <guid isPermaLink="false">aimsir-podcast-2026-12-23</guid>
+      <pubDate>Wed, 23 Dec 2026 20:34:17 +0000</pubDate>
+      <description>Today's global weather extremes and climate context: Alaska, USA: day six of the storm brings gales and a startling mild spell; South Australia, Australia: a cooler Christmas run-up in the outback; British Columbia, Canada: a soaking Pacific storm batters Vancouver Island; KwaZulu-Natal, South Africa: rough seas and damaging winds before Christmas; Kazakhstan: a tenth day of deep freeze grips the steppe; Japan: a warm, blustery Pacific as the year's stormy theme continues; Peru: a tenth day of emergency as the sea stays hot and the rains bite.</description>
+      <itunes:summary>Today's global weather extremes and climate context: Alaska, USA: day six of the storm brings gales and a startling mild spell; South Australia, Australia: a cooler Christmas run-up in the outback; British Columbia, Canada: a soaking Pacific storm batters Vancouver Island; KwaZulu-Natal, South Africa: rough seas and damaging winds before Christmas; Kazakhstan: a tenth day of deep freeze grips the steppe; Japan: a warm, blustery Pacific as the year's stormy theme continues; Peru: a tenth day of emergency as the sea stays hot and the rains bite.</itunes:summary>
+      <itunes:duration>06:12</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <enclosure url="https://headlines.aimsir.org/podcast/episode-2026-12-23.mp3" length="2233584" type="audio/mpeg"/>
+    </item>
+    <item>
+      <title>World Weather Headlines · 22 December 2026</title>
+      <link>https://headlines.aimsir.org/</link>
+      <guid isPermaLink="false">aimsir-podcast-2026-12-22</guid>
+      <pubDate>Tue, 22 Dec 2026 20:33:38 +0000</pubDate>
+      <description>Today's global weather extremes and climate context: Kazakhstan: the deep freeze returns to the steppe on day nine; Tibet, China: gusts above 120 km/h on the plateau, day eleven rolls on; Western Australia, Australia: a second cool day in the eastern wheatbelt; Alaska, USA: the Gulf storm strengthens, with gusts near 137 km/h; Peru: a feverishly warm Pacific off Paita as the dengue emergency deepens; Northern Territory, Australia: the wet season delivers another drenching; Chad: a hot dry-season afternoon north of Sarh, above the seasonal norm.</description>
+      <itunes:summary>Today's global weather extremes and climate context: Kazakhstan: the deep freeze returns to the steppe on day nine; Tibet, China: gusts above 120 km/h on the plateau, day eleven rolls on; Western Australia, Australia: a second cool day in the eastern wheatbelt; Alaska, USA: the Gulf storm strengthens, with gusts near 137 km/h; Peru: a feverishly warm Pacific off Paita as the dengue emergency deepens; Northern Territory, Australia: the wet season delivers another drenching; Chad: a hot dry-season afternoon north of Sarh, above the seasonal norm.</itunes:summary>
+      <itunes:duration>06:26</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <enclosure url="https://headlines.aimsir.org/podcast/episode-2026-12-22.mp3" length="2313936" type="audio/mpeg"/>
+    </item>
+    <item>
+      <title>World Weather Headlines · 21 December 2026</title>
+      <link>https://headlines.aimsir.org/</link>
+      <guid isPermaLink="false">aimsir-podcast-2026-12-21</guid>
+      <pubDate>Mon, 21 Dec 2026 20:32:32 +0000</pubDate>
+      <description>Today's global weather extremes and climate context: Victoria, Australia: heat near Mount Gambier peaks before a cooler Christmas; Kazakhstan: deep frost on the steppe as snow and blizzards sweep in; Bangka Belitung Islands, Indonesia: wet spell easing, but heavy rain stays in the outlook; Zhejiang, China: frosty nights hold on west of Fuyang, with mild afternoons; Peru: sea air off Talara stays remarkably warm as dengue emergency grows; Newfoundland and Labrador, Canada: fifth day of storms, with gusts near 140 km/h; Sri Lanka: a depression spins up in the Bay of Bengal, bringing more heavy rain.</description>
+      <itunes:summary>Today's global weather extremes and climate context: Victoria, Australia: heat near Mount Gambier peaks before a cooler Christmas; Kazakhstan: deep frost on the steppe as snow and blizzards sweep in; Bangka Belitung Islands, Indonesia: wet spell easing, but heavy rain stays in the outlook; Zhejiang, China: frosty nights hold on west of Fuyang, with mild afternoons; Peru: sea air off Talara stays remarkably warm as dengue emergency grows; Newfoundland and Labrador, Canada: fifth day of storms, with gusts near 140 km/h; Sri Lanka: a depression spins up in the Bay of Bengal, bringing more heavy rain.</itunes:summary>
+      <itunes:duration>06:34</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <enclosure url="https://headlines.aimsir.org/podcast/episode-2026-12-21.mp3" length="2365632" type="audio/mpeg"/>
+    </item>
+    <item>
+      <title>World Weather Headlines · 20 December 2026</title>
+      <link>https://headlines.aimsir.org/</link>
+      <guid isPermaLink="false">aimsir-podcast-2026-12-20</guid>
+      <pubDate>Sun, 20 Dec 2026 20:32:42 +0000</pubDate>
+      <description>Today's global weather extremes and climate context: Zhejiang, China: a sixth hard night of frost, with -11 °C forecast; Northern Territory, Australia: a wet-season downpour east of Katherine; Spain: Storm Diane loosens its grip, but Castello still faces strong gusts; Philippines: Bicol gets a second day of heavy rain north-east of Naga; Sakha Republic, Russia: day four of the deep freeze near the Lena river; Peru: the warm Pacific off Paita sets a new high as dengue spreads; Nova Scotia, Canada: a coastal storm churns the Atlantic, with snow for land.</description>
+      <itunes:summary>Today's global weather extremes and climate context: Zhejiang, China: a sixth hard night of frost, with -11 °C forecast; Northern Territory, Australia: a wet-season downpour east of Katherine; Spain: Storm Diane loosens its grip, but Castello still faces strong gusts; Philippines: Bicol gets a second day of heavy rain north-east of Naga; Sakha Republic, Russia: day four of the deep freeze near the Lena river; Peru: the warm Pacific off Paita sets a new high as dengue spreads; Nova Scotia, Canada: a coastal storm churns the Atlantic, with snow for land.</itunes:summary>
+      <itunes:duration>05:58</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <enclosure url="https://headlines.aimsir.org/podcast/episode-2026-12-20.mp3" length="2150928" type="audio/mpeg"/>
+    </item>
+  </channel>
+</rss>

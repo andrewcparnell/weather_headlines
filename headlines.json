@@ -1,0 +1,1356 @@
+{
+  "version": 1,
+  "generated_utc": "2026-12-26T14:24:30Z",
+  "model_run_utc": "2026-12-26T06:00:00Z",
+  "valid_time_utc": "2026-12-26T15:00:00Z",
+  "edition_title": "World Weather Headlines - 14:24 UTC, 26 December 2026",
+  "generator": "anthropic:claude-sonnet-5-5",
+  "stories": [
+    {
+      "id": "2026-12-parana-warm-spell",
+      "rank": 1,
+      "kicker": "HEAT · PARANÁ",
+      "headline": "Paraná, Brazil: a third hot day on the plateau around Rio Negro",
+      "ticker": "Rio Negro high forecast near **32 °C**, day **3** of the warm spell /// High forecast **4.8 °C** above typical for the date /// Low near **19.5 °C**; **5 of 14** recent days in warmest tenth /// Brazil's **highest-level** heat alert issued elsewhere as the country swelters /// Now about **1.4 °C** warmer than mid-century; **8 of 10** top years since 2000",
+      "voice_script": "Paraná, Brazil: the heat around Rio Negro, on the southern plateau, runs into a third day, with the afternoon high forecast at about 32 degrees. That is about 4.8 degrees above the typical summer high here, so cool plateau air that locals count on is hard to find this weekend. Nights offer little relief, with a low of around 19.5 degrees forecast, and five of the last fourteen days have been among the warmest tenth. Reuters and Al Jazeera report that Brazil's highest-level heat alert was issued elsewhere in the country over Christmas, as much of the nation swelters. This time of year here is now about 1.4 degrees warmer than in the mid-twentieth century, and eight of the ten hottest such days have come since 2000.",
+      "region": "Paraná",
+      "country": "Brazil",
+      "hazard": "heat",
+      "primary_layer": "temperature",
+      "centre": {
+        "lat": -26.0,
+        "lon": -50.0
+      },
+      "stats": {
+        "headline_metric": "32 °C",
+        "metric_label": "forecast high",
+        "era5_rank": "9th highest since 1940",
+        "persistence": "Day 3"
+      },
+      "camera_waypoints": [
+        {
+          "lat": -26.35,
+          "lon": -50.5,
+          "distance": 1.82
+        },
+        {
+          "lat": -26.12,
+          "lon": -50.15,
+          "distance": 1.68
+        },
+        {
+          "lat": -25.85,
+          "lon": -49.82,
+          "distance": 1.64
+        },
+        {
+          "lat": -25.65,
+          "lon": -49.5,
+          "distance": 1.76
+        }
+      ],
+      "cues": [
+        {
+          "layer": "temperature",
+          "lat": -26.0,
+          "lon": -50.0,
+          "distance": 1.82,
+          "bearing": -10.0,
+          "label": "RIO NEGRO",
+          "metric": "32 °C",
+          "spoken": "Paraná, Brazil: the heat around Rio Negro, on the southern plateau, runs into a third day, with the afternoon high forecast at about 32 degrees.",
+          "ticker": "Rio Negro high forecast near **32 °C**, day **3** of the warm spell",
+          "start_sec": 0.0,
+          "end_sec": 10.7
+        },
+        {
+          "layer": "temperature",
+          "lat": -25.4,
+          "lon": -49.3,
+          "distance": 1.71,
+          "bearing": -5.0,
+          "label": "TOWARDS CURITIBA",
+          "metric": "+4.8 °C",
+          "spoken": "That is about 4.8 degrees above the typical summer high here, so cool plateau air that locals count on is hard to find this weekend.",
+          "ticker": "High forecast **4.8 °C** above typical for the date",
+          "start_sec": 10.7,
+          "end_sec": 19.58
+        },
+        {
+          "layer": "temperature",
+          "lat": -26.0,
+          "lon": -50.0,
+          "distance": 1.66,
+          "bearing": 0.0,
+          "label": "WARM NIGHTS",
+          "metric": "19.5 °C",
+          "spoken": "Nights offer little relief, with a low of around 19.5 degrees forecast, and five of the last fourteen days have been among the warmest tenth.",
+          "ticker": "Low near **19.5 °C**; **5 of 14** recent days in warmest tenth",
+          "start_sec": 19.58,
+          "end_sec": 29.38
+        },
+        {
+          "layer": "temperature",
+          "lat": -25.4,
+          "lon": -49.3,
+          "distance": 1.67,
+          "bearing": 5.0,
+          "label": "WIDER ALERT",
+          "metric": "",
+          "spoken": "Reuters and Al Jazeera report that Brazil's highest-level heat alert was issued elsewhere in the country over Christmas, as much of the nation swelters.",
+          "ticker": "Brazil's **highest-level** heat alert issued elsewhere as the country swelters",
+          "start_sec": 29.38,
+          "end_sec": 39.12
+        },
+        {
+          "layer": "anomaly",
+          "lat": -26.0,
+          "lon": -50.0,
+          "distance": 1.76,
+          "bearing": 10.0,
+          "label": "CLIMATE CONTEXT",
+          "metric": "+1.4 °C",
+          "spoken": "This time of year here is now about 1.4 degrees warmer than in the mid-twentieth century, and eight of the ten hottest such days have come since 2000.",
+          "ticker": "Now about **1.4 °C** warmer than mid-century; **8 of 10** top years since 2000",
+          "start_sec": 39.12,
+          "end_sec": 49.15
+        }
+      ],
+      "beats": [
+        {
+          "tag": "THE FORECAST",
+          "title": "The forecast",
+          "layer": "temperature",
+          "text": "Paraná, Brazil: the heat around Rio Negro, on the southern plateau, runs into a third day, with the afternoon high forecast at about 32 degrees."
+        },
+        {
+          "tag": "WHAT IT MEANS",
+          "title": "What it means",
+          "layer": "temperature",
+          "text": "That is about 4.8 degrees above the typical summer high here, so cool plateau air that locals count on is hard to find this weekend."
+        },
+        {
+          "tag": "THE BACKGROUND",
+          "title": "The background",
+          "layer": "temperature",
+          "text": "Nights offer little relief, with a low of around 19.5 degrees forecast, and five of the last fourteen days have been among the warmest tenth. Reuters and Al Jazeera report that Brazil's highest-level heat alert was issued elsewhere in the country over Christmas, as much of the nation swelters."
+        },
+        {
+          "tag": "IN CONTEXT",
+          "title": "In context",
+          "layer": "anomaly",
+          "text": "This time of year here is now about 1.4 degrees warmer than in the mid-twentieth century, and eight of the ten hottest such days have come since 2000."
+        }
+      ],
+      "news_links": [
+        {
+          "source": "Al Jazeera",
+          "title": "Brazil swelters on Christmas Day as Rio hits its highest heat alert",
+          "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQNkJWV3cwanc0bl9JQnVhN21BSlNpR0FZRy00ZWFWeTRQbTRDV0UxVVlDZVdVOHZRT2FJdm5DeElqMWlTN2JVcTFyeEw5czFNQ2xsa1NfY0g1a0VlejVHOTQwM0g2bGlWbDg0MnNkM19odVRZc1lGUTRIb05mTWw5VS0zNXRQdUtXVTBnRDRQall1dFZ6T1NEbHVBN0dkb2NqQ1JoTmN3RmFURlFFOXfSAbMBQVVfeXFMUDZmQzF0UGVtSThuWVgtM3I2Qk5BaDFKbEp0QS1FSWdiVXoyN3V4Zy05b3I4THZjNjVoMnJseWI0RGIzbFdJc2liQTVzbzZEMTl5aDJIQ0xHMzh6RnNVZWRIdnI3OWZYSWFwUFJ2RDFqUmR2aHZOWGpNa0RkRFlUN05JcnVxQjN0cmpWVzlQOW1aSndKYlhCTnpEUHNyS2Z1OUxNaFBUczRYX25ERlJsbjNNNmM?oc=5"
+        },
+        {
+          "source": "The Straits Times",
+          "title": "Brazil swelters under intense Christmas Day heatwave",
+          "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNdGpiTWRwNXRucDdDYTNVWXZHNDFhQm9QYmtBdVJudmN3RXdQZTlfSUs3QkhfN3BWRFJhQkJFR3JQQTJmbkxaZElkSFF1QVRjXzJfbHUtQkdibUtJRVpoTmdjekxSTVNMUVdQQm53ay0xY21qd2lhX2NlUjlGX3ZOOTl4bGV0WTBuNGRob2hCcWY?oc=5"
+        },
+        {
+          "source": "Reuters",
+          "title": "Brazil's Rio issues highest-level heat alert as temperatures soar",
+          "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPeVJnSjNGMjhQOUw4MmZKZTAxN19UR2VoQWIxbk5nVXdCM2JILXBUWmJkRTRHZHluRjBVTkdOVUdJWlRBNWVkM2N4bmNpeHp1YUdZXzBHRlJGTF9EVWRFN1g1VGNIV1JDR3BIRE4xU1d6UnUzcF9CZ2g0clRKLXgtZmdvRmYyRENhaG41eGFzV0pheTNteXBISHZjWFYzbnlDbENtMHhmTDdibndyUmVwS21FeXJqZw?oc=5"
+        }
+      ],
+      "news_facts": [
+        {
+          "claim": "Rio de Janeiro issued its highest-level heat alert as temperatures soared over Christmas",
+          "source_url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPeVJnSjNGMjhQOUw4MmZKZTAxN19UR2VoQWIxbk5nVXdCM2JILXBUWmJkRTRHZHluRjBVTkdOVUdJWlRBNWVkM2N4bmNpeHp1YUdZXzBHRlJGTF9EVWRFN1g1VGNIV1JDR3BIRE4xU1d6UnUzcF9CZ2g0clRKLXgtZmdvRmYyRENhaG41eGFzV0pheTNteXBISHZjWFYzbnlDbENtMHhmTDdibndyUmVwS21FeXJqZw?oc=5"
+        }
+      ],
+      "nearby_cities": [
+        {
+          "name": "Rio Negro",
+          "lat": -26.1,
+          "lon": -49.79,
+          "population": 65597
+        },
+        {
+          "name": "São Paulo",
+          "lat": -23.557,
+          "lon": -46.627,
+          "population": 18845000
+        },
+        {
+          "name": "Porto Alegre",
+          "lat": -30.048,
+          "lon": -51.202,
+          "population": 3917000
+        },
+        {
+          "name": "Curitiba",
+          "lat": -25.418,
+          "lon": -49.322,
+          "population": 3084000
+        },
+        {
+          "name": "Campinas",
+          "lat": -22.898,
+          "lon": -47.102,
+          "population": 2791000
+        },
+        {
+          "name": "Florianópolis",
+          "lat": -27.578,
+          "lon": -48.522,
+          "population": 1023000
+        }
+      ],
+      "audio_url": "data/audio/story-1-20261226T142430Z.mp3",
+      "duration_sec": 49.15
+    },
+    {
+      "id": "2026-12-fujian-cold-snap",
+      "rank": 2,
+      "kicker": "COLD · FUJIAN",
+      "headline": "Fujian, China: a sharp frost settles on the hills north of Nanping",
+      "ticker": "Frost forecast north of Nanping, low near **-3.9 °C** /// Night low **8.5 °C** below typical for the date /// Daytime high only **7.8 °C**, **6 °C** below usual /// High pressure near **1034 hPa**, dry with winds of about **8 km/h** /// Colder nights occurred in only **5** of **86** years, last in **2004**",
+      "voice_script": "Fujian, China: in the hills 44 kilometres north of Nanping, a hard frost is forecast tonight, with the temperature dipping to around minus 3.9 degrees. That is about 8.5 degrees colder than a typical night for the date, a real shock in a green, subtropical province used to mild winters. Daytime brings little recovery: the high is forecast at only 7.8 degrees, around 6 degrees under the usual, so coats and heaters will be out. Calm, dry weather comes with a strong area of high pressure near 1034 hectopascals, so skies stay clear and let the heat escape overnight. Colder nights were more common here in the past: only 5 years since 1940 have been colder at this time of year, the latest in 2004.",
+      "region": "Fujian",
+      "country": "China",
+      "hazard": "cold",
+      "primary_layer": "temperature",
+      "centre": {
+        "lat": 27.0,
+        "lon": 118.0
+      },
+      "stats": {
+        "headline_metric": "-3.9 °C",
+        "metric_label": "forecast low",
+        "era5_rank": "10th coldest since 1940",
+        "persistence": ""
+      },
+      "camera_waypoints": [
+        {
+          "lat": 26.65,
+          "lon": 117.49,
+          "distance": 1.82
+        },
+        {
+          "lat": 26.88,
+          "lon": 117.85,
+          "distance": 1.68
+        },
+        {
+          "lat": 27.15,
+          "lon": 118.18,
+          "distance": 1.64
+        },
+        {
+          "lat": 27.35,
+          "lon": 118.51,
+          "distance": 1.76
+        }
+      ],
+      "cues": [
+        {
+          "layer": "temperature",
+          "lat": 27.0,
+          "lon": 118.0,
+          "distance": 1.82,
+          "bearing": -10.0,
+          "label": "NORTH OF NANPING",
+          "metric": "-3.9 °C",
+          "spoken": "Fujian, China: in the hills 44 kilometres north of Nanping, a hard frost is forecast tonight, with the temperature dipping to around minus 3.9 degrees.",
+          "ticker": "Frost forecast north of Nanping, low near **-3.9 °C**",
+          "start_sec": 0.0,
+          "end_sec": 11.88
+        },
+        {
+          "layer": "temperature",
+          "lat": 26.64,
+          "lon": 118.18,
+          "distance": 1.71,
+          "bearing": -5.0,
+          "label": "NANPING",
+          "metric": "-8.5 °C",
+          "spoken": "That is about 8.5 degrees colder than a typical night for the date, a real shock in a green, subtropical province used to mild winters.",
+          "ticker": "Night low **8.5 °C** below typical for the date",
+          "start_sec": 11.88,
+          "end_sec": 21.48
+        },
+        {
+          "layer": "temperature",
+          "lat": 27.0,
+          "lon": 118.0,
+          "distance": 1.66,
+          "bearing": 0.0,
+          "label": "CHILLY DAY",
+          "metric": "7.8 °C",
+          "spoken": "Daytime brings little recovery: the high is forecast at only 7.8 degrees, around 6 degrees under the usual, so coats and heaters will be out.",
+          "ticker": "Daytime high only **7.8 °C**, **6 °C** below usual",
+          "start_sec": 21.48,
+          "end_sec": 31.87
+        },
+        {
+          "layer": "pressure",
+          "lat": 27.0,
+          "lon": 118.0,
+          "distance": 1.67,
+          "bearing": 5.0,
+          "label": "COLD HIGH",
+          "metric": "1034 hPa",
+          "spoken": "Calm, dry weather comes with a strong area of high pressure near 1034 hectopascals, so skies stay clear and let the heat escape overnight.",
+          "ticker": "High pressure near **1034 hPa**, dry with winds of about **8 km/h**",
+          "start_sec": 31.87,
+          "end_sec": 41.81
+        },
+        {
+          "layer": "temperature",
+          "lat": 27.0,
+          "lon": 118.0,
+          "distance": 1.76,
+          "bearing": 10.0,
+          "label": "CONTEXT",
+          "metric": "1 of 10",
+          "spoken": "Colder nights were more common here in the past: only 5 years since 1940 have been colder at this time of year, the latest in 2004.",
+          "ticker": "Colder nights occurred in only **5** of **86** years, last in **2004**",
+          "start_sec": 41.81,
+          "end_sec": 51.67
+        }
+      ],
+      "beats": [
+        {
+          "tag": "THE FORECAST",
+          "title": "The forecast",
+          "layer": "temperature",
+          "text": "Fujian, China: in the hills 44 kilometres north of Nanping, a hard frost is forecast tonight, with the temperature dipping to around minus 3.9 degrees."
+        },
+        {
+          "tag": "WHAT IT MEANS",
+          "title": "What it means",
+          "layer": "temperature",
+          "text": "That is about 8.5 degrees colder than a typical night for the date, a real shock in a green, subtropical province used to mild winters."
+        },
+        {
+          "tag": "THE BACKGROUND",
+          "title": "The background",
+          "layer": "temperature",
+          "text": "Daytime brings little recovery: the high is forecast at only 7.8 degrees, around 6 degrees under the usual, so coats and heaters will be out. Calm, dry weather comes with a strong area of high pressure near 1034 hectopascals, so skies stay clear and let the heat escape overnight."
+        },
+        {
+          "tag": "IN CONTEXT",
+          "title": "In context",
+          "layer": "temperature",
+          "text": "Colder nights were more common here in the past: only 5 years since 1940 have been colder at this time of year, the latest in 2004."
+        }
+      ],
+      "news_links": [
+        {
+          "source": "Xinhua",
+          "title": "Harbin Ice-Snow World opens \"Frozen\"-themed zone",
+          "url": "https://english.news.cn/20261226/dc149bd56c5c41cbac11d511b4764305/c.html"
+        },
+        {
+          "source": "People's Daily Online",
+          "title": "39th Sun Island International Snow Sculpture Art Expo opens for trial in Harbin",
+          "url": "https://en.people.cn/n3/2026/1223/c90000-20532364.html"
+        },
+        {
+          "source": "People's Daily Online",
+          "title": "Tourists have fun at Harbin Ice-Snow World in NE China",
+          "url": "https://en.people.cn/n3/2026/1222/c90000-20531823.html"
+        }
+      ],
+      "news_facts": [],
+      "nearby_cities": [
+        {
+          "name": "Nanping",
+          "lat": 26.63,
+          "lon": 118.17,
+          "population": 213054
+        },
+        {
+          "name": "Shanghai",
+          "lat": 31.218,
+          "lon": 121.435,
+          "population": 14987000
+        },
+        {
+          "name": "Wuhan",
+          "lat": 30.582,
+          "lon": 114.268,
+          "population": 7243000
+        },
+        {
+          "name": "Taipei",
+          "lat": 25.036,
+          "lon": 121.568,
+          "population": 6900273
+        },
+        {
+          "name": "Dongguan",
+          "lat": 23.051,
+          "lon": 113.743,
+          "population": 4528000
+        },
+        {
+          "name": "Nanjing",
+          "lat": 32.052,
+          "lon": 118.778,
+          "population": 3679000
+        }
+      ],
+      "audio_url": "data/audio/story-2-20261226T142430Z.mp3",
+      "duration_sec": 51.67
+    },
+    {
+      "id": "2026-12-bc-offshore-storm",
+      "rank": 3,
+      "kicker": "STORM · BRITISH COLUMBIA",
+      "headline": "British Columbia, Canada: a fierce Pacific storm spins far off the coast",
+      "ticker": "Gusts up to **154 km/h** forecast, **172 km** off Port Hardy /// Beats **130 km/h** of **2024** for the date /// Low centre **962 hPa**, **296 km** west /// **165%** of normal rain in 28 days, **27 mm** more forecast /// **5 of 10** strongest gust years since 2000, **3** expected",
+      "voice_script": "British Columbia, Canada: the storm out in the Pacific, 172 kilometres from Port Hardy, is forecast to send gusts as high as 154 kilometres an hour. Those would be the strongest gusts for this time of year here since 1940, ahead of the 130 kilometres an hour reached in 2024. The centre of the low lies about 296 kilometres to the west, with pressure down near 962 hectopascals, which keeps the storm firmly wound up. Coastal communities are already soggy: about 280 millimetres have fallen in 28 days, some 165 per cent of normal, with another 27 millimetres forecast. Five of the ten strongest gust days for this time of year here have come since 2000, against about three expected by chance.",
+      "region": "British Columbia",
+      "country": "Canada",
+      "hazard": "cyclone",
+      "primary_layer": "wind",
+      "centre": {
+        "lat": 49.5,
+        "lon": -129.0
+      },
+      "stats": {
+        "headline_metric": "154 km/h",
+        "metric_label": "forecast gusts",
+        "era5_rank": "Strongest since 1940 for the date",
+        "persistence": "Day 1 of this spell"
+      },
+      "camera_waypoints": [
+        {
+          "lat": 49.15,
+          "lon": -129.69,
+          "distance": 1.82
+        },
+        {
+          "lat": 49.38,
+          "lon": -129.21,
+          "distance": 1.68
+        },
+        {
+          "lat": 49.65,
+          "lon": -128.76,
+          "distance": 1.64
+        },
+        {
+          "lat": 49.85,
+          "lon": -128.31,
+          "distance": 1.76
+        }
+      ],
+      "cues": [
+        {
+          "layer": "wind",
+          "lat": 49.5,
+          "lon": -129.0,
+          "distance": 1.82,
+          "bearing": -10.0,
+          "label": "OPEN PACIFIC",
+          "metric": "154 km/h",
+          "spoken": "British Columbia, Canada: the storm out in the Pacific, 172 kilometres from Port Hardy, is forecast to send gusts as high as 154 kilometres an hour.",
+          "ticker": "Gusts up to **154 km/h** forecast, **172 km** off Port Hardy",
+          "start_sec": 0.0,
+          "end_sec": 12.77
+        },
+        {
+          "layer": "wind",
+          "lat": 49.5,
+          "lon": -129.0,
+          "distance": 1.71,
+          "bearing": -5.0,
+          "label": "STRONGEST GUSTS",
+          "metric": "130 km/h",
+          "spoken": "Those would be the strongest gusts for this time of year here since 1940, ahead of the 130 kilometres an hour reached in 2024.",
+          "ticker": "Beats **130 km/h** of **2024** for the date",
+          "start_sec": 12.77,
+          "end_sec": 22.73
+        },
+        {
+          "layer": "pressure",
+          "lat": 49.5,
+          "lon": -132.5,
+          "distance": 1.66,
+          "bearing": 0.0,
+          "label": "DEEP LOW",
+          "metric": "962 hPa",
+          "spoken": "The centre of the low lies about 296 kilometres to the west, with pressure down near 962 hectopascals, which keeps the storm firmly wound up.",
+          "ticker": "Low centre **962 hPa**, **296 km** west",
+          "start_sec": 22.73,
+          "end_sec": 34.03
+        },
+        {
+          "layer": "rain",
+          "lat": 50.7,
+          "lon": -127.5,
+          "distance": 1.67,
+          "bearing": 5.0,
+          "label": "COASTAL RAIN",
+          "metric": "280 mm",
+          "spoken": "Coastal communities are already soggy: about 280 millimetres have fallen in 28 days, some 165 per cent of normal, with another 27 millimetres forecast.",
+          "ticker": "**165%** of normal rain in 28 days, **27 mm** more forecast",
+          "start_sec": 34.03,
+          "end_sec": 46.78
+        },
+        {
+          "layer": "anomaly",
+          "lat": 49.5,
+          "lon": -129.0,
+          "distance": 1.76,
+          "bearing": 10.0,
+          "label": "CLIMATE CONTEXT",
+          "metric": "5 of 10",
+          "spoken": "Five of the ten strongest gust days for this time of year here have come since 2000, against about three expected by chance.",
+          "ticker": "**5 of 10** strongest gust years since 2000, **3** expected",
+          "start_sec": 46.78,
+          "end_sec": 55.25
+        }
+      ],
+      "beats": [
+        {
+          "tag": "THE FORECAST",
+          "title": "The forecast",
+          "layer": "wind",
+          "text": "British Columbia, Canada: the storm out in the Pacific, 172 kilometres from Port Hardy, is forecast to send gusts as high as 154 kilometres an hour."
+        },
+        {
+          "tag": "WHAT IT MEANS",
+          "title": "What it means",
+          "layer": "wind",
+          "text": "Those would be the strongest gusts for this time of year here since 1940, ahead of the 130 kilometres an hour reached in 2024."
+        },
+        {
+          "tag": "THE BACKGROUND",
+          "title": "The background",
+          "layer": "pressure",
+          "text": "The centre of the low lies about 296 kilometres to the west, with pressure down near 962 hectopascals, which keeps the storm firmly wound up. Coastal communities are already soggy: about 280 millimetres have fallen in 28 days, some 165 per cent of normal, with another 27 millimetres forecast."
+        },
+        {
+          "tag": "IN CONTEXT",
+          "title": "In context",
+          "layer": "anomaly",
+          "text": "Five of the ten strongest gust days for this time of year here have come since 2000, against about three expected by chance."
+        }
+      ],
+      "news_links": [
+        {
+          "source": "The Globe and Mail",
+          "title": "Thousands without power across Maritimes as Christmas morning sees storms for parts of Canada",
+          "url": "https://www.theglobeandmail.com/canada/article-parts-of-canada-face-stormy-christmas-morning/"
+        },
+        {
+          "source": "Global News",
+          "title": "Christmas morning sees storms for parts of Canada",
+          "url": "https://globalnews.ca/news/12206782/christmas-day-weather-2026/"
+        },
+        {
+          "source": "CBC.ca",
+          "title": "Heavy wind and rains to batter southern Ontario, prompting weather alert",
+          "url": "https://www.cbc.ca/news/canada/ontario/heavy-wind-rains-southern-ontario-christmas-eve-9.7474654"
+        }
+      ],
+      "news_facts": [],
+      "nearby_cities": [
+        {
+          "name": "Seattle",
+          "lat": 47.572,
+          "lon": -122.342,
+          "population": 3074000
+        },
+        {
+          "name": "Vancouver",
+          "lat": 49.275,
+          "lon": -123.124,
+          "population": 2313328
+        },
+        {
+          "name": "Victoria",
+          "lat": 48.433,
+          "lon": -123.35,
+          "population": 289625
+        },
+        {
+          "name": "Olympia",
+          "lat": 47.038,
+          "lon": -122.899,
+          "population": 156984
+        },
+        {
+          "name": "Abbotsford",
+          "lat": 49.05,
+          "lon": -122.3,
+          "population": 151683
+        },
+        {
+          "name": "Kelowna",
+          "lat": 49.9,
+          "lon": -119.483,
+          "population": 125109
+        }
+      ],
+      "audio_url": "data/audio/story-3-20261226T142430Z.mp3",
+      "duration_sec": 55.25
+    },
+    {
+      "id": "2026-12-spain-mild-spell",
+      "rank": 4,
+      "kicker": "WARMTH · EASTERN SPAIN",
+      "headline": "Spain: winter sunshine feels like spring on the high ground inland",
+      "ticker": "Afternoon high forecast near **17.5 °C** inland /// High **10 °C** above typical; low near **1 °C** /// Only **2021** (**17.7 °C**) warmer in **86** years /// High pressure **1030 hPa**, no rain forecast /// About **2.7 °C** warmer than mid-century; **9 of 10** since 2000",
+      "voice_script": "Spain: in the high interior country 136 kilometres north-west of Castello, the afternoon is forecast to reach about 17.5 degrees, more like April than late December. That is roughly 10 degrees above the typical high for the date, in an area where frosty mornings and a cold, bare landscape are the norm. Only 2021, at 17.7 degrees, has been warmer on this date since 1940, so this is matched or beaten in just 1 of 86 years. High pressure near 1030 hectopascals keeps the air still and dry, and Anadolu reports Spain is heading for its hottest year after a very warm autumn. This time of year here is now about 2.7 degrees warmer than in the mid-twentieth century, and nine of the ten warmest such days have come since 2000.",
+      "region": "Spain",
+      "country": "Spain",
+      "hazard": "heat",
+      "primary_layer": "temperature",
+      "centre": {
+        "lat": 40.5,
+        "lon": -1.5
+      },
+      "stats": {
+        "headline_metric": "17.5 °C",
+        "metric_label": "forecast high",
+        "era5_rank": "2nd highest since 1940",
+        "persistence": ""
+      },
+      "camera_waypoints": [
+        {
+          "lat": 40.15,
+          "lon": -2.09,
+          "distance": 1.82
+        },
+        {
+          "lat": 40.38,
+          "lon": -1.68,
+          "distance": 1.68
+        },
+        {
+          "lat": 40.65,
+          "lon": -1.29,
+          "distance": 1.64
+        },
+        {
+          "lat": 40.85,
+          "lon": -0.91,
+          "distance": 1.76
+        }
+      ],
+      "cues": [
+        {
+          "layer": "temperature",
+          "lat": 40.5,
+          "lon": -1.5,
+          "distance": 1.82,
+          "bearing": -10.0,
+          "label": "INLAND HIGHLANDS",
+          "metric": "17.5 °C",
+          "spoken": "Spain: in the high interior country 136 kilometres north-west of Castello, the afternoon is forecast to reach about 17.5 degrees, more like April than late December.",
+          "ticker": "Afternoon high forecast near **17.5 °C** inland",
+          "start_sec": 0.0,
+          "end_sec": 13.08
+        },
+        {
+          "layer": "temperature",
+          "lat": 40.5,
+          "lon": -1.5,
+          "distance": 1.71,
+          "bearing": -5.0,
+          "label": "AGAINST NORMAL",
+          "metric": "+10 °C",
+          "spoken": "That is roughly 10 degrees above the typical high for the date, in an area where frosty mornings and a cold, bare landscape are the norm.",
+          "ticker": "High **10 °C** above typical; low near **1 °C**",
+          "start_sec": 13.08,
+          "end_sec": 21.79
+        },
+        {
+          "layer": "temperature",
+          "lat": 40.5,
+          "lon": -1.5,
+          "distance": 1.66,
+          "bearing": 0.0,
+          "label": "CLOSE CALL",
+          "metric": "2nd",
+          "spoken": "Only 2021, at 17.7 degrees, has been warmer on this date since 1940, so this is matched or beaten in just 1 of 86 years.",
+          "ticker": "Only **2021** (**17.7 °C**) warmer in **86** years",
+          "start_sec": 21.79,
+          "end_sec": 33.24
+        },
+        {
+          "layer": "pressure",
+          "lat": 40.5,
+          "lon": -1.5,
+          "distance": 1.67,
+          "bearing": 5.0,
+          "label": "CALM AND DRY",
+          "metric": "1030 hPa",
+          "spoken": "High pressure near 1030 hectopascals keeps the air still and dry, and Anadolu reports Spain is heading for its hottest year after a very warm autumn.",
+          "ticker": "High pressure **1030 hPa**, no rain forecast",
+          "start_sec": 33.24,
+          "end_sec": 43.2
+        },
+        {
+          "layer": "anomaly",
+          "lat": 40.5,
+          "lon": -1.5,
+          "distance": 1.76,
+          "bearing": 10.0,
+          "label": "CLIMATE CONTEXT",
+          "metric": "+2.7 °C",
+          "spoken": "This time of year here is now about 2.7 degrees warmer than in the mid-twentieth century, and nine of the ten warmest such days have come since 2000.",
+          "ticker": "About **2.7 °C** warmer than mid-century; **9 of 10** since 2000",
+          "start_sec": 43.2,
+          "end_sec": 53.35
+        }
+      ],
+      "beats": [
+        {
+          "tag": "THE FORECAST",
+          "title": "The forecast",
+          "layer": "temperature",
+          "text": "Spain: in the high interior country 136 kilometres north-west of Castello, the afternoon is forecast to reach about 17.5 degrees, more like April than late December."
+        },
+        {
+          "tag": "WHAT IT MEANS",
+          "title": "What it means",
+          "layer": "temperature",
+          "text": "That is roughly 10 degrees above the typical high for the date, in an area where frosty mornings and a cold, bare landscape are the norm."
+        },
+        {
+          "tag": "THE BACKGROUND",
+          "title": "The background",
+          "layer": "temperature",
+          "text": "Only 2021, at 17.7 degrees, has been warmer on this date since 1940, so this is matched or beaten in just 1 of 86 years. High pressure near 1030 hectopascals keeps the air still and dry, and Anadolu reports Spain is heading for its hottest year after a very warm autumn."
+        },
+        {
+          "tag": "IN CONTEXT",
+          "title": "In context",
+          "layer": "anomaly",
+          "text": "This time of year here is now about 2.7 degrees warmer than in the mid-twentieth century, and nine of the ten warmest such days have come since 2000."
+        }
+      ],
+      "news_links": [
+        {
+          "source": "CIDRAP",
+          "title": "Rising temperatures tied to higher incidence of infectious diseases in Spain",
+          "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNOWZYSGF4OHdBTEd0b1NXaTNWajBLcTdTY3BxLVhhelhfZldJQXgtMmpFd2laUWN1RnRTenRTS0N6UW9aTmVpRzdSOW52UHFLWk9JNXFTYnRyNXMzNE81VWNGcEtSMV9xY1EtUlY5YkdLdFp1a2dCTmpteTNpLVNpSHFTUWxuRFBhSk96VDdYQzI2eXVFcWk2aUo5Qm43WU1xcEhXUTdKOTlEcFF1OU80LXFPTGU2QQ?oc=5"
+        },
+        {
+          "source": "Anadolu Ajansı",
+          "title": "Spain set for hottest year on record after warmest fall in over 150 years",
+          "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOTjY3eUlwNFVvdzR1LUdTLXVQbmROWlBzakQwVFhpVEpEdXRWYXlRR3FUQTR5bE9KYXd4UGwzeDE2eDVNRjBicTE1WlJkNlN1TUc4SW01aHhmankzNjd2YmVZZU0zcmcySUUwbS1DSkliRjZPZjUydVg5NU9zSUVJenM5Qkk3SzVEOTZMUTNhdTUyd3I0dzJtRkc0T3dFWDVwVjk4eUc5d01PR1hlSlE?oc=5"
+        }
+      ],
+      "news_facts": [
+        {
+          "claim": "Spain is set for its hottest year after its warmest autumn in over 150 years, Anadolu reports",
+          "source_url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOTjY3eUlwNFVvdzR1LUdTLXVQbmROWlBzakQwVFhpVEpEdXRWYXlRR3FUQTR5bE9KYXd4UGwzeDE2eDVNRjBicTE1WlJkNlN1TUc4SW01aHhmankzNjd2YmVZZU0zcmcySUUwbS1DSkliRjZPZjUydVg5NU9zSUVJenM5Qkk3SzVEOTZMUTNhdTUyd3I0dzJtRkc0T3dFWDVwVjk4eUc5d01PR1hlSlE?oc=5"
+        }
+      ],
+      "nearby_cities": [
+        {
+          "name": "Castello",
+          "lat": 39.97,
+          "lon": -0.05,
+          "population": 180610
+        },
+        {
+          "name": "Madrid",
+          "lat": 40.402,
+          "lon": -3.685,
+          "population": 5567000
+        },
+        {
+          "name": "Barcelona",
+          "lat": 41.385,
+          "lon": 2.181,
+          "population": 4920000
+        },
+        {
+          "name": "Algiers",
+          "lat": 36.765,
+          "lon": 3.049,
+          "population": 3354000
+        },
+        {
+          "name": "Seville",
+          "lat": 37.405,
+          "lon": -5.98,
+          "population": 1212045
+        },
+        {
+          "name": "Bilbao",
+          "lat": 43.25,
+          "lon": -2.93,
+          "population": 875552
+        }
+      ],
+      "audio_url": "data/audio/story-4-20261226T142430Z.mp3",
+      "duration_sec": 53.35
+    },
+    {
+      "id": "2026-12-kashmir-snow-rain",
+      "rank": 5,
+      "kicker": "SNOW · KASHMIR",
+      "headline": "Jammu and Kashmir, India: the valley braces as the storm digs in",
+      "ticker": "Up to **102 mm** forecast, **69 km** south of Srinagar /// Chief Minister urges people to **avoid unnecessary travel**; avalanches reported /// **360%** of normal in 28 days; only **1990** wetter /// Gusts to **67 km/h**, high **-2.5 °C**, **3.8 °C** above usual /// About **1.7 °C** warmer than mid-century; **7%** more moisture per degree",
+      "voice_script": "Jammu and Kashmir, India: the wet spell grinds on, with up to 102 millimetres of rain and snow forecast in the hills 69 kilometres south of Srinagar. Chief Minister Omar Abdullah has urged residents and travellers to avoid unnecessary journeys, according to PTI, and The Week reports avalanches triggered by the western disturbance. The ground is already sodden: roughly 287 millimetres have fallen in 28 days here, about 360 per cent of normal, and only 1990 has beaten this forecast. Gusts of up to 67 kilometres an hour are possible, with a high of minus 2.5 degrees, though that is nearly 4 degrees milder than usual. This time of year here is now about 1.7 degrees warmer than in the mid-twentieth century, and a warmer atmosphere holds about 7 per cent more moisture per degree.",
+      "region": "Jammu and Kashmir",
+      "country": "India",
+      "hazard": "rain",
+      "primary_layer": "rain",
+      "centre": {
+        "lat": 33.5,
+        "lon": 75.0
+      },
+      "stats": {
+        "headline_metric": "102 mm",
+        "metric_label": "forecast precipitation",
+        "era5_rank": "3rd wettest since 1940",
+        "persistence": "Day 2"
+      },
+      "camera_waypoints": [
+        {
+          "lat": 33.15,
+          "lon": 74.46,
+          "distance": 1.82
+        },
+        {
+          "lat": 33.38,
+          "lon": 74.84,
+          "distance": 1.68
+        },
+        {
+          "lat": 33.65,
+          "lon": 75.19,
+          "distance": 1.64
+        },
+        {
+          "lat": 33.85,
+          "lon": 75.54,
+          "distance": 1.76
+        }
+      ],
+      "cues": [
+        {
+          "layer": "rain",
+          "lat": 33.5,
+          "lon": 75.0,
+          "distance": 1.82,
+          "bearing": -10.0,
+          "label": "SOUTH OF SRINAGAR",
+          "metric": "102 mm",
+          "spoken": "Jammu and Kashmir, India: the wet spell grinds on, with up to 102 millimetres of rain and snow forecast in the hills 69 kilometres south of Srinagar.",
+          "ticker": "Up to **102 mm** forecast, **69 km** south of Srinagar",
+          "start_sec": 0.0,
+          "end_sec": 11.26
+        },
+        {
+          "layer": "rain",
+          "lat": 34.08,
+          "lon": 74.8,
+          "distance": 1.71,
+          "bearing": -5.0,
+          "label": "SRINAGAR",
+          "metric": "",
+          "spoken": "Chief Minister Omar Abdullah has urged residents and travellers to avoid unnecessary journeys, according to PTI, and The Week reports avalanches triggered by the western disturbance.",
+          "ticker": "Chief Minister urges people to **avoid unnecessary travel**; avalanches reported",
+          "start_sec": 11.26,
+          "end_sec": 23.16
+        },
+        {
+          "layer": "rain",
+          "lat": 33.5,
+          "lon": 75.0,
+          "distance": 1.66,
+          "bearing": 0.0,
+          "label": "SATURATED HILLS",
+          "metric": "360%",
+          "spoken": "The ground is already sodden: roughly 287 millimetres have fallen in 28 days here, about 360 per cent of normal, and only 1990 has beaten this forecast.",
+          "ticker": "**360%** of normal in 28 days; only **1990** wetter",
+          "start_sec": 23.16,
+          "end_sec": 36.05
+        },
+        {
+          "layer": "wind",
+          "lat": 33.5,
+          "lon": 75.0,
+          "distance": 1.67,
+          "bearing": 5.0,
+          "label": "GUSTY AND COLD",
+          "metric": "67 km/h",
+          "spoken": "Gusts of up to 67 kilometres an hour are possible, with a high of minus 2.5 degrees, though that is nearly 4 degrees milder than usual.",
+          "ticker": "Gusts to **67 km/h**, high **-2.5 °C**, **3.8 °C** above usual",
+          "start_sec": 36.05,
+          "end_sec": 45.91
+        },
+        {
+          "layer": "anomaly",
+          "lat": 33.5,
+          "lon": 75.0,
+          "distance": 1.76,
+          "bearing": 10.0,
+          "label": "CLIMATE CONTEXT",
+          "metric": "+1.7 °C",
+          "spoken": "This time of year here is now about 1.7 degrees warmer than in the mid-twentieth century, and a warmer atmosphere holds about 7 per cent more moisture per degree.",
+          "ticker": "About **1.7 °C** warmer than mid-century; **7%** more moisture per degree",
+          "start_sec": 45.91,
+          "end_sec": 56.5
+        }
+      ],
+      "beats": [
+        {
+          "tag": "THE FORECAST",
+          "title": "The forecast",
+          "layer": "rain",
+          "text": "Jammu and Kashmir, India: the wet spell grinds on, with up to 102 millimetres of rain and snow forecast in the hills 69 kilometres south of Srinagar."
+        },
+        {
+          "tag": "WHAT IT MEANS",
+          "title": "What it means",
+          "layer": "rain",
+          "text": "Chief Minister Omar Abdullah has urged residents and travellers to avoid unnecessary journeys, according to PTI, and The Week reports avalanches triggered by the western disturbance."
+        },
+        {
+          "tag": "THE BACKGROUND",
+          "title": "The background",
+          "layer": "rain",
+          "text": "The ground is already sodden: roughly 287 millimetres have fallen in 28 days here, about 360 per cent of normal, and only 1990 has beaten this forecast. Gusts of up to 67 kilometres an hour are possible, with a high of minus 2.5 degrees, though that is nearly 4 degrees milder than usual."
+        },
+        {
+          "tag": "IN CONTEXT",
+          "title": "In context",
+          "layer": "anomaly",
+          "text": "This time of year here is now about 1.7 degrees warmer than in the mid-twentieth century, and a warmer atmosphere holds about 7 per cent more moisture per degree."
+        }
+      ],
+      "news_links": [
+        {
+          "source": "The Print",
+          "title": "CM Omar Abdullah urges people to avoid unnecessary travel amid heavy snowfall, rain in J&K",
+          "url": "https://theprint.in/india/cm-omar-abdullah-urges-people-to-avoid-unnecessary-travel-amid-heavy-snowfall-rain-in-jk/3137111/"
+        },
+        {
+          "source": "The Week",
+          "title": "J&K weather update: Heavy snowfall, rain to lash valley over weekend? Western disturbance triggers avalanches",
+          "url": "https://www.theweek.in/news/india/2026/12/26/jandk-weather-update-heavy-snowfall-rain-to-lash-valley-over-weekend-western-disturbance-triggers-avalanches.html"
+        },
+        {
+          "source": "India Today",
+          "title": "Satellite captures massive river of wind invading India with heavy rain and snow",
+          "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxPYzVXNkxMRU9QS2NuUWNJalZWWXdvV2E5MGxGNnJLbk13WFRRVWlTQk1HSzFfU1pLRk5NRjNtcExUVzhjNk5nZzRuRXA5cDBZRG03NVlob3lTRWpoRHM3bjM0MmRIcUc4dlc0SmNOaTJiYXFDU1ZYUFJLa3lEYVJadk56T1lKNWdfTUZiWDBJQlNzVlNCeUd6dUNuTjk4WlhSR0R6S1FiaVBiQmozUFg4WDZ2c2FFM0xpakZ5V3liNnl6c1R1amdnendncUVEdFYyakdPT05rd0x3dVXSAdsBQVVfeXFMT2M1VzZMTEVPUEtjblFjSWpWVll3b1dhOTBsRjZyS25Nd1hUUVVpU0JNR0sxX1NaS0ZOTUYzbXBMVFc4YzZOZ2c0bkVwOXAwWURtNzVZaG95U0VqaERzN24zNDJkSHFHOHZXNEpjTmkyYmFxQ1NWWFBSS2t5RGFSWnZOek9ZSjVnX01GYlgwSUJTc1ZTQnlHenVDbk45OFpYUkdEektRYmlQYkJqM1BYOFg2dnNhRTNMaWpGeVd5YjZ5enNUdWpnZ3p3Z3FFRHRWMmpHT09Oa3dMd3VV?oc=5"
+        }
+      ],
+      "news_facts": [
+        {
+          "claim": "Jammu and Kashmir Chief Minister Omar Abdullah appealed to residents and travellers to avoid unnecessary travel amid heavy snowfall and rain",
+          "source_url": "https://theprint.in/india/cm-omar-abdullah-urges-people-to-avoid-unnecessary-travel-amid-heavy-snowfall-rain-in-jk/3137111/"
+        },
+        {
+          "claim": "Meteorological Centre Srinagar issued severe rain and snow warnings; the western disturbance triggered avalanches",
+          "source_url": "https://www.theweek.in/news/india/2026/12/26/jandk-weather-update-heavy-snowfall-rain-to-lash-valley-over-weekend-western-disturbance-triggers-avalanches.html"
+        }
+      ],
+      "nearby_cities": [
+        {
+          "name": "Srinagar",
+          "lat": 34.102,
+          "lon": 74.813,
+          "population": 1140000
+        },
+        {
+          "name": "Delhi",
+          "lat": 28.672,
+          "lon": 77.228,
+          "population": 15926000
+        },
+        {
+          "name": "Lahore",
+          "lat": 31.562,
+          "lon": 74.348,
+          "population": 6577000
+        },
+        {
+          "name": "Kabul",
+          "lat": 34.519,
+          "lon": 69.181,
+          "population": 3277000
+        },
+        {
+          "name": "Faisalabad",
+          "lat": 31.412,
+          "lon": 73.108,
+          "population": 2617000
+        },
+        {
+          "name": "Saidu",
+          "lat": 34.75,
+          "lon": 72.35,
+          "population": 1860310
+        }
+      ],
+      "audio_url": "data/audio/story-5-20261226T142430Z.mp3",
+      "duration_sec": 56.5
+    },
+    {
+      "id": "2026-12-kazakhstan-freeze",
+      "rank": 6,
+      "kicker": "FREEZE · ALMATY REGION",
+      "headline": "Kazakhstan: the freeze near Qapshaghay passes the two-week mark",
+      "ticker": "Day **13** of the freeze, low near **-19.3 °C** /// High only **-12.7 °C**, **12.8 °C** below typical /// **7 of 14** recent nights in coldest tenth /// High pressure **1040 hPa**, winds near **10 km/h** /// Tengrinews: new cold snap, down to **-30 °C** in the centre",
+      "voice_script": "Kazakhstan: the cold around Qapshaghay, 75 kilometres from Almaty, rolls into its thirteenth day, with tonight's low forecast near minus 19.3 degrees. Even the afternoon stays bitter, with a high of only minus 12.7 degrees, nearly 13 degrees below the typical high for late December. Seven of the last fourteen nights have been among the coldest tenth for the time of year, so the chill is wearing on households and heating bills. Strong high pressure of about 1040 hectopascals holds over the steppe, keeping skies clear and winds light, so the cold air simply pools. Tengrinews reports a new cold snap is on its way at the end of December, with temperatures falling as low as minus 30 in the centre of the country.",
+      "region": "Almaty Region",
+      "country": "Kazakhstan",
+      "hazard": "cold",
+      "primary_layer": "temperature",
+      "centre": {
+        "lat": 44.0,
+        "lon": 77.0
+      },
+      "stats": {
+        "headline_metric": "-19.3 °C",
+        "metric_label": "forecast low",
+        "era5_rank": "",
+        "persistence": "Day 13"
+      },
+      "camera_waypoints": [
+        {
+          "lat": 43.65,
+          "lon": 76.37,
+          "distance": 1.82
+        },
+        {
+          "lat": 43.88,
+          "lon": 76.81,
+          "distance": 1.68
+        },
+        {
+          "lat": 44.15,
+          "lon": 77.22,
+          "distance": 1.64
+        },
+        {
+          "lat": 44.35,
+          "lon": 77.63,
+          "distance": 1.76
+        }
+      ],
+      "cues": [
+        {
+          "layer": "temperature",
+          "lat": 44.0,
+          "lon": 77.0,
+          "distance": 1.82,
+          "bearing": -10.0,
+          "label": "QAPSHAGHAY",
+          "metric": "-19.3 °C",
+          "spoken": "Kazakhstan: the cold around Qapshaghay, 75 kilometres from Almaty, rolls into its thirteenth day, with tonight's low forecast near minus 19.3 degrees.",
+          "ticker": "Day **13** of the freeze, low near **-19.3 °C**",
+          "start_sec": 0.0,
+          "end_sec": 12.22
+        },
+        {
+          "layer": "temperature",
+          "lat": 44.0,
+          "lon": 77.0,
+          "distance": 1.71,
+          "bearing": -5.0,
+          "label": "NO THAW",
+          "metric": "-12.7 °C",
+          "spoken": "Even the afternoon stays bitter, with a high of only minus 12.7 degrees, nearly 13 degrees below the typical high for late December.",
+          "ticker": "High only **-12.7 °C**, **12.8 °C** below typical",
+          "start_sec": 12.22,
+          "end_sec": 21.91
+        },
+        {
+          "layer": "temperature",
+          "lat": 44.0,
+          "lon": 77.0,
+          "distance": 1.66,
+          "bearing": 0.0,
+          "label": "LINGERING COLD",
+          "metric": "7 of 14",
+          "spoken": "Seven of the last fourteen nights have been among the coldest tenth for the time of year, so the chill is wearing on households and heating bills.",
+          "ticker": "**7 of 14** recent nights in coldest tenth",
+          "start_sec": 21.91,
+          "end_sec": 30.7
+        },
+        {
+          "layer": "pressure",
+          "lat": 44.0,
+          "lon": 77.0,
+          "distance": 1.67,
+          "bearing": 5.0,
+          "label": "STILL AIR",
+          "metric": "1040 hPa",
+          "spoken": "Strong high pressure of about 1040 hectopascals holds over the steppe, keeping skies clear and winds light, so the cold air simply pools.",
+          "ticker": "High pressure **1040 hPa**, winds near **10 km/h**",
+          "start_sec": 30.7,
+          "end_sec": 40.32
+        },
+        {
+          "layer": "temperature",
+          "lat": 44.0,
+          "lon": 77.0,
+          "distance": 1.76,
+          "bearing": 10.0,
+          "label": "MORE AHEAD",
+          "metric": "-30 °C",
+          "spoken": "Tengrinews reports a new cold snap is on its way at the end of December, with temperatures falling as low as minus 30 in the centre of the country.",
+          "ticker": "Tengrinews: new cold snap, down to **-30 °C** in the centre",
+          "start_sec": 40.32,
+          "end_sec": 49.46
+        }
+      ],
+      "beats": [
+        {
+          "tag": "THE FORECAST",
+          "title": "The forecast",
+          "layer": "temperature",
+          "text": "Kazakhstan: the cold around Qapshaghay, 75 kilometres from Almaty, rolls into its thirteenth day, with tonight's low forecast near minus 19.3 degrees."
+        },
+        {
+          "tag": "WHAT IT MEANS",
+          "title": "What it means",
+          "layer": "temperature",
+          "text": "Even the afternoon stays bitter, with a high of only minus 12.7 degrees, nearly 13 degrees below the typical high for late December."
+        },
+        {
+          "tag": "THE BACKGROUND",
+          "title": "The background",
+          "layer": "temperature",
+          "text": "Seven of the last fourteen nights have been among the coldest tenth for the time of year, so the chill is wearing on households and heating bills. Strong high pressure of about 1040 hectopascals holds over the steppe, keeping skies clear and winds light, so the cold air simply pools."
+        },
+        {
+          "tag": "IN CONTEXT",
+          "title": "In context",
+          "layer": "temperature",
+          "text": "Tengrinews reports a new cold snap is on its way at the end of December, with temperatures falling as low as minus 30 in the centre of the country."
+        }
+      ],
+      "news_links": [
+        {
+          "source": "Tengrinews.kz",
+          "title": "Kazakhstan braces for new cold snap with temperatures down to -30C",
+          "url": "https://en.tengrinews.kz/life/kazakhstan-braces-for-new-cold-snap-with-temperatures-down-275660/"
+        },
+        {
+          "source": "Tengrinews.kz",
+          "title": "Santa's coming to town: How much does it cost to hire Father Frost in Kazakhstan?",
+          "url": "https://en.tengrinews.kz/offbeat/santas-coming-to-town-how-much-does-it-cost-to-hire-father-275656/"
+        },
+        {
+          "source": "jen.jiji",
+          "title": "Kazakhstan to see snow, blizzards and temperature swings on Dec 22-24",
+          "url": "https://jen.jiji.com/partners/kazinform/20261221KAZ-066f2e95-6bce-436d-b/"
+        }
+      ],
+      "news_facts": [
+        {
+          "claim": "Kazakhstan braces for a new cold snap with temperatures down to -30 degrees in the centre at the end of December, Tengrinews reports",
+          "source_url": "https://en.tengrinews.kz/life/kazakhstan-braces-for-new-cold-snap-with-temperatures-down-275660/"
+        }
+      ],
+      "nearby_cities": [
+        {
+          "name": "Qapshaghay",
+          "lat": 43.884,
+          "lon": 77.069,
+          "population": 42167
+        },
+        {
+          "name": "Almaty",
+          "lat": 43.327,
+          "lon": 76.913,
+          "population": 1209000
+        },
+        {
+          "name": "Bishkek",
+          "lat": 42.875,
+          "lon": 74.583,
+          "population": 837000
+        },
+        {
+          "name": "Namangan",
+          "lat": 41.0,
+          "lon": 71.67,
+          "population": 750000
+        },
+        {
+          "name": "Fargona",
+          "lat": 40.39,
+          "lon": 71.78,
+          "population": 750000
+        },
+        {
+          "name": "Aksu",
+          "lat": 41.15,
+          "lon": 80.25,
+          "population": 695000
+        }
+      ],
+      "audio_url": "data/audio/story-6-20261226T142430Z.mp3",
+      "duration_sec": 49.46
+    },
+    {
+      "id": "2026-12-greenland-storm-easing",
+      "rank": 7,
+      "kicker": "STORM · EAST GREENLAND",
+      "headline": "Greenland: the gale off Ittoqqortoormiit begins to loosen its grip",
+      "ticker": "Gusts up to **123 km/h** forecast, storm **easing** /// Windiest tenth of days start near **112 km/h** /// Low **986 hPa**, **778 km** south-east /// High **-5.7 °C**, **2.3 °C** above typical /// About **2.6 °C** warmer than mid-century",
+      "voice_script": "Greenland: after two days of gales, the storm off Ittoqqortoormiit is easing, though gusts of up to 123 kilometres an hour are still forecast at sea. That is still stronger than all but the windiest tenth of days here, which top out near 112 kilometres an hour, so shipping will stay cautious. The low driving the weather has drifted about 778 kilometres to the south-east, with pressure near 986 hectopascals, and that distance is why the wind is slowly slackening. It is bitterly cold by most standards, but with a high of minus 5.7 degrees it is about 2.3 degrees milder than typical for the date. This time of year here is now about 2.6 degrees warmer than in the mid-twentieth century, a strong warming signal in this Arctic coast region.",
+      "region": "East Greenland",
+      "country": "Greenland",
+      "hazard": "cyclone",
+      "primary_layer": "wind",
+      "centre": {
+        "lat": 69.5,
+        "lon": -21.5
+      },
+      "stats": {
+        "headline_metric": "123 km/h",
+        "metric_label": "forecast gusts",
+        "era5_rank": "",
+        "persistence": "Day 2, easing"
+      },
+      "camera_waypoints": [
+        {
+          "lat": 69.15,
+          "lon": -22.78,
+          "distance": 1.82
+        },
+        {
+          "lat": 69.38,
+          "lon": -21.89,
+          "distance": 1.68
+        },
+        {
+          "lat": 69.65,
+          "lon": -21.05,
+          "distance": 1.64
+        },
+        {
+          "lat": 69.85,
+          "lon": -20.22,
+          "distance": 1.76
+        }
+      ],
+      "cues": [
+        {
+          "layer": "wind",
+          "lat": 69.5,
+          "lon": -21.5,
+          "distance": 1.82,
+          "bearing": -10.0,
+          "label": "OFF THE COAST",
+          "metric": "123 km/h",
+          "spoken": "Greenland: after two days of gales, the storm off Ittoqqortoormiit is easing, though gusts of up to 123 kilometres an hour are still forecast at sea.",
+          "ticker": "Gusts up to **123 km/h** forecast, storm **easing**",
+          "start_sec": 0.0,
+          "end_sec": 11.21
+        },
+        {
+          "layer": "wind",
+          "lat": 69.5,
+          "lon": -21.5,
+          "distance": 1.71,
+          "bearing": -5.0,
+          "label": "STILL STRONG",
+          "metric": "112 km/h",
+          "spoken": "That is still stronger than all but the windiest tenth of days here, which top out near 112 kilometres an hour, so shipping will stay cautious.",
+          "ticker": "Windiest tenth of days start near **112 km/h**",
+          "start_sec": 11.21,
+          "end_sec": 21.31
+        },
+        {
+          "layer": "pressure",
+          "lat": 67.5,
+          "lon": -17.0,
+          "distance": 1.66,
+          "bearing": 0.0,
+          "label": "LOW TO THE SOUTH-EAST",
+          "metric": "986 hPa",
+          "spoken": "The low driving the weather has drifted about 778 kilometres to the south-east, with pressure near 986 hectopascals, and that distance is why the wind is slowly slackening.",
+          "ticker": "Low **986 hPa**, **778 km** south-east",
+          "start_sec": 21.31,
+          "end_sec": 34.08
+        },
+        {
+          "layer": "temperature",
+          "lat": 70.5,
+          "lon": -22.0,
+          "distance": 1.67,
+          "bearing": 5.0,
+          "label": "MILD FOR GREENLAND",
+          "metric": "-5.7 °C",
+          "spoken": "It is bitterly cold by most standards, but with a high of minus 5.7 degrees it is about 2.3 degrees milder than typical for the date.",
+          "ticker": "High **-5.7 °C**, **2.3 °C** above typical",
+          "start_sec": 34.08,
+          "end_sec": 44.11
+        },
+        {
+          "layer": "anomaly",
+          "lat": 69.5,
+          "lon": -21.5,
+          "distance": 1.76,
+          "bearing": 10.0,
+          "label": "CLIMATE CONTEXT",
+          "metric": "+2.6 °C",
+          "spoken": "This time of year here is now about 2.6 degrees warmer than in the mid-twentieth century, a strong warming signal in this Arctic coast region.",
+          "ticker": "About **2.6 °C** warmer than mid-century",
+          "start_sec": 44.11,
+          "end_sec": 53.74
+        }
+      ],
+      "beats": [
+        {
+          "tag": "THE FORECAST",
+          "title": "The forecast",
+          "layer": "wind",
+          "text": "Greenland: after two days of gales, the storm off Ittoqqortoormiit is easing, though gusts of up to 123 kilometres an hour are still forecast at sea."
+        },
+        {
+          "tag": "WHAT IT MEANS",
+          "title": "What it means",
+          "layer": "wind",
+          "text": "That is still stronger than all but the windiest tenth of days here, which top out near 112 kilometres an hour, so shipping will stay cautious."
+        },
+        {
+          "tag": "THE BACKGROUND",
+          "title": "The background",
+          "layer": "pressure",
+          "text": "The low driving the weather has drifted about 778 kilometres to the south-east, with pressure near 986 hectopascals, and that distance is why the wind is slowly slackening. It is bitterly cold by most standards, but with a high of minus 5.7 degrees it is about 2.3 degrees milder than typical for the date."
+        },
+        {
+          "tag": "IN CONTEXT",
+          "title": "In context",
+          "layer": "anomaly",
+          "text": "This time of year here is now about 2.6 degrees warmer than in the mid-twentieth century, a strong warming signal in this Arctic coast region."
+        }
+      ],
+      "news_links": [
+        {
+          "source": "Global News",
+          "title": "Chilliwack storm rips roof off baseball facility",
+          "url": "https://globalnews.ca/video/12205211/chilliwack-storm-rips-roof-off-baseball-facility/"
+        }
+      ],
+      "news_facts": [],
+      "nearby_cities": [
+        {
+          "name": "Reykjavík",
+          "lat": 64.15,
+          "lon": -21.95,
+          "population": 166212
+        }
+      ],
+      "audio_url": "data/audio/story-7-20261226T142430Z.mp3",
+      "duration_sec": 53.74
+    }
+  ],
+  "stories_model_run_utc": "2026-12-26T06:00:00Z",
+  "voice": "en-GB-SoniaNeural"
+}
